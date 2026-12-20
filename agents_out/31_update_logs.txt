@@ -1,0 +1,1681 @@
+================================================================================
+ 31_update_logs.txt - raw evidence: Windows update/servicing logs around 2026-12-19/20
+ Host: DESKTOP-3S2KROU  OS: Windows 11 IoT Enterprise 25H2 build 26200.10075
+ Collected (read-only, unelevated) 2026-12-20; every command bounded by timeout.
+================================================================================
+
+=== [1] OS version (registry CurrentVersion) ===
+
+
+ProductName    : Windows 10 IoT Enterprise
+DisplayVersion : 25H2
+CurrentBuild   : 26200
+UBR            : 10075
+BuildLabEx     : 26100.1.amd64fre.ge_release.240331-1435
+EditionID      : IoTEnterprise
+ReleaseId      : 2009
+
+
+
+
+
+=== [2] Get-HotFix sorted InstalledOn desc ===
+
+HotFixID  Description     InstalledOn       
+--------  -----------     -----------       
+KB5137282 Update          19.12.2026 0:00:00
+KB5135565 Security Update 09.12.2026 0:00:00
+KB5132057 Update          20.11.2026 0:00:00
+KB5132056 Update          20.11.2026 0:00:00
+KB5054156 Update          13.09.2026 0:00:00
+
+
+
+
+
+
+WindowsProductName : Windows 10 IoT Enterprise
+WindowsVersion     : 2009
+OsBuildNumber      : 26200
+OsUptime           : 01:27:31.0906177
+
+
+
+
+
+=== [3] System event log 2026-12-19 12:00 -> 2026-12-20 05:00: providers of interest ===
+2026-12-19 21:07:53 id=153   lvl=Information Microsoft-Windows-Kernel-Boot: Virtualization-based security (policies: VBS Enabled,VSM Required,Boot Chain Signer Soft Enforced) is enabled due to HyperV.
+2026-12-19 21:07:53 id=18    lvl=Information Microsoft-Windows-Kernel-Boot: There are 0x1 boot options on this system.
+2026-12-19 21:07:53 id=32    lvl=Information Microsoft-Windows-Kernel-Boot: The bootmgr spent 0 ms waiting for user input.
+2026-12-19 21:07:53 id=20    lvl=Information Microsoft-Windows-Kernel-Boot: The last shutdown's success status was false. The last boot's success status was true.
+2026-12-19 21:07:53 id=238   lvl=Information Microsoft-Windows-Kernel-Boot: EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ?2026?-?12?-?19T16:07:51.000000000Z.
+2026-12-19 21:07:53 id=25    lvl=Information Microsoft-Windows-Kernel-Boot: The boot menu policy was 0x1.
+2026-12-19 21:07:53 id=27    lvl=Information Microsoft-Windows-Kernel-Boot: The boot type was 0x0.
+2026-12-19 21:07:53 id=1     lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor successfully started.
+2026-12-19 21:07:53 id=2     lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor scheduler type is 0x4.
+2026-12-19 21:07:53 id=129   lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor initialized I/O remapping.  Hardware present: true Hardware enabled: true Policy: 0x0 Enabled features: 0x43 Internal information: 0x0 Problems: 0x0 Additional information: 0x0
+2026-12-19 21:07:53 id=156   lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor configured mitigations for CVE-2018-3646 for virtual machines.  Processor not affected: true Processor family not affected: false Processor supports cache flush: true HyperThreading enabled: false Parent hyper
+2026-12-19 21:07:53 id=165   lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor configured mitigations for CVE-2019-11091, CVE-2018-12126, CVE-2018-12127, CVE-2018-12130 for virtual machines.  Processor not affected: true Processor family not affected: false Processor supports microarchit
+2026-12-19 21:07:53 id=167   lvl=Warning     Microsoft-Windows-Hyper-V-Hypervisor: The hypervisor did not enable mitigations for side channel vulnerabilities for virtual machines because HyperThreading is enabled. To enable mitigations for virtual machines, disable HyperThreading.
+2026-12-19 21:07:53 id=30    lvl=Information Microsoft-Windows-Kernel-Boot: The firmware reported boot metrics.
+2026-12-19 21:07:54 id=125   lvl=Information Microsoft-Windows-Kernel-Power: ACPI thermal zone \_TZ.TZ00 has been enumerated.              _PSV = 0K              _TC1 = 0              _TC2 = 0              _TSP = 0ms              _AC0 = 353K              _AC1 = 328K              _AC2 = 323K      
+2026-12-19 21:07:54 id=41    lvl=Critical    Microsoft-Windows-Kernel-Power: The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unexpectedly.
+2026-12-19 21:07:54 id=172   lvl=Information Microsoft-Windows-Kernel-Power: Connectivity state in standby: Disconnected, Reason: NIC compliance
+2026-12-19 21:07:54 id=219   lvl=Warning     Microsoft-Windows-Kernel-PnP: The driver \Driver\WUDFRd failed to load. Device: ROOT\CAMERA\0000 Status: 0xC0000365
+2026-12-19 21:07:57 id=12    lvl=Error       VBoxNetLwf: The driver detected an internal driver error on \Device\VBoxNetLwf.
+2026-12-19 21:08:00 id=219   lvl=Warning     Microsoft-Windows-Kernel-PnP: The driver \Driver\WUDFRd failed to load. Device: HID\VID_0951&PID_171D&MI_03&Col02\8&29d85db5&0&0001 Status: 0xC0000365
+2026-12-19 21:08:03 id=6008  lvl=Error       EventLog: The previous system shutdown at 1:50:38 on ?18.?12.?2026 was unexpected.
+2026-12-19 21:08:03 id=6009  lvl=Information EventLog: Microsoft (R) Windows (R) 10.00. 26200  Multiprocessor Free.
+2026-12-19 21:08:03 id=6005  lvl=Information EventLog: The Event log service was started.
+2026-12-19 21:08:03 id=6013  lvl=Information EventLog: The system uptime is 10 seconds.
+2026-12-19 21:08:03 id=3     lvl=            IntelHaxm: 
+2026-12-19 21:08:03 id=6     lvl=            IntelHaxm: 
+2026-12-19 21:23:17 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-19 21:24:03 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-19 21:24:06 id=43    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Started: Windows has started installing the following update: Apple, Inc. - USBDevice - 538.0.0.0
+2026-12-19 21:24:06 id=19    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Successful: Windows successfully installed the following update: Apple, Inc. - USBDevice - 538.0.0.0
+2026-12-19 21:24:58 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-19 21:25:04 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-19 21:25:04 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-19 21:25:04 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-19 21:25:04 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-19 21:26:12 id=43    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Started: Windows has started installing the following update: 9P1TBXR6QDCX-33C30B79.HyperXNGenuity
+2026-12-19 21:26:14 id=20    lvl=Error       Microsoft-Windows-WindowsUpdateClient: Installation Failure: Windows failed to install the following update with error 0x80073D02: 9P1TBXR6QDCX-33C30B79.HyperXNGenuity.
+2026-12-19 21:26:19 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-19 21:26:19 id=43    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Started: Windows has started installing the following update: 2026-12 ?????????? (KB5143899) (26200.10253)
+2026-12-19 21:26:43 id=43    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Started: Windows has started installing the following update: 9N0DX20HK701-Microsoft.WindowsTerminal
+2026-12-19 21:26:44 id=20    lvl=Error       Microsoft-Windows-WindowsUpdateClient: Installation Failure: Windows failed to install the following update with error 0x80073D02: 9N0DX20HK701-Microsoft.WindowsTerminal.
+2026-12-19 21:26:51 id=43    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Started: Windows has started installing the following update: 9NKSQGP7F2NH-5319275A.WhatsAppDesktop
+2026-12-19 21:26:52 id=19    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Successful: Windows successfully installed the following update: 9NKSQGP7F2NH-5319275A.WhatsAppDesktop
+2026-12-19 21:26:55 id=43    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Started: Windows has started installing the following update: 9MV0B5HZVK9Z-Microsoft.GamingApp
+2026-12-19 21:26:56 id=19    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Successful: Windows successfully installed the following update: 9MV0B5HZVK9Z-Microsoft.GamingApp
+2026-12-19 21:27:31 id=20    lvl=Error       Microsoft-Windows-WindowsUpdateClient: Installation Failure: Windows failed to install the following update with error 0x800F081F: 2026-12 ?????????? (KB5143899) (26200.10253).
+2026-12-19 21:28:52 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-19 21:34:36 id=44    lvl=Information Microsoft-Windows-WindowsUpdateClient: Windows Update started downloading an update.
+2026-12-20 00:23:39 id=3     lvl=Information Virtual Disk Service: Service started.
+2026-12-20 00:23:41 id=4     lvl=Information Virtual Disk Service: Service stopped.
+2026-12-20 02:28:46 id=109   lvl=Information Microsoft-Windows-Kernel-Power: The kernel power manager has initiated a shutdown transition.  Action: Power Action Reboot  Event Code: 0x0  Reason: Kernel API
+2026-12-20 02:28:46 id=6006  lvl=Information EventLog: The Event log service was stopped.
+2026-12-20 02:28:46 id=577   lvl=Information Microsoft-Windows-Kernel-Power: The system has prepared for a system initiated reboot from Active.
+2026-12-20 02:29:00 id=153   lvl=Information Microsoft-Windows-Kernel-Boot: Virtualization-based security (policies: VBS Enabled,VSM Required,Boot Chain Signer Soft Enforced) is enabled due to HyperV.
+2026-12-20 02:29:00 id=18    lvl=Information Microsoft-Windows-Kernel-Boot: There are 0x1 boot options on this system.
+2026-12-20 02:29:00 id=32    lvl=Information Microsoft-Windows-Kernel-Boot: The bootmgr spent 0 ms waiting for user input.
+2026-12-20 02:29:00 id=20    lvl=Information Microsoft-Windows-Kernel-Boot: The last shutdown's success status was true. The last boot's success status was true.
+2026-12-20 02:29:00 id=238   lvl=Information Microsoft-Windows-Kernel-Boot: EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ?2026?-?12?-?19T21:28:58.000000000Z.
+2026-12-20 02:29:00 id=25    lvl=Information Microsoft-Windows-Kernel-Boot: The boot menu policy was 0x1.
+2026-12-20 02:29:00 id=27    lvl=Information Microsoft-Windows-Kernel-Boot: The boot type was 0x0.
+2026-12-20 02:29:00 id=1     lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor successfully started.
+2026-12-20 02:29:00 id=2     lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor scheduler type is 0x4.
+2026-12-20 02:29:00 id=129   lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor initialized I/O remapping.  Hardware present: true Hardware enabled: true Policy: 0x0 Enabled features: 0x43 Internal information: 0x0 Problems: 0x0 Additional information: 0x0
+2026-12-20 02:29:00 id=156   lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor configured mitigations for CVE-2018-3646 for virtual machines.  Processor not affected: true Processor family not affected: false Processor supports cache flush: true HyperThreading enabled: false Parent hyper
+2026-12-20 02:29:00 id=165   lvl=Information Microsoft-Windows-Hyper-V-Hypervisor: Hypervisor configured mitigations for CVE-2019-11091, CVE-2018-12126, CVE-2018-12127, CVE-2018-12130 for virtual machines.  Processor not affected: true Processor family not affected: false Processor supports microarchit
+2026-12-20 02:29:00 id=167   lvl=Warning     Microsoft-Windows-Hyper-V-Hypervisor: The hypervisor did not enable mitigations for side channel vulnerabilities for virtual machines because HyperThreading is enabled. To enable mitigations for virtual machines, disable HyperThreading.
+2026-12-20 02:29:00 id=30    lvl=Information Microsoft-Windows-Kernel-Boot: The firmware reported boot metrics.
+2026-12-20 02:29:01 id=125   lvl=Information Microsoft-Windows-Kernel-Power: ACPI thermal zone \_TZ.TZ00 has been enumerated.              _PSV = 0K              _TC1 = 0              _TC2 = 0              _TSP = 0ms              _AC0 = 353K              _AC1 = 328K              _AC2 = 323K      
+2026-12-20 02:29:01 id=172   lvl=Information Microsoft-Windows-Kernel-Power: Connectivity state in standby: Disconnected, Reason: NIC compliance
+2026-12-20 02:29:01 id=219   lvl=Warning     Microsoft-Windows-Kernel-PnP: The driver \Driver\WUDFRd failed to load. Device: ROOT\CAMERA\0000 Status: 0xC0000365
+2026-12-20 02:29:02 id=12    lvl=Error       VBoxNetLwf: The driver detected an internal driver error on \Device\VBoxNetLwf.
+2026-12-20 02:29:05 id=219   lvl=Warning     Microsoft-Windows-Kernel-PnP: The driver \Driver\WudfRd failed to load. Device: USB\VID_18D1&PID_4EE2&MI_00\6&26ad32fa&0&0000 Status: 0xC0000365
+2026-12-20 02:29:05 id=219   lvl=Warning     Microsoft-Windows-Kernel-PnP: The driver \Driver\WUDFRd failed to load. Device: HID\VID_0951&PID_171D&MI_03&Col02\8&29d85db5&0&0001 Status: 0xC0000365
+2026-12-20 02:29:07 id=6009  lvl=Information EventLog: Microsoft (R) Windows (R) 10.00. 26200  Multiprocessor Free.
+2026-12-20 02:29:07 id=6005  lvl=Information EventLog: The Event log service was started.
+2026-12-20 02:29:07 id=6013  lvl=Information EventLog: The system uptime is 8 seconds.
+2026-12-20 02:29:08 id=3     lvl=            IntelHaxm: 
+2026-12-20 02:29:08 id=6     lvl=            IntelHaxm: 
+2026-12-20 02:29:17 id=12    lvl=Error       VBoxNetLwf: The driver detected an internal driver error on \Device\VBoxNetLwf.
+2026-12-20 02:29:25 id=19    lvl=Information Microsoft-Windows-WindowsUpdateClient: Installation Successful: Windows successfully installed the following update: 2026-12 .NET Framework ?????????? ??? ??????? ???????????? (KB5137282)
+2026-12-20 02:37:38 id=3     lvl=Information Virtual Disk Service: Service started.
+2026-12-20 02:37:39 id=4     lvl=Information Virtual Disk Service: Service stopped.
+2026-12-20 02:41:20 id=3     lvl=Information Virtual Disk Service: Service started.
+2026-12-20 02:41:21 id=4     lvl=Information Virtual Disk Service: Service stopped.
+2026-12-20 03:07:24 id=3     lvl=Information Virtual Disk Service: Service started.
+2026-12-20 03:07:26 id=4     lvl=Information Virtual Disk Service: Service stopped.
+2026-12-20 03:10:47 id=3     lvl=Information Virtual Disk Service: Service started.
+2026-12-20 03:10:48 id=4     lvl=Information Virtual Disk Service: Service stopped.
+2026-12-20 03:12:21 id=3     lvl=Information Virtual Disk Service: Service started.
+2026-12-20 03:12:22 id=4     lvl=Information Virtual Disk Service: Service stopped.
+
+=== [4] Setup channel (classic) 2026-12-18 00:40 -> 2026-12-20 03:30 ===
+2026-12-18 00:47:46 id=7   lvl=Information Initiating changes to turn on update Microsoft-Windows-Subsystem-Linux of package Microsoft-Windows-Lxss-Optional. Client id: DISM Package Manager Provider.
+2026-12-18 00:47:54 id=13  lvl=Information A reboot is necessary before the selectable update Microsoft-Windows-Subsystem-Linux of package Microsoft-Windows-Lxss-Optional can be turned on.
+2026-12-18 00:47:58 id=7   lvl=Information Initiating changes to turn on update VirtualMachinePlatform of package Microsoft-Windows-HyperV-OptionalFeature-VirtualMachinePlatform-Client-Disabled. Client id: DISM Package Manager Provider.
+2026-12-18 00:48:01 id=13  lvl=Information A reboot is necessary before the selectable update VirtualMachinePlatform of package Microsoft-Windows-HyperV-OptionalFeature-VirtualMachinePlatform-Client-Disabled can be turned on.
+2026-12-19 21:26:23 id=1   lvl=Information Initiating changes for package KB5043080. Current state is Staged. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-19 21:26:23 id=1   lvl=Information Initiating changes for package KB5143899. Current state is Absent. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-19 21:27:30 id=3   lvl=Information Package KB5043080 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-19 21:27:30 id=3   lvl=Information Package KB5143899 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-19 21:27:30 id=1013 lvl=Information Initiating system store corruption detection and repair. Detection Only: 0, Automatically Triggered: 1.
+2026-12-19 21:40:41 id=1014 lvl=Information System store corruption detection and repair has completed. Status: 0x0, Total instances of corruption found: 3, total instances of corruption repaired: 0.
+2026-12-19 21:40:41 id=1015 lvl=Warning     0 of 3 instances of system store corruption have been repaired. Unrepaired corruptions may lead to failures in future system servicing.
+2026-12-20 02:28:44 id=4   lvl=Information A reboot is necessary before package KB5137282 can be changed to the Installed state.
+2026-12-20 02:29:18 id=2   lvl=Information Package KB5137282 was successfully changed to the Installed state.
+2026-12-20 02:29:18 id=9   lvl=Information Selectable update Microsoft-Windows-Subsystem-Linux of package Microsoft-Windows-Lxss-Optional was successfully turned on.
+2026-12-20 02:29:18 id=9   lvl=Information Selectable update VirtualMachinePlatform of package Microsoft-Windows-HyperV-OptionalFeature-VirtualMachinePlatform-Client-Disabled was successfully turned on.
+
+=== [5] VHDMP / VDRVROOT operational channels ===
+
+LogName                                RecordCount IsEnabled LastWriteTime      
+-------                                ----------- --------- -------------      
+Microsoft-Windows-VHDMP-Operational              4      True 20.12.2026 2:44:07 
+Microsoft-Windows-VDRVROOT/Operational           0      True 13.09.2026 22:13:56
+
+
+
+2026-12-20 00:23:39 id=215  Microsoft-Windows-VHDMP: No configurations were found for CtLogPerfOpts; Using default [0x0]
+2026-12-20 00:23:39 id=223  Microsoft-Windows-VHDMP: Using following values [0x0, 0x1000000, 0x32, 0x800000] for CtLog
+2026-12-20 02:37:37 id=215  Microsoft-Windows-VHDMP: No configurations were found for CtLogPerfOpts; Using default [0x0]
+2026-12-20 02:37:37 id=223  Microsoft-Windows-VHDMP: Using following values [0x0, 0x1000000, 0x32, 0x800000] for CtLog
+VDRVROOT/Operational query exit=
+
+=== [6] System log volumes / oldest retained ===
+events in window: 426
+  50 Microsoft-Windows-HttpService
+  40 Microsoft-Windows-Kernel-Processor-Power
+  35 Microsoft-Windows-Kernel-General
+  30 disk
+  28 Microsoft-Windows-FilterManager
+  27 Service Control Manager
+  23 Microsoft-Windows-WindowsUpdateClient
+  18 Microsoft-Windows-DistributedCOM
+  16 Microsoft-Windows-Kernel-Boot
+  14 Netwtw14
+  12 Virtual Disk Service
+  12 Microsoft-Windows-Hyper-V-Hypervisor
+  10 Microsoft-Windows-Dhcp-Client
+  10 Microsoft-Windows-Wininit
+   8 EventLog
+   8 Microsoft-Windows-IsolatedUserMode
+   7 Microsoft-Windows-Kernel-Power
+   6 Microsoft-Windows-Directory-Services-SAM
+   5 Microsoft-Windows-Kernel-PnP
+   5 Microsoft-Windows-DriverFrameworks-UserMode
+   5 Microsoft-Windows-DHCPv6-Client
+   4 Microsoft-Windows-Windows Firewall With Advanced Security
+   4 Microsoft-Windows-Ntfs
+   4 Microsoft-Windows-WLAN-AutoConfig
+   4 VfpExt
+   4 e2fnexpress
+   4 IntelHaxm
+   4 winsrvext
+   4 Microsoft-Windows-Configuration-Change-Monitor
+   3 VBoxNetLwf
+   3 Microsoft-Windows-Winlogon
+   2 Microsoft-Windows-HAL
+   2 Microsoft-Windows-WinRM
+   2 LsaSrv
+   2 VMnetuserif
+   2 RST Middleware
+   2 MEIx64
+   2 vmx86
+   2 VMnetBridge
+   1 User32
+   1 Microsoft-Windows-Hyper-V-VmSwitch
+   1 UASPStor
+oldest retained: 09/13/2026 21:24:52
+
+=== [7] C:\Windows\Logs\CBS\CBS.log (5.14 MB, 29847 lines; 2026-12-19 23:08:07 -> 2026-12-20 03:33:53) ===
+grep -c -i -E 'vhdmp|vdrvroot': 0
+grep -c -i 'wvms_|wvmbusr|wstorvsp|wvpcivsp': 49
+--- lines 11460-11472 (00:23 DISM enable -> pending) ---
+2026-12-20 00:23:42, Info                  CSI    0000000f Transaction merge required, do-not-merge flag passed.
+2026-12-20 00:23:42, Info                  CSI    00000010@2026/12/19:19:23:42.943 CSI Transaction @0x21d8460 initialized for deployment engine {d16d444c-56d8-11d5-882d-0080c847b195} with flags 00000000 and client id 'TI4.31297518_1964165492:2/Microsoft-Windows-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1'
+
+2026-12-20 00:23:42, Info                  CBS    Exec: Package: Microsoft-Windows-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1 is already in the correct state, current: Installed, targeted: Installed
+2026-12-20 00:23:42, Info                  CBS    Exec: Package: Microsoft-Windows-Common-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1 is already in the correct state, current: Installed, targeted: Installed
+2026-12-20 00:23:42, Info                  CBS    Exec: Skipping Package: Microsoft-Windows-Common-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1, Update: WindowsFoundationDelivery because it is already in the correct state.
+2026-12-20 00:23:42, Info                  CBS    Exec: Another Package has already required a reboot so transaction commit was skipped, this Package's changes need to be pended.
+2026-12-20 00:23:42, Info                  CBS    Exec: Failed to commit CSI transaction due to file in use or Component reboot required, package changes need to be pended.
+2026-12-20 00:23:42, Info                  CBS    Exec: Skipping transaction pend since nothing was changed.
+2026-12-20 00:23:42, Info                  CBS    Exec: Pended transaction, changes will be applied during shutdown/startup processing.
+2026-12-20 00:23:42, Info                  CBS    Exec: Scheduled TrustedInstaller for auto-start because we pended the transaction. [HRESULT = 0x00000000 - S_OK]
+2026-12-20 00:23:42, Info                  CBS    TI: CBS has signaled that a reboot is required.
+2026-12-20 00:23:42, Info                  CSI    00000011@2026/12/19:19:23:42.944 CSI Transaction @0x21d8460 destroyed
+--- lines 11610-11616 ---
+2026-12-20 00:23:44, Info                  CBS    Exec: Package: Microsoft-Windows-Common-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1 is already in the correct state, current: Installed, targeted: Installed
+2026-12-20 00:23:44, Info                  CBS    Exec: Skipping Package: Microsoft-Windows-Common-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1, Update: WindowsFoundationDelivery because it is already in the correct state.
+2026-12-20 00:23:44, Info                  CBS    Exec: Another Package has already required a reboot so transaction commit was skipped, this Package's changes need to be pended.
+2026-12-20 00:23:44, Info                  CBS    Exec: Failed to commit CSI transaction due to file in use or Component reboot required, package changes need to be pended.
+2026-12-20 00:23:44, Info                  CBS    Exec: Skipping transaction pend since nothing was changed.
+2026-12-20 00:23:44, Info                  CBS    Exec: Pended transaction, changes will be applied during shutdown/startup processing.
+2026-12-20 00:23:44, Info                  CBS    Exec: Scheduled TrustedInstaller for auto-start because we pended the transaction. [HRESULT = 0x00000000 - S_OK]
+--- lines 21500-21515 (02:28:40 commit failed -> CbsExecuteStateFailed) ---
+2026-12-20 02:28:40, Info                  CBS    Exec: Installing Package: Package_23_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1, Update: 5137282-1181_neutral, InstallDeployment: amd64_35a6105b442fbaf480cb2e0e4ee93b55_31bf3856ad364e35_10.0.27000.398_none_87f3485248f9bd64
+2026-12-20 02:28:40, Info                  CSI    00000285 Performing 1 operations as follows:
+  (0)  AddCat: flags: 1 catfile: \SystemRoot\WinSxS\Temp\InFlight\3eb8aceaff8fdd019b070000bc2e081f\3eb8aceaff8fdd019c070000bc2e081f_catalog
+2026-12-20 02:28:40, Info                  CBS    Exec: Install package: Package_23_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1, Update: 5137282-1182_neutral
+2026-12-20 02:28:40, Info                  CBS    Exec: Installing Package: Package_23_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1, Update: 5137282-1182_neutral, InstallDeployment: amd64_cf1caf3576255805337a4e85dbbd4d47_31bf3856ad364e35_10.0.27000.398_none_1a1ff4c43ab504ba
+2026-12-20 02:28:40, Info                  CSI    00000286 Performing 1 operations as follows:
+  (0)  AddCat: flags: 1 catfile: \SystemRoot\WinSxS\Temp\InFlight\e506adeaff8fdd019d070000bc2e081f\e506adeaff8fdd019e070000bc2e081f_catalog
+2026-12-20 02:28:40, Info                  CBS    Exec: Failed to commit CSI transaction due to file in use or Component reboot required, package changes need to be pended.
+2026-12-20 02:28:40, Info                  CBS    Setting ExecuteState key to: CbsExecuteStateFailed
+2026-12-20 02:28:40, Info                  CBS    Attempting to remove poqexec from SetupExecute
+2026-12-20 02:28:40, Info                  CBS    Removed poqexec from SetupExecute.
+2026-12-20 02:28:40, Info                  CBS    Configured poqexec to not pend to SetupExecute.
+2026-12-20 02:28:40, Info                  CSI    00000287 Performing 1263 operations as follows:
+  (0)  Uninstall:  tlc: [0b1b725eec1fd30d644b1cdd217b3d75, version 4.0.15920.116, arch amd64, pkt {l:8 b:b03f5f7f11d50a3a}]) ref: ( guid: {d16d444c-56d8-11d5-882d-0080c847b195} name: [l:79]'Package_7_for_KB5137003~31bf3856ad364e35~amd64~~10.0.9364.1.5137003-542_neutral')
+  (1)  Install:  tlc: [0b1b725eec1fd30d644b1cdd217b3d75, version 4.0.15920.116, arch amd64, pkt {l:8 b:b03f5f7f11d50a3a}]) ref: ( guid: {d16d444c-56d8-11d5-882d-0080c847b195} name: [l:79]'Package_7_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1.5137282-547_neutral' ncdata: [l:1]'8') thumbprint: [l:64 ml:65]'ab271cd0f8680ebac4
+  (2)  Uninstall:  tlc: [02bc6bd7a36b18949b2129fc0c322376, version 4.0.15920.116, arch amd64, pkt {l:8 b:b03f5f7f11d50a3a}]) ref: ( guid: {d16d444c-56d8-11d5-882d-0080c847b195} name: [l:79]'Package_8_for_KB5137003~31bf3856ad364e35~amd64~~10.0.9364.1.5137003-543_neutral')
+--- lines 26448-26472 (02:28:44 DotNetRollup_481 report + Doqe start) ---
+2026-12-20 02:28:44, Info                  CSI    00000918 Perf: LRU Cache Entries: 1823, Evictions: 0, Commit Size: 14932 KiB
+2026-12-20 02:28:44, Info                  CSI    00000919 Perf: LRU Cache Removes: 0, Skipped Removes (reserved): 0
+2026-12-20 02:28:44, Info                  CBS    FinalCommitPackagesState: Started persisting state of packages
+2026-12-20 02:28:44, Info                  CBS    Transaction UoW: {2012C4AE-FBE8-11F1-80A0-C39166AFB953} for CbsTransactionCreate
+2026-12-20 02:28:44, Info                  CBS    Reporting package change for package: Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9366.1, current: Staged, pending: Default, start: Staged, applicable: Installed, target: Installed, limit: Installed, status: 0x0, failure source: Execute, reboot required: True, client id: UpdateAgentLCU, initiated offline: False, execution sequence: 199, first merged sequ
+2026-12-20 02:28:44, Info                  CBS    Setting ExecuteState key to: ExecuteStateNone
+2026-12-20 02:28:44, Info                  CBS    Clearing HangDetect value
+2026-12-20 02:28:44, Info                  CBS    Saved last global progress. Current: 0, Limit: 1, ExecuteState: ExecuteStateNone
+2026-12-20 02:28:44, Info                  CBS    Setting ExecuteState key to: CbsExecuteStateStageDrivers
+2026-12-20 02:28:44, Info                  CBS    Clearing HangDetect value
+2026-12-20 02:28:44, Info                  CBS    Saved last global progress. Current: 0, Limit: 1, ExecuteState: ExecuteStateNone
+2026-12-20 02:28:44, Info                  CBS    Transaction UoW: {2012C4AE-FBE8-11F1-80A0-C39166AFB953} for CbsTransactionClose
+2026-12-20 02:28:44, Info                  CBS    Transaction UoW: {2012C4AE-FBE8-11F1-80A0-C39166AFB953} for CbsTransactionCommit
+2026-12-20 02:28:44, Info                  CBS    FinalCommitPackagesState: Completed persisting state of packages
+2026-12-20 02:28:44, Info                  CBS    Exec: Processing complete.  Session: 31295346_1263792191, Package: Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9366.1, Identifier: KB5137282 [HRESULT = 0x00000000 - S_OK]
+2026-12-20 02:28:44, Info                  CBS    Exec: Session: 31295346_1263792191 resumed. Reboot required: yes, Current phase: 1, Total phase: 1 [HRESULT = 0x00000000 - S_OK]
+2026-12-20 02:28:44, Info                  CBS    Shtd: Delayed session executed and pended, session: 31295346_1263792191
+2026-12-20 02:28:44, Info                  CBS    Shtd: Finalizing Execution Engine.
+2026-12-20 02:28:44, Info                  CBS    Execution Engine Finalize
+2026-12-20 02:28:44, Info                  CBS    Execution Engine Finalize
+2026-12-20 02:28:44, Info                  CBS    Execution Engine Finalize
+2026-12-20 02:28:44, Info                  CBS    Execution Engine Finalize
+2026-12-20 02:28:44, Info                  CBS    Disabling LKG boot option
+2026-12-20 02:28:44, Info                  CBS    Shtd: Initializing driver operations queue.
+2026-12-20 02:28:44, Info                  CBS    Shtd: current ExecuteState is CbsExecuteStateStageDrivers
+--- line 26452 full (package change report, KB5137282) ---
+2026-12-20 02:28:44, Info                  CBS    Reporting package change for package: Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9366.1, current: Staged, pending: Default, start: Staged, applicable: Installed, target: Installed, limit: Installed, status: 0x0, failure source: Execute, reboot required: True, client id: UpdateAgentLCU, initiated offline: False, execution sequence: 199, first merged sequence: 188, reboot reason: FILEINUSE_RMNOTREGISTERED, RM App session: 1, RM App name: SleepOnLan, FileName in use: System.dll, release type: Update, OC operation: False, download source: 0, download time (secs): 0, download status: 0x0 (S_OK), Download Size: 0 Used lower priority: False Priority changes: 0 
+--- Doqe driver staging 02:28:44 (lines 26472-26560 filtered) ---
+2026-12-20 02:28:44, Info                  CBS    Shtd: current ExecuteState is CbsExecuteStateStageDrivers
+2026-12-20 02:28:44, Info                  CBS    Free disk space check on C:. Available: 76824MB, Required size (Lang neutral): 0MB, Required size (Per language): 0MB, Languages installed: 2, Total Required: 0MB
+2026-12-20 02:28:44, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStateStageDrivers, SubStage: 0
+2026-12-20 02:28:44, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStateStageDrivers, SubStage: 1
+2026-12-20 02:28:44, Info                  CBS    Doqe: Disabling Device installs
+2026-12-20 02:28:44, Info                  CBS    Doqe: Locking driver updates, Count 7
+2026-12-20 02:28:44, Info                  CSI    0000091a Performing 1 operations as follows:
+  (0)  LockComponentPath:  path: [l:101]'\SystemRoot\WinSxS\amd64_dual_wvms_mp_windows.inf_31bf3856ad364e35_10.0.26100.1_none_fac32a260f4ab23e'
+2026-12-20 02:28:44, Info                  CSI    0000091b Performing 1 operations as follows:
+  (0)  LockComponentPath:  path: [l:93]'\SystemRoot\WinSxS\amd64_dual_wvms_pp.inf_31bf3856ad364e35_10.0.26100.1_none_1c285aae0b4b9a59'
+2026-12-20 02:28:44, Info                  CSI    0000091c Performing 1 operations as follows:
+  (0)  LockComponentPath:  path: [l:95]'\SystemRoot\WinSxS\amd64_dual_wvms_vsft.inf_31bf3856ad364e35_10.0.26100.1_none_6971367828b91512'
+2026-12-20 02:28:44, Info                  CSI    0000091d Performing 1 operations as follows:
+  (0)  LockComponentPath:  path: [l:95]'\SystemRoot\WinSxS\amd64_dual_wvms_vspp.inf_31bf3856ad364e35_10.0.26100.1_none_77aa83a317705a24'
+2026-12-20 02:28:44, Info                  CSI    0000091e Performing 1 operations as follows:
+  (0)  LockComponentPath:  path: [l:96]'\SystemRoot\WinSxS\amd64_dual_wvmbusr.inf_31bf3856ad364e35_10.0.26100.9974_none_8e847bdab0275dff'
+2026-12-20 02:28:44, Info                  CSI    0000091f Performing 1 operations as follows:
+  (0)  LockComponentPath:  path: [l:97]'\SystemRoot\WinSxS\amd64_dual_wstorvsp.inf_31bf3856ad364e35_10.0.26100.9818_none_5c8dc4156c7382ca'
+2026-12-20 02:28:44, Info                  CSI    00000920 Performing 1 operations as follows:
+  (0)  LockComponentPath:  path: [l:97]'\SystemRoot\WinSxS\amd64_dual_wvpcivsp.inf_31bf3856ad364e35_10.0.26100.9818_none_a6779b4641e04db4'
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvms_mp_windows.inf, Ranking: 1, Device-Install: 0, Key: 1, Identity: dual_wvms_mp_windows.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvms_pp.inf, Ranking: 1, Device-Install: 0, Key: 2, Identity: dual_wvms_pp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvms_vsft.inf, Ranking: 1, Device-Install: 0, Key: 3, Identity: dual_wvms_vsft.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvms_vspp.inf, Ranking: 1, Device-Install: 0, Key: 4, Identity: dual_wvms_vspp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvmbusr.inf, Ranking: 1, Device-Install: 0, Key: 5, Identity: dual_wvmbusr.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9974, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wstorvsp.inf, Ranking: 1, Device-Install: 0, Key: 6, Identity: dual_wstorvsp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9818, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvpcivsp.inf, Ranking: 1, Device-Install: 0, Key: 7, Identity: dual_wvpcivsp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9818, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Perf: Doqe: Staging started.
+2026-12-20 02:28:44, Info                  CBS    Doqe: [Forward] Staging driver updates, Count 7
+2026-12-20 02:28:44, Info                  CBS            STAGE index: 0, phase: 1, result 0, inf: wvms_mp_windows.inf
+2026-12-20 02:28:44, Info                  CBS            STAGE index: 1, phase: 1, result 0, inf: wvms_pp.inf
+2026-12-20 02:28:44, Info                  CBS            STAGE index: 2, phase: 1, result 0, inf: wvms_vsft.inf
+2026-12-20 02:28:44, Info                  CBS            STAGE index: 3, phase: 1, result 0, inf: wvms_vspp.inf
+2026-12-20 02:28:44, Info                  CBS            STAGE index: 4, phase: 1, result 0, inf: wvmbusr.inf
+2026-12-20 02:28:44, Info                  CBS            STAGE index: 5, phase: 1, result 0, inf: wstorvsp.inf
+2026-12-20 02:28:44, Info                  CBS            STAGE index: 6, phase: 1, result 0, inf: wvpcivsp.inf
+2026-12-20 02:28:44, Info                  CBS    Perf: Doqe: Staging ended.
+2026-12-20 02:28:44, Info                  CBS    Setting ExecuteState key to: CbsExecuteStatePrimitives
+2026-12-20 02:28:44, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStatePrimitives, SubStage: 0
+2026-12-20 02:28:44, Info                  CBS    Setting ExecuteState key to: CbsExecuteStatePrimitives
+2026-12-20 02:28:44, Info                  CBS    Transaction UoW: {2012C4B6-FBE8-11F1-80A0-C39166AFB953} for CbsTransactionCreate
+2026-12-20 02:28:44, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStatePrimitives, SubStage: 2
+2026-12-20 02:28:44, Info                  CBS    Shtd: Processing non-critical driver operations queue, Count 7.
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvms_mp_windows.inf, Ranking: 1, Device-Install: 0, Key: 1, Identity: dual_wvms_mp_windows.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvms_pp.inf, Ranking: 1, Device-Install: 0, Key: 2, Identity: dual_wvms_pp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvms_vsft.inf, Ranking: 1, Device-Install: 0, Key: 3, Identity: dual_wvms_vsft.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvms_vspp.inf, Ranking: 1, Device-Install: 0, Key: 4, Identity: dual_wvms_vspp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvmbusr.inf, Ranking: 1, Device-Install: 0, Key: 5, Identity: dual_wvmbusr.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9974, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wstorvsp.inf, Ranking: 1, Device-Install: 0, Key: 6, Identity: dual_wstorvsp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9818, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvpcivsp.inf, Ranking: 1, Device-Install: 0, Key: 7, Identity: dual_wvpcivsp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9818, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+2026-12-20 02:28:44, Info                  CBS    Perf: Doqe: Install started.
+2026-12-20 02:28:44, Info                  CBS    Doqe: [Forward] Installing driver updates, Count 7
+2026-12-20 02:28:44, Info                  CBS    Shtd: Changing shutdown timeout to a sliding window timeout: 900000
+2026-12-20 02:28:44, Info                  CBS    Progress: UI message updated. Operation type: Update. Stage: 0 out of 0. Percent progress: 7.
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 0, phase: 1, result 0, inf: wvms_mp_windows.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 1, phase: 1, result 0, inf: wvms_pp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 2, phase: 1, result 0, inf: wvms_vsft.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 3, phase: 1, result 0, inf: wvms_vspp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 4, phase: 1, result 0, inf: wvmbusr.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 5, phase: 1, result 0, inf: wstorvsp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 6, phase: 1, result 0, inf: wvpcivsp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 0, phase: 2, result 0, inf: wvms_mp_windows.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 1, phase: 2, result 0, inf: wvms_pp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 2, phase: 2, result 0, inf: wvms_vsft.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 3, phase: 2, result 0, inf: wvms_vspp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 4, phase: 2, result 0, inf: wvmbusr.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 5, phase: 2, result 0, inf: wstorvsp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 6, phase: 2, result 0, inf: wvpcivsp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 0, phase: 3, result 0, inf: wvms_mp_windows.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 1, phase: 3, result 0, inf: wvms_pp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 2, phase: 3, result 0, inf: wvms_vsft.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 3, phase: 3, result 0, inf: wvms_vspp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 4, phase: 3, result 0, inf: wvmbusr.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 5, phase: 3, result 0, inf: wstorvsp.inf
+2026-12-20 02:28:44, Info                  CBS            INSTALL index: 6, phase: 3, result 0, inf: wvpcivsp.inf
+2026-12-20 02:28:44, Info                  CBS    Doqe: System reboot NOT required.
+2026-12-20 02:28:44, Info                  CBS    Perf: Doqe: Install ended.
+2026-12-20 02:28:44, Info                  CBS    Shtd: Non-critical driver operations completed successfully.
+2026-12-20 02:28:44, Info                  CBS    Failed to read PreviousCurrentBuildNumber from the registry. [HRESULT = 0x80070490 - ERROR_NOT_FOUND]
+2026-12-20 02:28:44, Info                  CBS    Failed to read PendingCurrentBuildNumber from the registry. [HRESULT = 0x80070490 - ERROR_NOT_FOUND]
+2026-12-20 02:28:44, Info                  CBS    Setting ExecuteState key to: CbsExecuteStatePrimitives [2]
+2026-12-20 02:28:44, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStatePrimitives [2], SubStage: 3
+2026-12-20 02:28:44, Info                  CBS    Shtd: Processing primitive operations queue.
+2026-12-20 02:28:44, Info                  CBS    Obtained poqexec from PoqexecCmdline: C:\WINDOWS\System32\poqexec.exe /display_progress \SystemRoot\WinSxS\pending.xml
+2026-12-20 02:28:44, Info                  CBS    Removed poqexec from Configuration key.
+2026-12-20 02:28:44, Info                  CBS    Configured poqexec to pend to SetupExecute.
+2026-12-20 02:28:44, Info                  CBS    Running poqexec with: C:\WINDOWS\System32\poqexec.exe /display_progress /noreboot /transaction 4332 \SystemRoot\WinSxS\pending.xml
+2026-12-20 02:28:45, Info                  CBS    Progress: UI message updated. Operation type: Update. Stage: 0 out of 0. Percent progress: 30.
+2026-12-20 02:28:46, Info                  CSI    00000001 Direct SIL provider: Number of files opened: 1039.
+--- Startup 02:29:11-02:29:18 advanced installer ops (lines 26790-26830 filtered) ---
+2026-12-20 02:29:11, Info                  CBS    TurboContainer: Adding container source: \\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10075.1.25.mumx.esd
+2026-12-20 02:29:11, Info                  CBS    TurboContainer: Resolving update container for file: \\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10075.1.25.mumx.esd
+2026-12-20 02:29:11, Info                  CBS    TurboContainer: Added container source: \\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10075.1.25.mumx.esd, total sources: 2
+2026-12-20 02:29:11, Info                  CBS    Registered [1/3] container 'Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10075.1.25' from '\\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10075.1.25.mumx.esd'
+2026-12-20 02:29:11, Info                  CBS    TurboContainer: Adding container source: \\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10248.1.23.mumx.esd
+2026-12-20 02:29:11, Info                  CBS    TurboContainer: Resolving update container for file: \\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10248.1.23.mumx.esd
+2026-12-20 02:29:11, Info                  CBS    TurboContainer: Added container source: \\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10248.1.23.mumx.esd, total sources: 3
+2026-12-20 02:29:11, Info                  CBS    Registered [2/3] container 'Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10248.1.23' from '\\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10248.1.23.mumx.esd'
+2026-12-20 02:29:11, Info                  CBS    TurboContainer: Adding container source: \\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.9974.1.23.mumx.esd
+2026-12-20 02:29:11, Info                  CBS    TurboContainer: Resolving update container for file: \\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.9974.1.23.mumx.esd
+2026-12-20 02:29:11, Info                  CBS    TurboContainer: Added container source: \\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.9974.1.23.mumx.esd, total sources: 4
+2026-12-20 02:29:11, Info                  CBS    Registered [3/3] container 'Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.9974.1.23' from '\\?\C:\WINDOWS\Servicing\MumX\Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.9974.1.23.mumx.esd'
+2026-12-20 02:29:11, Info                  CBS    Virtual Edition: Microsoft-Windows-IoTEnterpriseEdition will be mapped to: Microsoft-Windows-ProfessionalEdition
+2026-12-20 02:29:11, Info                  CBS    Session: 31297518_1982377318 initialized by client DISM Package Manager Provider
+2026-12-20 02:29:11, Info                  CBS    Retrieved original failure status: 0x00000000, last forward execute state: CbsExecuteStateStageDrivers
+2026-12-20 02:29:11, Info                  CBS    SetProgressMessage: progressMessageStage: 0, ExecuteState: ExecuteStateNone, SubStage: 0
+2026-12-20 02:29:11, Info                  CBS    Startup: current ExecuteState is CbsExecuteStateUnstageDrivers
+2026-12-20 02:29:11, Info                  CBS    SetProgressMessage: progressMessageStage: 0, ExecuteState: CbsExecuteStateUnstageDrivers, SubStage: 0
+2026-12-20 02:29:11, Info                  CBS    Disabling LKG boot option
+2026-12-20 02:29:11, Info                  CBS    Startup: Initializing driver operations queue.
+2026-12-20 02:29:11, Info                  CBS    Startup: Initializing advanced operation queue.
+2026-12-20 02:29:11, Info                  CBS    Startup: Changing logon timeout to a sliding window timeout: 900000
+2026-12-20 02:29:11, Info                  CSI    00000004 Perf: LRU Cache Initialize @0xf5cf9de0; Maximum Size: 1024 MiB; Initial Elements: 10485
+2026-12-20 02:29:11, Info                  CSI    00000005 CSI Store 793109648 initialized
+2026-12-20 02:29:11, Info                  CBS    Startup: Waiting for SC autostart event
+2026-12-20 02:29:11, Info                  CBS    Startup: SC autostart event signaled
+2026-12-20 02:29:11, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStateUnstageDrivers, SubStage: 0
+2026-12-20 02:29:11, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStateUnstageDrivers, SubStage: 1
+2026-12-20 02:29:11, Info                  CBS    Setting ExecuteState key to: CbsExecuteStateDeviceInstalls
+2026-12-20 02:29:11, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStateDeviceInstalls, SubStage: 0
+2026-12-20 02:29:11, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStateDeviceInstalls, SubStage: 2
+2026-12-20 02:29:11, Info                  CBS    Perf: Doqe: Device installs started.
+2026-12-20 02:29:11, Info                  CBS    Doqe: Enabling Device installs
+2026-12-20 02:29:11, Info                  CBS    Doqe: Waiting for device installs to complete.
+2026-12-20 02:29:11, Info                  CBS    Doqe: Device installs complete.
+2026-12-20 02:29:11, Info                  CBS    Perf: Doqe: Device installs ended.
+2026-12-20 02:29:11, Info                  CBS    Setting ExecuteState key to: CbsExecuteStateResolvePending
+2026-12-20 02:29:11, Info                  CBS    SetProgressMessage: progressMessageStage: -1, ExecuteState: CbsExecuteStateResolvePending, SubStage: 0
+2026-12-20 02:29:11, Info                  CBS    Startup: Processing advanced operation queue, startupPhase: 0
+2026-12-20 02:29:11, Info                  CSI    00000006 IAdvancedInstallerAwareStore_ResolvePendingTransactions (call 1) (flags = 0000000a, progress = NULL, phase = 0, pdwDisposition = @0xa3d834
+2026-12-20 02:29:11, Info                  CSI    00000007 Creating NT transaction (seq 1)
+--- Startup package completions 02:29:18 (selected: lines 28258, 28264, 28270, 28279, 28282, 28310, 28374, 28405, 28406, 28410) ---
+2026-12-20 02:29:18, Info                  CBS    Startup: Package: Microsoft-OneCore-IsolatedUserMode-merged-Package~31bf3856ad364e35~amd64~~10.0.26100.10075 completed startup processing, new state: Installed, original: Installed, targeted: Installed.  hr = 0x0
+2026-12-20 02:29:18, Info                  CBS    Startup: Package: Microsoft-OneCore-IsolatedUserMode-Package~31bf3856ad364e35~amd64~~10.0.26100.10075 completed startup processing, new state: Installed, original: Installed, targeted: Installed.  hr = 0x0
+2026-12-20 02:29:18, Info                  CBS    Startup: Package: Microsoft-OneCore-VirtualizationBasedSecurity-Package~31bf3856ad364e35~amd64~~10.0.26100.10075 completed startup processing, new state: Installed, original: Installed, targeted: Installed.  hr = 0x0
+2026-12-20 02:29:18, Info                  CBS    Reporting package change completion for package: Microsoft-Windows-HyperV-OptionalFeature-VirtualMachinePlatform-Client-Disabled-Package~31bf3856ad364e35~amd64~~10.0.26100.1, current: Installed, original: Installed, target: Installed, status: 0x0, failure source: Not Applicable, failure details: "(null)", client id: DISM Package Manager Provider, initiated offline: Fa
+2026-12-20 02:29:18, Info                  CBS    Startup: Package: Microsoft-Windows-HyperV-OptionalFeature-VirtualMachinePlatform-Client-Package~31bf3856ad364e35~amd64~~10.0.26100.10075 completed startup processing, new state: Installed, original: Staged, targeted: Installed.  hr = 0x0
+2026-12-20 02:29:18, Info                  CBS    Startup: Package: Microsoft-Windows-Kernel-Package-IsolatedUserMode-Events-Package~31bf3856ad364e35~amd64~~10.0.26100.8737 completed startup processing, new state: Installed, original: Installed, targeted: Installed.  hr = 0x0
+2026-12-20 02:29:18, Info                  CBS    Reporting package change completion for package: Microsoft-Windows-Lxss-Optional-Package~31bf3856ad364e35~amd64~~10.0.26100.10068, current: Installed, original: Installed, target: Installed, status: 0x0, failure source: Not Applicable, failure details: "(null)", client id: DISM Package Manager Provider, initiated offline: False, execution sequence: 188, first merged s
+2026-12-20 02:29:18, Info                  CBS    Reporting package change completion for package: Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9366.1, current: Installed, original: Staged, target: Installed, status: 0x0, failure source: Not Applicable, failure details: "(null)", client id: UpdateAgentLCU, initiated offline: False, execution sequence: 199, first merged sequence: 188, pending decision: Pa
+2026-12-20 02:29:18, Info                  CBS    Startup: Package: Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9366.1 completed startup processing, new state: Installed, original: Staged, targeted: Installed.  hr = 0x0
+2026-12-20 02:29:18, Info                  CBS    Clearing original failure status: 0x00000000
+2026-12-20 02:29:18, Info                  CBS    Setting ExecuteState key to: ExecuteStateNone
+2026-12-20 02:29:18, Info                  CBS    Saved last global progress. Current: 0, Limit: 1, ExecuteState: ExecuteStateNone
+2026-12-20 02:29:18, Info                  CBS    Reporting capability session finalize status: 0x0, client id: DISM Package Manager Provider, reboot count: 1, capabilities: Windows.HyperV.OptionalFeature.VirtualMachinePlatform.Client.Disabled~, state: Installed, ID: 31297119_2186549506, RetryID: (null), retryStatus: 0, torn state reservicing: 0x80004001, download source: 0
+--- count of 'Advanced installer' ops lines during 02:29 startup + S_OK count ---
+62
+--- error-ish lines in CBS.log (count) ---
+0
+--- (continued) CBS.log Failed/Warning line counts ---
+grep -c 'Failed' = 10 ; lines with 0x8xxxxxxx HRESULT = 7 ; 'Warning' = 5 (all WatsonHelper File already set)
+3813:2026-12-19 23:08:11, Warning                      WatsonHelper: File already set: [C:\WINDOWS\Logs\MoSetup\UpdateAgent.log]
+3814:2026-12-19 23:08:11, Warning                      WatsonHelper: File already set: [C:\WINDOWS\Logs\MoSetup\ActionList.xml]
+3815:2026-12-19 23:08:11, Warning                      WatsonHelper: File already set: [C:\WINDOWS\Logs\MoSetup\DeviceInventory.xml]
+3816:2026-12-19 23:08:11, Warning                      WatsonHelper: File already set: [C:\WINDOWS\Logs\MoSetup\ualite.log]
+3817:2026-12-19 23:08:11, Warning                      WatsonHelper: File already set: [C:\WINDOWS\Logs\MoSetup\ualite-msix.log]
+11467:2026-12-20 00:23:42, Info                  CBS    Exec: Failed to commit CSI transaction due to file in use or Component reboot required, package changes need to be pended.
+11613:2026-12-20 00:23:44, Info                  CBS    Exec: Failed to commit CSI transaction due to file in use or Component reboot required, package changes need to be pended.
+21507:2026-12-20 02:28:40, Info                  CBS    Exec: Failed to commit CSI transaction due to file in use or Component reboot required, package changes need to be pended.
+21508:2026-12-20 02:28:40, Info                  CBS    Setting ExecuteState key to: CbsExecuteStateFailed
+26550:2026-12-20 02:28:44, Info                  CBS    Failed to read PreviousCurrentBuildNumber from the registry. [HRESULT = 0x80070490 - ERROR_NOT_FOUND]
+26551:2026-12-20 02:28:44, Info                  CBS    Failed to read PendingCurrentBuildNumber from the registry. [HRESULT = 0x80070490 - ERROR_NOT_FOUND]
+26578:2026-12-20 02:28:46, Info                  CBS    Failed to move C:\WINDOWS\CbsTemp to C:\WINDOWS\SystemTemp\CbsTemp._ForDelete\{E3004B0A-146D-41C8-860F-EB8B4501DA6D}. [HRESULT = 0x80070005 - E_ACCESSDENIED]
+26579:2026-12-20 02:28:46, Info                  CBS    Failed to move 'C:\WINDOWS\CbsTemp' [HRESULT = 0x80070005 - E_ACCESSDENIED]
+26580:2026-12-20 02:28:46, Info                  CBS    Failed to mark CbsTemp content for deletion. [HRESULT = 0x80070005 - E_ACCESSDENIED]
+28410:2026-12-20 02:29:18, Info                  CBS    Reporting capability session finalize status: 0x0, client id: DISM Package Manager Provider, reboot count: 1, capabilities: Windows.HyperV.OptionalFeature.VirtualMachinePlatform.Client.Disabled~, state: Installed, ID: 31297119_2186549506, Retry
+28499:2026-12-20 02:29:19, Info                  CBS    Failed to query registry value: CbsArmAfterReboot [HRESULT = 0x80070002 - ERROR_FILE_NOT_FOUND]
+--- line 26452 full text ---
+2026-12-20 02:28:44, Info                  CBS    Reporting package change for package: Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9366.1, current: Staged, pending: Default, start: Staged, applicable: Installed, target: Installed, limit: Installed, status: 0x0, failure source: Execute, reboot required: True, client id: UpdateAgentLCU, initiated offline: False, execution sequence: 199, first merged sequence: 188, reboot reason: FILEINUSE_RMNOTREGISTERED, RM App session: 1, RM App name: SleepOnLan, FileName in use: System.dll, release type: Update, OC operation: False, download source: 0, download time (secs): 0, download status: 0x0 (S_OK), Download Size: 0 Used lower priority: False Priority changes: 0 
+
+=== [8] CbsPersist logs: list ===
+-rw-r--r-- 1 Ignat 197121 353805069 2026-12-11 11:37 /c/Windows/Logs/CBS/CbsPersist_20261211111830.log
+-rw-r--r-- 1 Ignat 197121 359986573 2026-12-12 08:37 /c/Windows/Logs/CBS/CbsPersist_20261212081626.log
+-rw-r--r-- 1 Ignat 197121 350260525 2026-12-12 13:22 /c/Windows/Logs/CBS/CbsPersist_20261212111830.log
+-rw-r--r-- 1 Ignat 197121 358375586 2026-12-13 21:47 /c/Windows/Logs/CBS/CbsPersist_20261214043855.log
+-rw-r--r-- 1 Ignat 197121 356212020 2026-12-19 21:42 /c/Windows/Logs/CBS/CbsPersist_20261219180807.log
+
+=== [8] CbsPersist logs: all lines matching vhdmp|vdrvroot (case-insensitive) ===
+--- /c/Windows/Logs/CBS/CbsPersist_20261211111830.log ---
+count: 6
+868343:2026-12-11 11:33:45, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10251, Update: 122E7A70EB28294B943F28FF2B487BDFFA8C3A79BEF02E30A9C30B3F99897E95, PinDeployment: amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26
+868345:2026-12-11 11:33:45, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10251, Update: 927F119017E54CF21059DB8821B87260C708EE7D1F2A3C3948326633EC99AF7A, PinDeployment: amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100
+1347938:2026-12-11 11:35:27, Info                  SXS        D(70) C(2702) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1347939:2026-12-11 11:35:27, Info                  SXS        D(70) C(2703) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1348746:2026-12-11 11:35:27, Info                  SXS        D(72) C(3299) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1348749:2026-12-11 11:35:27, Info                  SXS        D(72) C(3301) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+--- /c/Windows/Logs/CBS/CbsPersist_20261212081626.log ---
+count: 29
+872570:2026-12-12 08:20:46, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 122E7A70EB28294B943F28FF2B487BDFFA8C3A79BEF02E30A9C30B3F99897E95, PinDeployment: amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26
+872572:2026-12-12 08:20:46, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 927F119017E54CF21059DB8821B87260C708EE7D1F2A3C3948326633EC99AF7A, PinDeployment: amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100
+1341657:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5043080-x64\WinSxS\Manifests\amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26100.1591_none_57c475a1e1472c32.manifest in directory local source
+1341658:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5143899-x64\WinSxS\Manifests\amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26100.1591_none_57c475a1e1472c32.manifest in directory local source
+1341659:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\Package_for_RollupFix~~amd64~~26100.10253.1.1\WinSxS\Manifests\amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26100.1591_none_57c475a1e1472c32.manifest in directory local source
+1341660:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5043080-x64\amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26100.1591_none_57c475a1e1472c32.manifest in directory local source
+1341661:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5143899-x64\amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26100.1591_none_57c475a1e1472c32.manifest in directory local source
+1341662:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\Package_for_RollupFix~~amd64~~26100.10253.1.1\amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26100.1591_none_57c475a1e1472c32.manifest in directory local source
+1341663:2026-12-12 08:22:58, Info                  CBS    Exec: Resolving Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 122E7A70EB28294B943F28FF2B487BDFFA8C3A79BEF02E30A9C30B3F99897E95, PinDeployment: amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26100.1591_none_
+1341665:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5043080-x64\WinSxS\Manifests\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1341666:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5143899-x64\WinSxS\Manifests\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1341667:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\Package_for_RollupFix~~amd64~~26100.10253.1.1\WinSxS\Manifests\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1341668:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5043080-x64\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1341669:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5143899-x64\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1341670:2026-12-12 08:22:58, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\Package_for_RollupFix~~amd64~~26100.10253.1.1\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1341671:2026-12-12 08:22:58, Info                  CBS    Exec: Resolving Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 927F119017E54CF21059DB8821B87260C708EE7D1F2A3C3948326633EC99AF7A, PinDeployment: amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d7
+1344388:2026-12-12 08:22:59, Info                  SXS    Pinning deployment dual_vdrvroot.inf, version 10.0.26100.1591, arch amd64, type [l:14]'dualModeDriver'
+1344389:2026-12-12 08:22:59, Info                  SXS    D(63) C(85) Staging deployment dual_vhdmp.inf, version 10.0.26100.10248, arch amd64, type [l:14]'dualModeDriver'
+1344432:2026-12-12 08:22:59, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5043080-x64\WinSxS\Manifests\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1344435:2026-12-12 08:22:59, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5143899-x64\WinSxS\Manifests\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1344436:2026-12-12 08:22:59, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\Package_for_RollupFix~~amd64~~26100.10253.1.1\WinSxS\Manifests\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1344438:2026-12-12 08:22:59, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5043080-x64\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1344440:2026-12-12 08:22:59, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\metadata\Windows11.0-KB5143899-x64\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1344442:2026-12-12 08:22:59, Info                  CBS    Exec: Not able to find \\?\C:\WINDOWS\SoftwareDistribution\Download\d64120ac7a6f0888\Package_for_RollupFix~~amd64~~26100.10253.1.1\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a.manifest in directory local source
+1348096:2026-12-12 08:22:59, Info                  SXS        D(58) C(3482) Staging component HyperV-Storage-VHD-VHDMP, version 10.0.26100.1591, arch amd64
+1363202:2026-12-12 08:23:03, Info                  SXS        D(1007) C(13184) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1363214:2026-12-12 08:23:03, Info                  SXS        D(1007) C(13186) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1363438:2026-12-12 08:23:03, Info                  SXS        D(1009) C(13414) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1363439:2026-12-12 08:23:03, Info                  SXS        D(1009) C(13415) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+--- /c/Windows/Logs/CBS/CbsPersist_20261212111830.log ---
+count: 6
+860892:2026-12-12 13:18:32, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 122E7A70EB28294B943F28FF2B487BDFFA8C3A79BEF02E30A9C30B3F99897E95, PinDeployment: amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26
+860894:2026-12-12 13:18:32, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 927F119017E54CF21059DB8821B87260C708EE7D1F2A3C3948326633EC99AF7A, PinDeployment: amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100
+1335492:2026-12-12 13:20:14, Info                  SXS        D(72) C(2761) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1335501:2026-12-12 13:20:14, Info                  SXS        D(72) C(2763) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1336826:2026-12-12 13:20:14, Info                  SXS        D(70) C(3407) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1336837:2026-12-12 13:20:14, Info                  SXS        D(70) C(3408) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+--- /c/Windows/Logs/CBS/CbsPersist_20261214043855.log ---
+count: 6
+888963:2026-12-13 21:26:22, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 122E7A70EB28294B943F28FF2B487BDFFA8C3A79BEF02E30A9C30B3F99897E95, PinDeployment: amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26
+888965:2026-12-13 21:26:22, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 927F119017E54CF21059DB8821B87260C708EE7D1F2A3C3948326633EC99AF7A, PinDeployment: amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100
+1362488:2026-12-13 21:28:08, Info                  SXS        D(72) C(3398) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1362489:2026-12-13 21:28:08, Info                  SXS        D(72) C(3399) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1362685:2026-12-13 21:28:08, Info                  SXS        D(70) C(3436) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1362686:2026-12-13 21:28:08, Info                  SXS        D(70) C(3437) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+--- /c/Windows/Logs/CBS/CbsPersist_20261219180807.log ---
+count: 6
+872279:2026-12-19 21:25:35, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 122E7A70EB28294B943F28FF2B487BDFFA8C3A79BEF02E30A9C30B3F99897E95, PinDeployment: amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26
+872281:2026-12-19 21:25:35, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 927F119017E54CF21059DB8821B87260C708EE7D1F2A3C3948326633EC99AF7A, PinDeployment: amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100
+1323437:2026-12-19 21:27:28, Info                  SXS        D(70) C(2193) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1323442:2026-12-19 21:27:28, Info                  SXS        D(70) C(2196) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1324013:2026-12-19 21:27:28, Info                  SXS        D(72) C(2375) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1324014:2026-12-19 21:27:28, Info                  SXS        D(72) C(2376) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+--- key lines from CbsPersist_20261219180807.log (1,361,539 lines; 2026-12-14 09:38:55 -> 2026-12-19 21:42:46) ---
+56257: 2026-12-19 21:08:02, Info                  CBS    Startup: BlockTime: 10800000ms, BlockTimeIncrement: 900000ms
+56258: 2026-12-19 21:08:02, Info                  CBS    SetProgressMessage: progressMessageStage: 0, ExecuteState: ExecuteStateNone, SubStage: 0
+56259: 2026-12-19 21:08:02, Info                  CBS    Startup: Autostart without going through shutdown first, ExecuteState: CbsExecuteStateStageDrivers; assuming an improper shutdown and skipping servicing for now
+56260: 2026-12-19 21:08:02, Info                  CBS    Signaling SCM to continue starting services
+56261: 2026-12-19 21:08:02, Info                  CBS    Aborted processing startup actions, requiring shutdown processing and will try startup processing again in the future.
+56262: 2026-12-19 21:08:02, Info                  CBS    No content found - 'C:\WINDOWS\SystemTemp\CbsTemp._ForDelete'
+56270: 2026-12-19 21:08:02, Info                  CBS    Startup processing thread terminated normally
+56271: 2026-12-19 21:08:02, Info                  CBS    TiWorker signaled for shutdown, going to exit.
+872279: 2026-12-19 21:25:35, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 122E7A70EB28294B943F28FF2B487BDFFA8C3A79BEF02E30A9C30B3F99897E95, PinDeployment: amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26100.1591_none_57c475a1e1472c32 with payload
+872281: 2026-12-19 21:25:35, Info                  CBS    MFL: Resolving deployments for Package: Microsoft-Windows-Client-Desktop-Required-Package0412~31bf3856ad364e35~amd64~~10.0.26100.10253, Update: 927F119017E54CF21059DB8821B87260C708EE7D1F2A3C3948326633EC99AF7A, PinDeployment: amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a with payload
+1323437: 2026-12-19 21:27:28, Info                  SXS        D(70) C(2193) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1323442: 2026-12-19 21:27:28, Info                  SXS        D(70) C(2196) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1324013: 2026-12-19 21:27:28, Info                  SXS        D(72) C(2375) Staging component vdrvroot.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1324014: 2026-12-19 21:27:28, Info                  SXS        D(72) C(2376) Staging component vhdmp.inf.Resources, version 10.0.26100.1591, arch amd64, culture [l:5]'en-US'
+1334955: 2026-12-19 21:27:30, Info                  CBS    Reporting package change for package: Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10253.1.1, current: Absent, pending: Default, start: Absent, applicable: Installed, target: Staged, limit: Staged, status: 0x0, failure source: Resolve, reboot required: False, client id: UpdateAgentLCU, initiated offline: False, execution sequence: 194, first merged seq
+1334956: 2026-12-19 21:27:30, Info                  CBS    Reporting package change completion for package: Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10253.1.1, current: Absent, original: Absent, target: Staged, status: 0x800f081f, failure source: Resolve, failure details: "(null)", client id: UpdateAgentLCU, initiated offline: False, execution sequence: 194, first merged sequence: 188, pending decision: Pe
+1334968: 2026-12-19 21:27:30, Info                  CBS    Exec: Installation failed and store corruption mark found, attempt auto corruption repair.
+1334969: 2026-12-19 21:27:30, Info                  CBS    Exec: Processing complete.  Session: 31297493_2932031156, Package: Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.1742.1.10, Identifier: KB5043080 [HRESULT = 0x800f081f - CBS_E_SOURCE_MISSING]
+1342085: 2026-12-19 21:27:57, Info                  CSI    00000909 Warning: Unable to repair payload file ([l:11]'iiscore.dll') for component ([l:102 ml:140]'wow64_microsoft-windows-i..rewebenginebinaries_31bf3856ad364e35_10.0.26100.10248_none_e7a710ee07a3e7c6') from backups directory with disposition (2). A backup file may not exist or may be corrupt. Falling back to WU.
+1342086: 2026-12-19 21:27:57, Info                  CSI    0000090a Warning: Unable to repair payload file ([l:11]'iiscore.dll') for component ([l:102 ml:140]'amd64_microsoft-windows-i..rewebenginebinaries_31bf3856ad364e35_10.0.26100.10248_none_dd52669bd34325cb') from backups directory with disposition (2). A backup file may not exist or may be corrupt. Falling back to WU.
+1342087: 2026-12-19 21:28:46, Error                 CSI    0000090b@2026/12/19:16:28:46.865 (F) Attempting to mark store corrupt with category [l:18 ml:19]'CorruptPayloadFile'[gle=0x80004005]
+1342088: 2026-12-19 21:28:46, Info                  CSI    0000090c Direct SIL provider: Number of files opened: 173098.
+1342089: 2026-12-19 21:28:46, Info                  CSI    0000090d@2026/12/19:16:28:46.866 Corruption detection complete. numCorruptions = 3, Disp = 1.
+1361190: 2026-12-19 21:40:00, Info                  CBS    Renamed MumX from Windows11.0-KB5132057-x64.mumx.esd to Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10075.1.25.mumx.esd
+1361336: 2026-12-19 21:40:41, Error                 CBS    Blob not found: amd64_microsoft-windows-smbdirect_31bf3856ad364e35_10.0.26100.9818_none_e5fb56a84333f567\r\smbdirect.sys: HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)
+1361340: 2026-12-19 21:40:41, Info                  CBS    Repr: No payload available for repair. CSI metadata corruption also found, will process CSI repair.
+1361352: 2026-12-19 21:40:41, Info                  CBS    Failed to repair store. [HRESULT = 0x800f0915 - CBS_E_REPAIR_CONTENT_MISSING]
+1361368: 2026-12-19 21:40:41, Info                  CBS    Total Detected Corruption:	3
+1361369: 2026-12-19 21:40:41, Info                  CBS    	CBS MumX Corruption:	0
+1361370: 2026-12-19 21:40:41, Info                  CBS    	CBS Manifest Corruption:	0
+1361371: 2026-12-19 21:40:41, Info                  CBS    	CBS Metadata Corruption:	0
+1361372: 2026-12-19 21:40:41, Info                  CBS    	CSI Manifest Corruption:	0
+1361373: 2026-12-19 21:40:41, Info                  CBS    	CSI Metadata Corruption:	0
+1361374: 2026-12-19 21:40:41, Info                  CBS    	CSI Payload Corruption:	3
+1361375: 2026-12-19 21:40:41, Info                  CBS    	CSI FileFlags Corrupt:	0
+1361376: 2026-12-19 21:40:41, Info                  CBS    Total Repaired Corruption:	0
+1361394: 2026-12-19 21:40:41, Info                  CBS    Exec: Processing complete, session(Corruption Repairing): 31297493_3622829330 [HRESULT = 0x800f0915 - CBS_E_REPAIR_CONTENT_MISSING]
+--- end of CbsPersist_20261219180807.log ---
+2026-12-19 21:42:46, Info                  CBS    Winlogon: Unloading SysNotify DLL
+2026-12-19 21:42:46, Info                  CBS    Lock: Lock removed: WinlogonNotifyLock, level: 8, total lock:6
+2026-12-19 21:42:46, Info                  CBS    Ending TrustedInstaller finalization.
+
+=== [9] C:\Windows\Logs\DISM\dism.log ===
+-rw-r--r-- 1 Ignat 197121 1244111 2026-12-20 03:45 /c/Windows/Logs/DISM/dism.log
+lines: 7961
+grep -c -i -E 'vhdmp|vdrvroot': 0
+grep -c -i -E 'VirtualMachinePlatform|Subsystem-Linux|Lxss': 72
+--- lines matching VirtualMachinePlatform|Subsystem-Linux|Lxss (2026-12-18..2026-12-20) ---
+5624:2026-12-18 00:44:23, Info                  DISM   DISM.EXE: Executing command line: dism  /online /Get-FeatureInfo /FeatureName:VirtualMachinePlatform 
+5654:2026-12-18 00:44:23, Info                  DISM   DISM Package Manager: PID=29148 TID=13716 Processing the top level command token(get-featureinfo). - CPackageManagerCLIHandler::Private_ValidateCmdLine
+5657:2026-12-18 00:44:23, Info                  DISM   DISM Package Manager: PID=29148 TID=13716 Encountered the option "featurename" with value "VirtualMachinePlatform" - CPackageManagerCLIHandler::Private_GetPackagesFromCommandLine
+5658:2026-12-18 00:44:23, Info                  DISM   DISM Package Manager: PID=29148 TID=13716 Encountered an unknown option "featurename" with value "VirtualMachinePlatform" - CPackageManagerCLIHandler::Private_GetPackagesFromCommandLine
+5659:2026-12-18 00:44:24, Info                  DISM   DISM Package Manager: PID=29148 TID=13716 Feature VirtualMachinePlatform with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5680:2026-12-18 00:44:24, Info                  DISM   DISM.EXE: Executing command line: dism  /online /Get-FeatureInfo /FeatureName:Microsoft-Windows-Subsystem-Linux 
+5710:2026-12-18 00:44:24, Info                  DISM   DISM Package Manager: PID=5092 TID=20092 Processing the top level command token(get-featureinfo). - CPackageManagerCLIHandler::Private_ValidateCmdLine
+5713:2026-12-18 00:44:24, Info                  DISM   DISM Package Manager: PID=5092 TID=20092 Encountered the option "featurename" with value "Microsoft-Windows-Subsystem-Linux" - CPackageManagerCLIHandler::Private_GetPackagesFromCommandLine
+5714:2026-12-18 00:44:24, Info                  DISM   DISM Package Manager: PID=5092 TID=20092 Encountered an unknown option "featurename" with value "Microsoft-Windows-Subsystem-Linux" - CPackageManagerCLIHandler::Private_GetPackagesFromCommandLine
+5715:2026-12-18 00:44:25, Info                  DISM   DISM Package Manager: PID=5092 TID=20092 Feature Microsoft-Windows-Subsystem-Linux with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5736:2026-12-18 00:44:25, Info                  DISM   DISM.EXE: Executing command line: dism  /online /Get-FeatureInfo /FeatureName:Microsoft-Hyper-V 
+5766:2026-12-18 00:44:25, Info                  DISM   DISM Package Manager: PID=19008 TID=32724 Processing the top level command token(get-featureinfo). - CPackageManagerCLIHandler::Private_ValidateCmdLine
+5769:2026-12-18 00:44:25, Info                  DISM   DISM Package Manager: PID=19008 TID=32724 Encountered the option "featurename" with value "Microsoft-Hyper-V" - CPackageManagerCLIHandler::Private_GetPackagesFromCommandLine
+5770:2026-12-18 00:44:25, Info                  DISM   DISM Package Manager: PID=19008 TID=32724 Encountered an unknown option "featurename" with value "Microsoft-Hyper-V" - CPackageManagerCLIHandler::Private_GetPackagesFromCommandLine
+5771:2026-12-18 00:44:26, Info                  DISM   DISM Package Manager: PID=19008 TID=32724 Feature Microsoft-Hyper-V with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5851:2026-12-18 00:45:05, Info                  DISM   API: PID=28988 TID=21132 Input parameters: Session: 2, Identifier: (null), PackageIdentifier: 0 - DismGetFeaturesExInternal
+5859:2026-12-18 00:45:05, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature Printing-XPSServices-Features with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5860:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature TelnetClient with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5861:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature TFTP with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5862:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature TIFFIFilter with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5863:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature VirtualMachinePlatform with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5864:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature Client-ProjFS with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5865:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature SimpleTCP with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5866:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WorkFolders-Client with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5867:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature NetFx3 with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5868:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WCF-HTTP-Activation with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5869:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WCF-NonHTTP-Activation with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5870:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-WebServerRole with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5871:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-WebServer with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5872:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-CommonHttpFeatures with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5873:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-HttpErrors with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5874:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-HttpRedirect with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5875:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-ApplicationDevelopment with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5876:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-Security with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5877:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-RequestFiltering with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5878:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-NetFxExtensibility with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5879:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-NetFxExtensibility45 with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5880:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-HealthAndDiagnostics with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5881:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-HttpLogging with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5882:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-LoggingLibraries with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5883:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-RequestMonitor with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5884:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-HttpTracing with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5885:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-URLAuthorization with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5886:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-IPSecurity with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5887:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-Performance with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5888:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-HttpCompressionDynamic with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5889:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-WebServerManagementTools with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5890:2026-12-18 00:45:07, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-ManagementScriptingTools with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5891:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-IIS6ManagementCompatibility with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5892:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-Metabase with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5893:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WAS-WindowsActivationService with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5894:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WAS-ProcessModel with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5895:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WAS-NetFxEnvironment with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5896:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WAS-ConfigurationAPI with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5897:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature IIS-HostableWebCore with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5898:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WCF-Services45 with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5899:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WCF-HTTP-Activation45 with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5900:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WCF-TCP-Activation45 with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5901:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WCF-Pipe-Activation45 with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+5902:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WCF-MSMQ-Activation45 with CBS state 4(CbsInstallStateStaged) being mapped to dism state 4(DISM_INSTALL_STATE_STAGED) - CDISMPackageFeature::LogInstallStateMapping
+--- tail 25 ---
+2026-12-20 03:45:29, Info                  DISM   API: PID=15936 TID=19492 Successfully enqueued command object - CCommandThread::EnqueueCommandObject
+2026-12-20 03:45:29, Info                  DISM   API: PID=15936 TID=8536 ExecuteLoop: CommandQueue signaled - CCommandThread::ExecuteLoop
+2026-12-20 03:45:29, Info                  DISM   API: PID=15936 TID=8536 Successfully dequeued command object - CCommandThread::DequeueCommandObject
+2026-12-20 03:45:29, Info                  DISM   API: PID=15936 TID=8536 ExecuteLoop: Cancel signaled - CCommandThread::ExecuteLoop
+2026-12-20 03:45:29, Info                  DISM   API: PID=15936 TID=8536 Leave CCommandThread::ExecuteLoop - CCommandThread::ExecuteLoop
+2026-12-20 03:45:30, Info                  DISM   DISM Package Manager: PID=18676 TID=3156 Finalizing CBS core. - CDISMPackageManager::Finalize
+2026-12-20 03:45:30, Info                  DISM   DISM Manager: PID=15936 TID=8536 Closing session event handle 0xd58 - CDISMManager::CleanupImageSessionEntry
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=8536 Leave CCommandThread::CommandThreadProcedureStub - CCommandThread::CommandThreadProcedureStub
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=19492 GetReferenceCount hr: 0x0 - CSessionTable::RemoveSession
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=19492 Refcount for DismSession= 1s 0 - CSessionTable::RemoveSession
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=19492 Successfully enqueued command object - CCommandThread::EnqueueCommandObject
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=12240 ExecuteLoop: CommandQueue signaled - CCommandThread::ExecuteLoop
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=12240 Successfully dequeued command object - CCommandThread::DequeueCommandObject
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=12240 ExecuteLoop: Cancel signaled - CCommandThread::ExecuteLoop
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=12240 Leave CCommandThread::ExecuteLoop - CCommandThread::ExecuteLoop
+2026-12-20 03:45:30, Info                  DISM   PID=15936 TID=12240 Temporarily setting the scratch directory. This may be overridden by user later. - CDISMManager::FinalConstruct
+2026-12-20 03:45:30, Info                  DISM   PID=15936 TID=12240 Scratch directory set to 'C:\Users\Ignat\AppData\Local\Temp\'. - CDISMManager::put_ScratchDir
+2026-12-20 03:45:30, Info                  DISM   PID=15936 TID=12240 DismCore.dll version: 10.0.26100.10068 - CDISMManager::FinalConstruct
+2026-12-20 03:45:30, Info                  DISM   Initialized Panther logging at C:\WINDOWS\Logs\DISM\dism.log
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=12240 Leave CCommandThread::CommandThreadProcedureStub - CCommandThread::CommandThreadProcedureStub
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=19492 Deleted g_internalDismSession - DismShutdownInternal
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=19492 Shutdown SessionTable - DismShutdownInternal
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=19492 DismApi.dll:                                          - DismShutdownInternal
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=19492 DismApi.dll: <----- Ending DismApi.dll session -----> - DismShutdownInternal
+2026-12-20 03:45:30, Info                  DISM   API: PID=15936 TID=19492 DismApi.dll:                                          - DismShutdownInternal
+--- DISM clean filter: DISM.EXE command lines + feature state + versions (12-18..12-20) ---
+5611:2026-12-18 00:44:23, Info                  DISM   PID=2924 TID=16772 DismCore.dll version: 10.0.26100.10068 - CDISMManager::FinalConstruct
+5621:2026-12-18 00:44:23, Info                  DISM   DISM.EXE: Host machine information: OS Version=10.0.26200, Running architecture=amd64, Number of processors=20
+5624:2026-12-18 00:44:23, Info                  DISM   DISM.EXE: Executing command line: dism  /online /Get-FeatureInfo /FeatureName:VirtualMachinePlatform 
+5640:2026-12-18 00:44:23, Info                  DISM   DISM.EXE: Target image information: OS Version=10.0.26200.10075, Image architecture=amd64
+5648:2026-12-18 00:44:23, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+5653:2026-12-18 00:44:23, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+5667:2026-12-18 00:44:24, Info                  DISM   PID=16252 TID=9128 DismCore.dll version: 10.0.26100.10068 - CDISMManager::FinalConstruct
+5677:2026-12-18 00:44:24, Info                  DISM   DISM.EXE: Host machine information: OS Version=10.0.26200, Running architecture=amd64, Number of processors=20
+5680:2026-12-18 00:44:24, Info                  DISM   DISM.EXE: Executing command line: dism  /online /Get-FeatureInfo /FeatureName:Microsoft-Windows-Subsystem-Linux 
+5696:2026-12-18 00:44:24, Info                  DISM   DISM.EXE: Target image information: OS Version=10.0.26200.10075, Image architecture=amd64
+5704:2026-12-18 00:44:24, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+5709:2026-12-18 00:44:24, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+5723:2026-12-18 00:44:25, Info                  DISM   PID=16828 TID=12784 DismCore.dll version: 10.0.26100.10068 - CDISMManager::FinalConstruct
+5733:2026-12-18 00:44:25, Info                  DISM   DISM.EXE: Host machine information: OS Version=10.0.26200, Running architecture=amd64, Number of processors=20
+5736:2026-12-18 00:44:25, Info                  DISM   DISM.EXE: Executing command line: dism  /online /Get-FeatureInfo /FeatureName:Microsoft-Hyper-V 
+5752:2026-12-18 00:44:25, Info                  DISM   DISM.EXE: Target image information: OS Version=10.0.26200.10075, Image architecture=amd64
+5760:2026-12-18 00:44:25, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+5765:2026-12-18 00:44:25, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+5781:2026-12-18 00:45:05, Info                  DISM   API: PID=28988 TID=21132 DismApi.dll: Host machine information: OS Version=10.0.26200, Running architecture=amd64, Number of processors=20 - DismInitializeInternal
+5806:2026-12-18 00:45:05, Info                  DISM   PID=28988 TID=9956 DismCore.dll version: 10.0.26100.10068 - CDISMManager::FinalConstruct
+5844:2026-12-18 00:45:05, Info                  DISM   API: PID=28988 TID=9956 Target image information: OS Version=10.0.26200.10075, Image architecture=amd64 - CDismCore::LogImageSessionDetails
+5858:2026-12-18 00:45:05, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+5867:2026-12-18 00:45:06, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature NetFx3 with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5898:2026-12-18 00:45:08, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WCF-Services45 with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5941:2026-12-18 00:45:10, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature MediaPlayback with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5942:2026-12-18 00:45:10, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature WindowsMediaPlayer with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5946:2026-12-18 00:45:10, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature Printing-PrintToPDFServices-Features with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5947:2026-12-18 00:45:10, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature LegacyComponents with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5948:2026-12-18 00:45:10, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature DirectPlay with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5949:2026-12-18 00:45:10, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature MSRDC-Infrastructure with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5950:2026-12-18 00:45:10, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature NetFx4-AdvSrvs with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5952:2026-12-18 00:45:10, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature Windows-Defender-Default-Definitions with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5962:2026-12-18 00:45:11, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature SearchEngine-Client-Package with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+5965:2026-12-18 00:45:11, Info                  DISM   DISM Package Manager: PID=24840 TID=26592 Feature Microsoft-RemoteDesktopConnection with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6016:2026-12-18 00:45:13, Info                  DISM   PID=28988 TID=26476 DismCore.dll version: 10.0.26100.10068 - CDISMManager::FinalConstruct
+6025:2026-12-18 00:47:45, Info                  DISM   PID=12128 TID=3744 DismCore.dll version: 10.0.26100.10068 - CDISMManager::FinalConstruct
+6035:2026-12-18 00:47:45, Info                  DISM   DISM.EXE: Host machine information: OS Version=10.0.26200, Running architecture=amd64, Number of processors=20
+6038:2026-12-18 00:47:45, Info                  DISM   DISM.EXE: Executing command line: "C:\WINDOWS\system32\Dism.exe" /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+6054:2026-12-18 00:47:45, Info                  DISM   DISM.EXE: Target image information: OS Version=10.0.26200.10075, Image architecture=amd64
+6062:2026-12-18 00:47:46, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+6067:2026-12-18 00:47:46, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+6075:2026-12-18 00:47:54, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+6081:2026-12-18 00:47:54, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+6082:2026-12-18 00:47:54, Info                  DISM   DISM Package Manager: PID=7512 TID=22940 Feature Microsoft-Windows-Subsystem-Linux with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6091:2026-12-18 00:47:55, Info                  DISM   PID=28064 TID=23012 DismCore.dll version: 10.0.26100.10068 - CDISMManager::FinalConstruct
+6101:2026-12-18 00:47:55, Info                  DISM   DISM.EXE: Host machine information: OS Version=10.0.26200, Running architecture=amd64, Number of processors=20
+6104:2026-12-18 00:47:55, Info                  DISM   DISM.EXE: Executing command line: "C:\WINDOWS\system32\Dism.exe" /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+6120:2026-12-18 00:47:55, Info                  DISM   DISM.EXE: Target image information: OS Version=10.0.26200.10075, Image architecture=amd64
+6128:2026-12-18 00:47:55, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+6133:2026-12-18 00:47:55, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+6141:2026-12-18 00:48:01, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+6147:2026-12-18 00:48:01, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+6148:2026-12-18 00:48:02, Info                  DISM   DISM Package Manager: PID=23288 TID=31364 Feature VirtualMachinePlatform with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6159:2026-12-18 00:48:02, Info                  DISM   API: PID=30008 TID=8988 DismApi.dll: Host machine information: OS Version=10.0.26200, Running architecture=amd64, Number of processors=20 - DismInitializeInternal
+6184:2026-12-18 00:48:02, Info                  DISM   PID=30008 TID=27016 DismCore.dll version: 10.0.26100.10068 - CDISMManager::FinalConstruct
+6222:2026-12-18 00:48:02, Info                  DISM   API: PID=30008 TID=27016 Target image information: OS Version=10.0.26200.10075, Image architecture=amd64 - CDismCore::LogImageSessionDetails
+6236:2026-12-18 00:48:02, Info                  CSI    00000001 Shim considered [l:124]'\??\C:\WINDOWS\WinSxS\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\wcp.dll' : got STATUS_SUCCESS
+6241:2026-12-18 00:48:03, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature VirtualMachinePlatform with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6245:2026-12-18 00:48:03, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature NetFx3 with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6276:2026-12-18 00:48:05, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature WCF-Services45 with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6319:2026-12-18 00:48:07, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature MediaPlayback with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6320:2026-12-18 00:48:07, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature WindowsMediaPlayer with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6324:2026-12-18 00:48:07, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature Printing-PrintToPDFServices-Features with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6325:2026-12-18 00:48:07, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature LegacyComponents with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6326:2026-12-18 00:48:07, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature DirectPlay with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6327:2026-12-18 00:48:07, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature MSRDC-Infrastructure with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6328:2026-12-18 00:48:07, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature NetFx4-AdvSrvs with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6330:2026-12-18 00:48:07, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature Windows-Defender-Default-Definitions with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6340:2026-12-18 00:48:08, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature SearchEngine-Client-Package with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+6343:2026-12-18 00:48:08, Info                  DISM   DISM Package Manager: PID=13888 TID=21884 Feature Microsoft-RemoteDesktopConnection with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInstallStateMapping
+--- DISM.EXE command lines on 12-20 (all) ---
+6501:2026-12-20 00:23:37, Info                  DISM   DISM.EXE: Executing command line: "C:\WINDOWS\system32\Dism.exe" /online /get-featureinfo /featurename:VirtualMachinePlatform
+6557:2026-12-20 00:23:38, Info                  DISM   DISM.EXE: Executing command line: "C:\WINDOWS\system32\Dism.exe" /online /get-featureinfo /featurename:Microsoft-Windows-Subsystem-Linux
+6613:2026-12-20 00:23:41, Info                  DISM   DISM.EXE: Executing command line: "C:\WINDOWS\system32\Dism.exe" /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+6679:2026-12-20 00:23:43, Info                  DISM   DISM.EXE: Executing command line: "C:\WINDOWS\system32\Dism.exe" /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+6745:2026-12-20 02:29:51, Info                  DISM   DISM.EXE: Executing command line: dism   
+6764:2026-12-20 03:10:42, Info                  DISM   DISM.EXE: Executing command line: "C:\WINDOWS\system32\Dism.exe" /online /get-featureinfo /featurename:Microsoft-Windows-Subsystem-Linux
+6820:2026-12-20 03:10:43, Info                  DISM   DISM.EXE: Executing command line: "C:\WINDOWS\system32\Dism.exe" /online /get-featureinfo /featurename:VirtualMachinePlatform
+--- Feature state lines on 12-20 for VirtualMachinePlatform / Subsystem-Linux ---
+6536:2026-12-20 00:23:38, Info                  DISM   DISM Package Manager: PID=16900 TID=17044 Feature VirtualMachinePlatform with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInst
+6592:2026-12-20 00:23:39, Info                  DISM   DISM Package Manager: PID=8956 TID=6120 Feature Microsoft-Windows-Subsystem-Linux with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature
+6657:2026-12-20 00:23:43, Info                  DISM   DISM Package Manager: PID=13244 TID=16444 Feature VirtualMachinePlatform with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInst
+6723:2026-12-20 00:23:45, Info                  DISM   DISM Package Manager: PID=8592 TID=18736 Feature Microsoft-Windows-Subsystem-Linux with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeatur
+6799:2026-12-20 03:10:43, Info                  DISM   DISM Package Manager: PID=3616 TID=11360 Feature Microsoft-Windows-Subsystem-Linux with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeatur
+6855:2026-12-20 03:10:44, Info                  DISM   DISM Package Manager: PID=14052 TID=2632 Feature VirtualMachinePlatform with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInsta
+6943:2026-12-20 03:40:07, Info                  DISM   DISM Package Manager: PID=19992 TID=20232 Feature Microsoft-Windows-Subsystem-Linux with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeatu
+7053:2026-12-20 03:40:08, Info                  DISM   DISM Package Manager: PID=11176 TID=21304 Feature VirtualMachinePlatform with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInst
+7493:2026-12-20 03:45:26, Info                  DISM   DISM Package Manager: PID=11280 TID=19312 Feature Microsoft-Windows-Subsystem-Linux with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeatu
+7603:2026-12-20 03:45:27, Info                  DISM   DISM Package Manager: PID=19568 TID=2380 Feature VirtualMachinePlatform with CBS state 7(CbsInstallStateInstalled) being mapped to dism state 7(DISM_INSTALL_STATE_INSTALLED) - CDISMPackageFeature::LogInsta
+
+=== [10] C:\Windows\INF\setupapi.dev.log (CP1252; 46793 lines) ===
+-rw-r--r-- 1 Ignat 197121 3265331 2026-12-20 02:29 /c/Windows/INF/setupapi.dev.log
+grep -a -c -i -E 'vhdmp|vdrvroot|MsVhdHba': 104
+--- all lines matching vhdmp|vdrvroot|MsVhdHba ---
+1597:     sto: {Stage Driver Package: C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9974_none_2a62d1faa9be4c46\vhdmp.inf} 10:29:11.837
+1602:     inf:      {Query Configurability: C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9974_none_2a62d1faa9be4c46\vhdmp.inf} 10:29:11.838
+1603:     inf:           Driver package 'vhdmp.inf' is configurable.
+1606:     sto:      {Core Driver Package Import: vhdmp.inf_amd64_fa1eced90c759b09} 10:29:11.839
+1610:     flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9974_none_2a62d1faa9be4c46\vhdmp.inf' to 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf'.
+1611:     flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9974_none_2a62d1faa9be4c46\vhdmp.sys' to 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.sys'.
+1613:     idb:           {Register Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 10:29:11.841
+1614:     idb:                Created driver package object 'vhdmp.inf_amd64_fa1eced90c759b09' in SYSTEM database node.
+1615:     idb:                Driver INF file object 'vhdmp.inf' already exists in SYSTEM database node.
+1616:     idb:                Registered driver package 'vhdmp.inf_amd64_fa1eced90c759b09' with 'vhdmp.inf'.
+2561:     sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 10:29:13.147
+2562:     sto:      Driver Package = vhdmp.inf_amd64_fa1eced90c759b09
+2563:     idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 10:29:13.147
+2564:     idb:           Changing active driver package from 'vhdmp.inf_amd64_7560e00283dece12' to 'vhdmp.inf_amd64_fa1eced90c759b09'.
+2565:     cpy:           Unpublished 'vhdmp.inf'.
+2566:     idb:           Deindexed 1 driver file for 'vhdmp.inf_amd64_7560e00283dece12'.
+2567:     idb:           Deindexed 2 device IDs for 'vhdmp.inf_amd64_7560e00283dece12'.
+2568:     cpy:           Published 'vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf' to 'vhdmp.inf'.
+2569:     idb:           Indexed 1 driver file for 'vhdmp.inf_amd64_fa1eced90c759b09'.
+2570:     idb:           Indexed 2 device IDs for 'vhdmp.inf_amd64_fa1eced90c759b09'.
+9472:     sto: No effective section names for 'vhdmp.inf'.
+9473:     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf}
+9479:     idb:           vhdmp.inf_amd64_fa1eced90c759b09 (active)
+9480:     idb:           vhdmp.inf_amd64_7560e00283dece12
+9482:     inf:           Section Name = vhdmp_inst
+9483:     inf:           {Add Service: vhdmp}
+9488:     inf:                Image Path    = \SystemRoot\System32\drivers\vhdmp.sys
+9490:     inf:                Updated service 'vhdmp'.
+9492:     inf:           Hardware Id  = {8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+9493:     inf:           {Configure Driver Configuration: vhdmp_inst}
+9494:     inf:                Service Name  = vhdmp
+9499:     flq:           Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.sys' to 'C:\WINDOWS\System32\drivers\vhdmp.sys'.
+9500:     idb:           Last driver package 'vhdmp.inf_amd64_7560e00283dece12' to copy 'C:\WINDOWS\System32\drivers\vhdmp.sys' needs reconfiguration.
+13613:     sto: {Update Device Drivers: vhdmp.inf} 10:29:15.463
+19744:     sto: {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12\vhdmp.inf} 10:29:16.715
+19745:     sto:      Driver Package = vhdmp.inf_amd64_7560e00283dece12
+19746:     idb:      {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12\vhdmp.inf} 10:29:16.715
+19747:     idb:           Driver package 'vhdmp.inf_amd64_fa1eced90c759b09' is already active.
+19749:     cpy:      Published 'vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf' to 'vhdmp.inf'.
+20050:     sto: Higher version of 'vhdmp.inf' is currently reflected.
+20051:     sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf
+20506:     sto: {Unstage Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12\vhdmp.inf} 10:30:01.755
+20511:     sto:      {Core Driver Package Delete: vhdmp.inf_amd64_7560e00283dece12} 10:30:01.755
+20514:     idb:           {Unregister Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12\vhdmp.inf} 10:30:01.755
+20515:     idb:                Unregistered driver package 'vhdmp.inf_amd64_7560e00283dece12' from 'vhdmp.inf'.
+20516:     idb:                Deleted driver package object 'vhdmp.inf_amd64_7560e00283dece12' from SYSTEM database node.
+20517:     idb:                Driver packages registered to 'vhdmp.inf':
+20518:     idb:                     vhdmp.inf_amd64_fa1eced90c759b09
+20520:     cpy:           {Delete Directory: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12} 10:30:01.757
+21319:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+21335:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+23127:     sto: {Stage Driver Package: C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10068_none_d71c597fa6ecb3de\vhdmp.inf} 16:46:20.761
+23132:     inf:      {Query Configurability: C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10068_none_d71c597fa6ecb3de\vhdmp.inf} 16:46:20.762
+23133:     inf:           Driver package 'vhdmp.inf' is configurable.
+23136:     sto:      {Core Driver Package Import: vhdmp.inf_amd64_b8aaefd6be99c41d} 16:46:20.763
+23140:     flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10068_none_d71c597fa6ecb3de\vhdmp.inf' to 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf'.
+23141:     flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10068_none_d71c597fa6ecb3de\vhdmp.sys' to 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.sys'.
+23143:     idb:           {Register Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf} 16:46:20.764
+23144:     idb:                Created driver package object 'vhdmp.inf_amd64_b8aaefd6be99c41d' in SYSTEM database node.
+23145:     idb:                Driver INF file object 'vhdmp.inf' already exists in SYSTEM database node.
+23146:     idb:                Registered driver package 'vhdmp.inf_amd64_b8aaefd6be99c41d' with 'vhdmp.inf'.
+24526:     sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf} 16:46:21.739
+24527:     sto:      Driver Package = vhdmp.inf_amd64_b8aaefd6be99c41d
+24528:     idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf} 16:46:21.740
+24529:     idb:           Changing active driver package from 'vhdmp.inf_amd64_fa1eced90c759b09' to 'vhdmp.inf_amd64_b8aaefd6be99c41d'.
+24530:     cpy:           Unpublished 'vhdmp.inf'.
+24531:     idb:           Deindexed 1 driver file for 'vhdmp.inf_amd64_fa1eced90c759b09'.
+24532:     idb:           Deindexed 2 device IDs for 'vhdmp.inf_amd64_fa1eced90c759b09'.
+24533:     cpy:           Published 'vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf' to 'vhdmp.inf'.
+24534:     idb:           Indexed 1 driver file for 'vhdmp.inf_amd64_b8aaefd6be99c41d'.
+24535:     idb:           Indexed 2 device IDs for 'vhdmp.inf_amd64_b8aaefd6be99c41d'.
+26560:     sto: No effective section names for 'vhdmp.inf'.
+26561:     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf}
+26567:     idb:           vhdmp.inf_amd64_b8aaefd6be99c41d (active)
+26568:     idb:           vhdmp.inf_amd64_fa1eced90c759b09
+26570:     inf:           Section Name = vhdmp_inst
+26571:     inf:           {Add Service: vhdmp}
+26576:     inf:                Image Path    = \SystemRoot\System32\drivers\vhdmp.sys
+26578:     inf:                Updated service 'vhdmp'.
+26580:     inf:           Hardware Id  = {8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+26581:     inf:           {Configure Driver Configuration: vhdmp_inst}
+26582:     inf:                Service Name  = vhdmp
+26587:     flq:           Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.sys' to 'C:\WINDOWS\System32\drivers\vhdmp.sys'.
+26588:     idb:           Last driver package 'vhdmp.inf_amd64_fa1eced90c759b09' to copy 'C:\WINDOWS\System32\drivers\vhdmp.sys' needs reconfiguration.
+31579:     sto: {Update Device Drivers: vhdmp.inf} 16:46:25.495
+38803:     sto: {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:46:26.827
+38804:     sto:      Driver Package = vhdmp.inf_amd64_fa1eced90c759b09
+38805:     idb:      {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:46:26.827
+38806:     idb:           Driver package 'vhdmp.inf_amd64_b8aaefd6be99c41d' is already active.
+38808:     cpy:      Published 'vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf' to 'vhdmp.inf'.
+39149:     sto: Higher version of 'vhdmp.inf' is currently reflected.
+39150:     sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf
+39968:     sto: {Unstage Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:47:08.427
+39973:     sto:      {Core Driver Package Delete: vhdmp.inf_amd64_fa1eced90c759b09} 16:47:08.428
+39976:     idb:           {Unregister Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:47:08.428
+39977:     idb:                Unregistered driver package 'vhdmp.inf_amd64_fa1eced90c759b09' from 'vhdmp.inf'.
+39978:     idb:                Deleted driver package object 'vhdmp.inf_amd64_fa1eced90c759b09' from SYSTEM database node.
+39979:     idb:                Driver packages registered to 'vhdmp.inf':
+39980:     idb:                     vhdmp.inf_amd64_b8aaefd6be99c41d
+39982:     cpy:           {Delete Directory: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09} 16:47:08.429
+40742:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+40758:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+46771:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+46787:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+--- Nov 11 vhdmp 9974 Reflect section (lines 9468-9503) ---
+     flq:           Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\spaceport.inf_amd64_919d0abd390df580\spacedump.sys' to 'C:\WINDOWS\System32\drivers\spacedump.sys'.
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 10:29:14.813
+     sto:      Driver configuration complete.
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     sto: No effective section names for 'vhdmp.inf'.
+     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf}
+     sto:      Flags          = 0x00020FFF
+     inf:      Config Options = IsolationCompat
+     inf:      Class GUID     = {4d36e97b-e325-11ce-bfc1-08002be10318}
+     inf:      Class Options  = Configurable BootCritical
+     idb:      Driver packages:
+     idb:           vhdmp.inf_amd64_fa1eced90c759b09 (active)
+     idb:           vhdmp.inf_amd64_7560e00283dece12
+     inf:      {Configure Driver: Microsoft VHD Loopback Controller}
+     inf:           Section Name = vhdmp_inst
+     inf:           {Add Service: vhdmp}
+     inf:                Flags         = 0x2
+     inf:                Start Type    = 3
+     inf:                Service Type  = 1
+     inf:                Error Control = 1
+     inf:                Image Path    = \SystemRoot\System32\drivers\vhdmp.sys
+     inf:                Group         = SCSI miniport
+     inf:                Updated service 'vhdmp'.
+     inf:           {Add Service: exit(0x00000000)}
+     inf:           Hardware Id  = {8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+     inf:           {Configure Driver Configuration: vhdmp_inst}
+     inf:                Service Name  = vhdmp
+     inf:                Config Flags  = 0x00000000
+     inf:           {Configure Driver Configuration: exit(0x00000000)}
+     inf:      {Configure Driver: exit(0x00000000)}
+     flq:      {FILE_QUEUE_COMMIT} 10:29:14.819
+     flq:           Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.sys' to 'C:\WINDOWS\System32\drivers\vhdmp.sys'.
+     idb:           Last driver package 'vhdmp.inf_amd64_7560e00283dece12' to copy 'C:\WINDOWS\System32\drivers\vhdmp.sys' needs reconfiguration.
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 10:29:14.821
+     sto:      Driver configuration complete.
+     sto: {Reflect Driver Package: exit(0x00000000)}
+--- Nov 20 vhdmp 10068 Reflect section (lines 26558-26592) + Update Device Drivers (31577-31586) ---
+     sto:      Driver configuration complete.
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     sto: No effective section names for 'vhdmp.inf'.
+     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf}
+     sto:      Flags          = 0x00020FFF
+     inf:      Config Options = IsolationCompat
+     inf:      Class GUID     = {4d36e97b-e325-11ce-bfc1-08002be10318}
+     inf:      Class Options  = Configurable BootCritical
+     idb:      Driver packages:
+     idb:           vhdmp.inf_amd64_b8aaefd6be99c41d (active)
+     idb:           vhdmp.inf_amd64_fa1eced90c759b09
+     inf:      {Configure Driver: Microsoft VHD Loopback Controller}
+     inf:           Section Name = vhdmp_inst
+     inf:           {Add Service: vhdmp}
+     inf:                Flags         = 0x2
+     inf:                Start Type    = 3
+     inf:                Service Type  = 1
+     inf:                Error Control = 1
+     inf:                Image Path    = \SystemRoot\System32\drivers\vhdmp.sys
+     inf:                Group         = SCSI miniport
+     inf:                Updated service 'vhdmp'.
+     inf:           {Add Service: exit(0x00000000)}
+     inf:           Hardware Id  = {8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+     inf:           {Configure Driver Configuration: vhdmp_inst}
+     inf:                Service Name  = vhdmp
+     inf:                Config Flags  = 0x00000000
+     inf:           {Configure Driver Configuration: exit(0x00000000)}
+     inf:      {Configure Driver: exit(0x00000000)}
+     flq:      {FILE_QUEUE_COMMIT} 16:46:22.654
+     flq:           Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.sys' to 'C:\WINDOWS\System32\drivers\vhdmp.sys'.
+     idb:           Last driver package 'vhdmp.inf_amd64_fa1eced90c759b09' to copy 'C:\WINDOWS\System32\drivers\vhdmp.sys' needs reconfiguration.
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 16:46:22.658
+     sto:      Driver configuration complete.
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     sto: No effective section names for 'pci.inf'.
+     sto:      Updated drivers for 1 device node.
+     sto: {Update Device Drivers: exit(0x00000000)} 16:46:25.495
+     sto: {Update Device Drivers: vhdmp.inf} 16:46:25.495
+     sto:      Driver Version = 06/21/2006,10.0.26100.10068
+     sto:      No device nodes require driver updates.
+     sto: {Update Device Drivers: exit(0x00000000)} 16:46:25.496
+     sto: {Update Device Drivers: pci.inf} 16:46:25.496
+     sto:      Driver Version = 06/21/2006,10.0.26100.10068
+     sto:      {Update Device: ACPI\PNP0A08\0}
+     sto:           Using driver package 'oem172.inf' that includes 'pci.inf'.
+--- Dec 19 boot session + Dec 19 21:08 Delete Device sections summary ---
+[Boot Session: 2026/12/19 21:07:52.500]
+
+>>>  [Restart Device - SWD\WPDBUSENUM\{5EBCB79C-8416-11F1-BFF6-A036BC26F243}#0000000007500000]
+>>>  Section start 2026/12/19 21:08:03.410
+      cmd: "C:\Program Files\datronicsoft\spacedesk\spacedeskService.exe"
+<ins>
+
+>>>  [Delete Device - HID\VID_0C45&PID_672E&MI_01&COL04\7&299A27DD&0&0003]
+     17 <<<  [Exit status: SUCCESS]
+      1 >>>  [Query Driver Requirements (Query Windows Update driver requirements) - {42c92c9b-7f01-a24e-9254-192d7685f096}]
+      1 >>>  [Delete Device - USB\VID_23A9&PID_EF18\7286657B061F696A]
+      1 >>>  [Delete Device - USB\VID_0C45&PID_672E\5&2CF64626&0&5]
+      1 >>>  [Delete Device - USB\VID_0C45&PID_672E&MI_01\6&1FC2F959&0&0001]
+      1 >>>  [Delete Device - USB\VID_0C45&PID_672E&MI_00\6&1FC2F959&0&0000]
+      1 >>>  [Delete Device - USB\VID_04E8&PID_6860\RZ8T124Q7ZY]
+      1 >>>  [Delete Device - USB\VID_04E8&PID_6860\R8YL201GM9V]
+      1 >>>  [Delete Device - USB\VID_04E8&PID_6860&MODEM\6&432B502&4&0001]
+      1 >>>  [Delete Device - USB\VID_04E8&PID_6860&MODEM\6&1FB9AEBC&1&0001]
+      1 >>>  [Delete Device - USBSTOR\DISK&VEN_USB&PROD_SG_FLASH&REV_1.00\7286657B061F696A&0]
+      1 >>>  [Delete Device - STORAGE\VOLUME\{91382B46-E93C-11F1-809F-FB071D1D2A4D}#0000001D4A000000]
+--- Dec 19 21:24:06 Apple USB device install (lines 46044-46062) ---
+>>>  Section start 2026/12/19 21:24:06.522
+      cmd: "C:\WINDOWS\uus\AMD64\wuaucltcore.exe" /DeploymentHandlerFullPath \\?\C:\Windows\UUS\AMD64\UpdateDeploy.dll /ClassId eeaa0522-2edf-4481-96aa-e4a1affe9fb9 /RunHandlerComServer
+     dvs: Flags: 0x00000000
+     dvs: {Query Driver Install Requirements: C:\WINDOWS\SoftwareDistribution\Download\Install} 21:24:06.522
+     dvs:      Driver 'c:\windows\softwaredistribution\download\install\appleusb.inf' is not imported yet.
+     dvs:      Found 0/1 driver packages already imported.
+     dvs:      {Query Device Driver Requirements: USB\VID_05AC&PID_12A8\96f1358c160e0307eae12c001854bc0a1852bb2c} 21:24:06.539
+     dvs:           Device is not present so driver cannot be updated.
+     dvs:      {Query Device Driver Requirements - exit(0x00000000)} 21:24:06.540
+     dvs:      Calculating estimated install time 21:24:06.550
+     dvs:      Estimated install time: 5000 ms 21:24:06.551
+     dvs: {Query Driver Install Requirements - exit(0x00000000)} 21:24:06.552
+<<<  Section end 2026/12/19 21:24:06.552
+<<<  [Exit status: SUCCESS]
+
+
+>>>  [Device Install (Install Windows Update driver) - usb\vid_05ac&pid_12a8]
+>>>  Section start 2026/12/19 21:24:06.552
+      cmd: "C:\WINDOWS\uus\AMD64\wuaucltcore.exe" /DeploymentHandlerFullPath \\?\C:\Windows\UUS\AMD64\UpdateDeploy.dll /ClassId eeaa0522-2edf-4481-96aa-e4a1affe9fb9 /RunHandlerComServer
+--- Dec 20 02:28:44.254 Disable Device Install / 02:28:44.259 Stage Driver Updates header ---
+>>>  Section start 2026/12/20 02:28:44.254
+      cmd: C:\WINDOWS\winsxs\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\TiWorker.exe -Embedding
+     ump: DeviceInstall service is not started.
+<<<  Section end 2026/12/20 02:28:44.254
+<<<  [Exit status: SUCCESS]
+
+
+>>>  [Stage Driver Updates]
+>>>  Section start 2026/12/20 02:28:44.259
+      cmd: C:\WINDOWS\winsxs\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\TiWorker.exe -Embedding
+     sto: Image State        = Specialized
+     sto: Image Architecture = amd64
+     sto: Image OS Version   = 10.0.26200
+     sto: Image Product Type = WinNT
+     sto: Driver Updates     = 7
+     sto: {Stage Driver Package: C:\WINDOWS\WinSxS\amd64_dual_wvms_mp_windows.inf_31bf3856ad364e35_10.0.26100.1_none_fac32a260f4ab23e\wvms_mp_windows.inf} 02:28:44.283
+     inf:      Provider       = Microsoft
+     inf:      Class GUID     = {4d36e972-e325-11ce-bfc1-08002be10318}
+--- driver packages seen in Stage Driver Updates 02:28:44 (lines 46153-46340): Publish/Import names ---
+     sto:      {Core Driver Package Import: wvms_mp_windows.inf_amd64_ff9a4204bc669b25} 02:28:44.290
+     sto:      {Core Driver Package Import: exit(0x00000000)} 02:28:44.294
+     sto:      {Core Driver Package Import: wvms_pp.inf_amd64_bfcd0b01c43eee91} 02:28:44.296
+     sto:      {Core Driver Package Import: exit(0x00000000)} 02:28:44.298
+     sto:      {Core Driver Package Import: wvms_vsft.inf_amd64_bf03868e5ea7bcdd} 02:28:44.301
+     sto:      {Core Driver Package Import: exit(0x00000000)} 02:28:44.303
+     sto:      {Core Driver Package Import: wvms_vspp.inf_amd64_ca9d783358d61f7d} 02:28:44.306
+     sto:      {Core Driver Package Import: exit(0x00000000)} 02:28:44.308
+     sto:      {Core Driver Package Import: wvmbusr.inf_amd64_9a6c765bad32a002} 02:28:44.311
+     sto:      {Core Driver Package Import: exit(0x00000000)} 02:28:44.314
+     sto:      {Core Driver Package Import: wstorvsp.inf_amd64_6b4184b620ec3742} 02:28:44.317
+     sto:      {Core Driver Package Import: exit(0x00000000)} 02:28:44.320
+     sto:      {Core Driver Package Import: wvpcivsp.inf_amd64_be40a69860f44a32} 02:28:44.323
+     sto:      {Core Driver Package Import: exit(0x00000000)} 02:28:44.326
+--- Dec 20 02:28:44.328 Install Driver Updates (lines 46341-46692): headers + inf names + 'No device nodes' ---
+>>>  Section start 2026/12/20 02:28:44.328
+     sto: Driver Updates     = 7
+     sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_mp_windows.inf_amd64_ff9a4204bc669b25\wvms_mp_windows.inf} 02:28:44.339
+     idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_mp_windows.inf_amd64_ff9a4204bc669b25\wvms_mp_windows.inf} 02:28:44.339
+     idb:      {Publish Driver Package: exit(0x00000000)} 02:28:44.345
+     sto: {Publish Driver Package: exit(0x00000000)} 02:28:44.346
+     sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_pp.inf_amd64_bfcd0b01c43eee91\wvms_pp.inf} 02:28:44.346
+     idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_pp.inf_amd64_bfcd0b01c43eee91\wvms_pp.inf} 02:28:44.346
+     idb:      {Publish Driver Package: exit(0x00000000)} 02:28:44.349
+     sto: {Publish Driver Package: exit(0x00000000)} 02:28:44.349
+     sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_vsft.inf_amd64_bf03868e5ea7bcdd\wvms_vsft.inf} 02:28:44.349
+     idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_vsft.inf_amd64_bf03868e5ea7bcdd\wvms_vsft.inf} 02:28:44.349
+     idb:      {Publish Driver Package: exit(0x00000000)} 02:28:44.352
+     sto: {Publish Driver Package: exit(0x00000000)} 02:28:44.352
+     sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_vspp.inf_amd64_ca9d783358d61f7d\wvms_vspp.inf} 02:28:44.352
+     idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_vspp.inf_amd64_ca9d783358d61f7d\wvms_vspp.inf} 02:28:44.353
+     idb:      {Publish Driver Package: exit(0x00000000)} 02:28:44.355
+     sto: {Publish Driver Package: exit(0x00000000)} 02:28:44.355
+     sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvmbusr.inf_amd64_9a6c765bad32a002\wvmbusr.inf} 02:28:44.356
+     idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvmbusr.inf_amd64_9a6c765bad32a002\wvmbusr.inf} 02:28:44.356
+     idb:      {Publish Driver Package: exit(0x00000000)} 02:28:44.360
+     sto: {Publish Driver Package: exit(0x00000000)} 02:28:44.361
+     sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wstorvsp.inf_amd64_6b4184b620ec3742\wstorvsp.inf} 02:28:44.361
+     idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wstorvsp.inf_amd64_6b4184b620ec3742\wstorvsp.inf} 02:28:44.361
+     idb:      {Publish Driver Package: exit(0x00000000)} 02:28:44.366
+     sto: {Publish Driver Package: exit(0x00000000)} 02:28:44.366
+     sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvpcivsp.inf_amd64_be40a69860f44a32\wvpcivsp.inf} 02:28:44.367
+     idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvpcivsp.inf_amd64_be40a69860f44a32\wvpcivsp.inf} 02:28:44.367
+     idb:      {Publish Driver Package: exit(0x00000000)} 02:28:44.372
+     sto: {Publish Driver Package: exit(0x00000000)} 02:28:44.372
+     sto: {Cache Device Nodes: exit(0x00000000)} 02:28:44.403
+     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_mp_windows.inf_amd64_ff9a4204bc669b25\wvms_mp_windows.inf}
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 02:28:44.409
+     sto: {Reflect Critical Driver Package: exit(0x00000000)}
+     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_pp.inf_amd64_bfcd0b01c43eee91\wvms_pp.inf}
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 02:28:44.411
+     sto: {Reflect Critical Driver Package: exit(0x00000000)}
+     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_vsft.inf_amd64_bf03868e5ea7bcdd\wvms_vsft.inf}
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 02:28:44.413
+     sto: {Reflect Critical Driver Package: exit(0x00000000)}
+     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvms_vspp.inf_amd64_ca9d783358d61f7d\wvms_vspp.inf}
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 02:28:44.416
+     sto: {Reflect Critical Driver Package: exit(0x00000000)}
+     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvmbusr.inf_amd64_9a6c765bad32a002\wvmbusr.inf}
+     dvi:      {Configure Device: exit(0x00000000)} 02:28:44.418
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     dvi:      {Configure Device: exit(0x00000000)} 02:28:44.420
+     inf:                Created new service 'vmbusr'.
+     inf:           {Add Service: exit(0x00000000)}
+     inf:           {Configure Driver Configuration: exit(0x00000000)}
+     inf:      {Configure Driver: exit(0x00000000)}
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 02:28:44.428
+     sto: {Reflect Critical Driver Package: exit(0x00000000)}
+     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wstorvsp.inf_amd64_6b4184b620ec3742\wstorvsp.inf}
+     dvi:      {Configure Device: exit(0x00000000)} 02:28:44.430
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     dvi:      {Configure Device: exit(0x00000000)} 02:28:44.432
+     inf:                Created new service 'storvsp'.
+     inf:           {Add Service: exit(0x00000000)}
+     inf:           {Configure Driver Configuration: exit(0x00000000)}
+     inf:      {Configure Driver: exit(0x00000000)}
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 02:28:44.436
+     sto: {Reflect Critical Driver Package: exit(0x00000000)}
+     sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\wvpcivsp.inf_amd64_be40a69860f44a32\wvpcivsp.inf}
+     dvi:      {Configure Device: exit(0x00000000)} 02:28:44.439
+     sto: {Reflect Driver Package: exit(0x00000000)}
+     dvi:      {Configure Device: exit(0x00000000)} 02:28:44.440
+     inf:                Created new service 'vpcivsp'.
+     inf:           {Add Service: exit(0x00000000)}
+     inf:           {Configure Driver Configuration: exit(0x00000000)}
+     inf:      {Configure Driver: exit(0x00000000)}
+     flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 02:28:44.445
+     sto: {Reflect Critical Driver Package: exit(0x00000000)}
+     sto: {Update Device Drivers: wvms_mp_windows.inf} 02:28:44.445
+     sto:      No device nodes require driver updates.
+     sto: {Update Device Drivers: exit(0x00000000)} 02:28:44.446
+     sto: {Update Device Drivers: wvms_pp.inf} 02:28:44.446
+     sto:      No device nodes require driver updates.
+     sto: {Update Device Drivers: exit(0x00000000)} 02:28:44.447
+     sto: {Update Device Drivers: wvms_vsft.inf} 02:28:44.447
+     sto:      No device nodes require driver updates.
+     sto: {Update Device Drivers: exit(0x00000000)} 02:28:44.448
+     sto: {Update Device Drivers: wvms_vspp.inf} 02:28:44.448
+     sto:      No device nodes require driver updates.
+     sto: {Update Device Drivers: exit(0x00000000)} 02:28:44.448
+     sto: {Update Device Drivers: wvmbusr.inf} 02:28:44.448
+--- Dec 20 02:28:46.883 Restart Device (lines 46693-46731) errors ---
+>>>  Section start 2026/12/20 02:28:46.883
+!    dvi:      Device required reboot: Query remove failed : 0x13: CR_FAILURE.
+!    dvi:      Device required reboot: Query remove failed : 0x13: CR_FAILURE.
+!    dvi:      Unable to clear marking on device 'USB\VID_18D1&PID_4EE2&MI_00\6&26AD32FA&0&0000' to allow driver loads again.  Error = 0x00000013
+!    dvi:      Unable to clear marking on device 'USB\VID_05AC&PID_12A8&MI_00\7&2B164921&3&0000' to allow driver loads again.  Error = 0x00000013
+!    dvi:      Unable to clear marking on device 'USB\VID_04E8&PID_6860&MS_COMP_MTP&SAMSUNG_ANDROID\6&1FB9AEBC&1&0000' to allow driver loads again.  Error = 0x00000013
+!    dvi:      Unable to clear marking on device 'USB\VID_04E8&PID_6860&MS_COMP_MTP&SAMSUNG_ANDROID\6&432B502&4&0000' to allow driver loads again.  Error = 0x00000013
+!    dvi:      Unable to clear marking on device 'USB\VID_0B05&PID_19AF&MI_00\6&DE2EAF5&0&0000' to allow driver loads again.  Error = 0x00000013
+!    dvi:      Unable to clear marking on device 'USB\VID_18D1&PID_4EE2&MI_01\6&26AD32FA&0&0001' to allow driver loads again.  Error = 0x00000013
+!    dvi:      Unable to clear marking on device 'USB\VID_18D1&PID_4EE7\BKG00129482' to allow driver loads again.  Error = 0x00000013
+!    dvi:      Unable to clear marking on device 'USB\VID_04E8&PID_6860&ADB\6&432B502&4&0003' to allow driver loads again.  Error = 0x00000013
+!    dvi:      Unable to clear marking on device 'USB\VID_04E8&PID_6860&ADB\6&1FB9AEBC&1&0003' to allow driver loads again.  Error = 0x00000013
+!!!  dvi:      Start failed with error: 0x13: CR_FAILURE.
+!    dvi:      Unable to update reboot required reason. Error = 0x0000000d
+<<<  Section end 2026/12/20 02:28:46.993
+<<<  [Exit status: SUCCESS]
+>>>  [Restart Device - SWD\WPDBUSENUM\{5EBCB79C-8416-11F1-BFF6-A036BC26F243}#0000000007500000]
+>>>  Section start 2026/12/20 02:28:46.993
+--- Dec 20 02:28:59.500 boot session + 02:29:08 Restart Device + 02:29:11.889/02:29:18.528 Enable Device Install (lines 46732-46793) ---
+[Boot Session: 2026/12/20 02:28:59.500]
+
+>>>  [Restart Device - USB\VID_18D1&PID_4EE2&MI_00\6&26AD32FA&0&0000]
+>>>  Section start 2026/12/20 02:29:08.138
+      cmd: "C:\Program Files\datronicsoft\spacedesk\spacedeskService.exe"
+     dvi: Device Status: 0x0180200a
+     dvi: {Restarting Devices} 02:29:08.138
+     dvi:      Needs Reinstall: USB\VID_05AC&PID_12A8&MI_00\7&2B164921&3&0000
+     dvi:      Needs Reinstall: USB\VID_04E8&PID_6860&MS_COMP_MTP&SAMSUNG_ANDROID\6&1FB9AEBC&1&0000
+     dvi:      Needs Reinstall: USB\VID_04E8&PID_6860&MS_COMP_MTP&SAMSUNG_ANDROID\6&432B502&4&0000
+     dvi:      Needs Reinstall: USB\VID_18D1&PID_4EE7\BKG00129482
+     dvi:      Needs Reinstall: USB\VID_04E8&PID_6860&ADB\6&432B502&4&0003
+     dvi:      Needs Reinstall: USB\VID_04E8&PID_6860&ADB\6&1FB9AEBC&1&0003
+     dvi:      Query-remove: USB\VID_18D1&PID_4EE2&MI_00\6&26AD32FA&0&0000
+     dvi:      Query-remove: USB\VID_0B05&PID_19AF&MI_00\6&DE2EAF5&0&0000
+     dvi:      Query-remove: USB\VID_18D1&PID_4EE2&MI_01\6&26AD32FA&0&0001
+     dvi:      Start: USB\VID_18D1&PID_4EE2&MI_00\6&26AD32FA&0&0000
+     dvi:      Start: USB\VID_0B05&PID_19AF&MI_00\6&DE2EAF5&0&0000
+     dvi:      Start: USB\VID_18D1&PID_4EE2&MI_01\6&26AD32FA&0&0001
+     dvi:      Restart verified: USB\VID_18D1&PID_4EE2&MI_00\6&26AD32FA&0&0000
+     dvi:      Restart verified: USB\VID_0B05&PID_19AF&MI_00\6&DE2EAF5&0&0000
+     dvi:      Restart verified: USB\VID_18D1&PID_4EE2&MI_01\6&26AD32FA&0&0001
+     dvi: {Restarting Devices exit} 02:29:08.363
+<<<  Section end 2026/12/20 02:29:08.363
+<<<  [Exit status: SUCCESS]
+
+
+>>>  [Restart Device - SWD\WPDBUSENUM\{5EBCB79C-8416-11F1-BFF6-A036BC26F243}#0000000007500000]
+>>>  Section start 2026/12/20 02:29:08.363
+      cmd: "C:\Program Files\datronicsoft\spacedesk\spacedeskService.exe"
+<ins>
+
+>>>  [Enable Device Install]
+>>>  Section start 2026/12/20 02:29:11.889
+      cmd: C:\WINDOWS\winsxs\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\TiWorker.exe -Embedding
+     ump: Device 'ROOT\CompositeBus\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\NdisVirtualBus\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\NET\0004' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\UMBUS\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\VMWARE\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\VMWARE\0001' has problem. Code = 22, Status = 0x00000000.
+     ump: DeviceInstall service is not started.
+<<<  Section end 2026/12/20 02:29:11.892
+<<<  [Exit status: SUCCESS]
+
+
+>>>  [Enable Device Install]
+>>>  Section start 2026/12/20 02:29:18.528
+      cmd: C:\WINDOWS\winsxs\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\TiWorker.exe -Embedding
+     ump: DeviceInstall service is not disabled.
+     ump: Device 'ROOT\CompositeBus\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\NdisVirtualBus\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\NET\0004' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\UMBUS\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\VMWARE\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\VMWARE\0001' has problem. Code = 22, Status = 0x00000000.
+     ump: DeviceInstall service is not started.
+<<<  Section end 2026/12/20 02:29:18.531
+<<<  [Exit status: SUCCESS]
+
+
+=== [11] DriverStore / System32\drivers / WinSxS / MumX / servicing\Packages ===
+C:\Windows\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d  mtime=2026-11-20 16:46:20  vhdmp.sys 1072504 bytes ver=10.0.26100.10068 (WinBuild.160101.0800)
+C:\Windows\System32\DriverStore\FileRepository\vdrvroot.inf_amd64_f1a4bd2901856b58  mtime=2025-09-16 00:46:53  vdrvroot.sys 124216 bytes ver=10.0.26100.1591 (WinBuild.160101.0800)
+C:\Windows\System32\drivers\vhdmp.sys  size=1072504  mtime=2026-11-20 15:42:19  FileVersion=10.0.26100.8875 (WinBuild.160101.0800)  ProductVersion=10.0.26100.8875
+C:\Windows\System32\drivers\vdrvroot.sys  size=124216  mtime=2025-09-16 00:39:59  FileVersion=10.0.26100.1591 (WinBuild.160101.0800)  ProductVersion=10.0.26100.1591
+amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10068_none_d71c597fa6ecb3de  mtime=2026-11-20 15:42:19  files=vhdmp.inf:3388, vhdmp.sys:1072504
+amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10248_none_d71e87a3a6eab34a  mtime=2026-12-09 05:16:33  files=vhdmp.inf:3388, vhdmp.sys:1076648
+amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9974_none_2a62d1faa9be4c46  mtime=2026-11-11 00:21:28  files=vhdmp.inf:3386, vhdmp.sys:1072456
+amd64_vhdmp.inf.resources_31bf3856ad364e35_10.0.26100.8875_en-us_8605c02b69153dd4  mtime=2026-09-13 20:16:50  files=vhdmp.inf_loc:592, vhdmp.sys.mui:37376
+amd64_vhdmp.inf.resources_31bf3856ad364e35_10.0.26100.8875_ru-ru_cf26d7dfba1a397b  mtime=2026-09-13 20:16:50  files=vhdmp.inf_loc:664, vhdmp.sys.mui:41984
+amd64_dual_vdrvroot.inf_31bf3856ad364e35_10.0.26100.1591_none_57c475a1e1472c32  mtime=2025-09-16 00:44:18  files=vdrvroot.inf:3756, vdrvroot.sys:124216
+amd64_vdrvroot.inf.resources_31bf3856ad364e35_10.0.26100.1591_en-us_eceb96ae00334c25  mtime=2025-09-16 00:44:14  files=vdrvroot.inf_loc:662, vdrvroot.sys.mui:22016
+amd64_vdrvroot.inf.resources_31bf3856ad364e35_10.0.26100.1591_ru-ru_360cae62513847cc  mtime=2026-09-13 20:16:50  files=vdrvroot.inf_loc:706, vdrvroot.sys.mui:26624
+Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10075.1.25.mumx.esd  126602920  2026-11-20 15:22:52
+Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10248.1.23.mumx.esd  128075790  2026-12-09 04:49:27
+Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.9974.1.23.mumx.esd  126473539  2026-11-11 00:02:52
+packages-dir-count=8419
+
+=== [12] Registry state (CurrentControlSet) ===
+--- HKLM\SYSTEM\CurrentControlSet\Services\vhdmp ---
+ERROR: Invalid syntax.
+Type "REG QUERY /?" for usage.
+--- HKLM\SYSTEM\CurrentControlSet\Services\vdrvroot ---
+ERROR: Invalid syntax.
+Type "REG QUERY /?" for usage.
+--- Enum\ROOT\VDRVROOT\0000 ---
+ERROR: Invalid syntax.
+Type "REG QUERY /?" for usage.
+--- Services\MsVhdHba (expect: not found) ---
+ERROR: The system was unable to find the specified registry key or value.
+--- Enum\ROOT\MSVHDHBA (expect: not found) ---
+ERROR: The system was unable to find the specified registry key or value.
+--- Enum\{8e7bd593-6e6c-4c52-86a6-77175494dd8e} (expect: not found) ---
+ERROR: The system was unable to find the specified registry key or value.
+--- reg query Services /f MsVhdHba /s ---
+ERROR: Invalid syntax.
+Type "REG QUERY /?" for usage.
+--- SCSIAdapter class {4d36e97b-...}: subkeys + DriverDesc/InfPath ---
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}
+    Class    REG_SZ    SCSIAdapter
+    LegacyAdapterDetection    REG_DWORD    0x0
+    ClassDesc    REG_SZ    @%SystemRoot%\System32\SysClass.Dll,-3005
+    IconPath    REG_MULTI_SZ    %SystemRoot%\System32\setupapi.dll,-12
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\0000
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\0001
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\0002
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\0003
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\0004
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\Properties
+0000  DriverDesc=Intel RST VMD Managed Controller 09AB  InfPath=oem166.inf  MatchingDeviceId=PCI\VEN_8086&DEV_09AB
+0001  DriverDesc=Intel RST VMD Controller 467F  InfPath=oem166.inf  MatchingDeviceId=PCI\VEN_8086&DEV_467F
+0002  DriverDesc=Intel RST VMD Managed Controller 09AB  InfPath=oem166.inf  MatchingDeviceId=PCI\VEN_8086&DEV_09AB
+0003  DriverDesc=Microsoft Storage Spaces Controller  InfPath=spaceport.inf  MatchingDeviceId=Root\Spaceport
+0004  DriverDesc=USB Attached SCSI (UAS) Mass Storage Device  InfPath=uaspstor.inf  MatchingDeviceId=USB\Class_08&SubClass_06&Prot_62
+
+=== [12b] Registry state (corrected: MSYS_NO_PATHCONV=1 so /s /f are not path-mangled) ===
+--- HKLM\SYSTEM\CurrentControlSet\Services\vhdmp ---
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vhdmp
+    ImagePath    REG_EXPAND_SZ    \SystemRoot\System32\drivers\vhdmp.sys
+    Type    REG_DWORD    0x1
+    Start    REG_DWORD    0x3
+    ErrorControl    REG_DWORD    0x1
+    Group    REG_SZ    SCSI miniport
+    Tag    REG_DWORD    0x22
+    Owners    REG_MULTI_SZ    vhdmp.inf
+    BootFlags    REG_DWORD    0x2
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vhdmp\Parameters
+    BusType    REG_DWORD    0xf
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vhdmp\Parameters\PnpInterface
+    5    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vhdmp\SharedState
+--- HKLM\SYSTEM\CurrentControlSet\Services\vdrvroot ---
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot
+    ImagePath    REG_EXPAND_SZ    System32\drivers\vdrvroot.sys
+    Type    REG_DWORD    0x1
+    Start    REG_DWORD    0x0
+    ErrorControl    REG_DWORD    0x3
+    Group    REG_SZ    Boot Bus Extender
+    Tag    REG_DWORD    0x4
+    DisplayName    REG_SZ    @vdrvroot.inf,%vdrvroot_svcdesc%;Microsoft Virtual Drive Enumerator
+    Owners    REG_MULTI_SZ    vdrvroot.inf
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot\Parameters
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot\Parameters\Wdf
+    WdfMajorVersion    REG_DWORD    0x1
+    WdfMinorVersion    REG_DWORD    0xf
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot\StartOverride
+    0    REG_DWORD    0x3
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot\Enum
+    Count    REG_DWORD    0x1
+    NextInstance    REG_DWORD    0x1
+    0    REG_SZ    ROOT\vdrvroot\0000
+
+--- Enum\ROOT\VDRVROOT\0000 ---
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000
+    HardwareID    REG_MULTI_SZ    ROOT\vdrvroot
+    ConfigFlags    REG_DWORD    0x0
+    DeviceReported    REG_DWORD    0x1
+    Service    REG_SZ    vdrvroot
+    Capabilities    REG_DWORD    0x0
+    ClassGUID    REG_SZ    {4d36e97d-e325-11ce-bfc1-08002be10318}
+    DeviceDesc    REG_SZ    @vdrvroot.inf,%vdrvroot.devicedesc%;Microsoft Virtual Drive Enumerator
+    Driver    REG_SZ    {4d36e97d-e325-11ce-bfc1-08002be10318}\0048
+    Mfg    REG_SZ    @vdrvroot.inf,%msft%;Microsoft
+    Security    REG_BINARY    010004900000000000000000000000001400000002005C0004000000000018000000001001020000000000052000000020020000000014000000001001010000000000051200000000001400000000C0010100000000000100000000000014000000008001010000000000050C000000
+    ContainerID    REG_SZ    {00000000-0000-0000-FFFF-FFFFFFFFFFFF}
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000\Device Parameters
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000\Device Parameters\VirtualDriveSupport
+    VHD    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000\Device Parameters\WDF
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000\Properties
+--- Enum\ROOT\MSVHDHBA (expect: not found) ---
+ERROR: The system was unable to find the specified registry key or value.
+--- Enum\{8e7bd593-6e6c-4c52-86a6-77175494dd8e} (expect: not found) ---
+ERROR: The system was unable to find the specified registry key or value.
+--- reg query Services /f MsVhdHba /s ---
+
+End of search: 0 match(es) found.
+--- reg query Enum /f vhdmp /s (search device instance keys) ---
+
+End of search: 0 match(es) found.
+
+=== [13] Other setupapi logs ===
+--- setupapi.upgrade.log (2026-09-13, 1.6 MB): vdrvroot migration ---
+10344:     set: Device ROOT\vdrvroot\0000:
+10349:     set:      Driver INF Name:    vdrvroot.inf
+10350:     set:      Driver Package Id:  vdrvroot.inf_amd64_5dbe5e81fafe4636
+10355:     set:      Matching Device Id: ROOT\vdrvroot
+10357:     set: {Migrate Root Device: ROOT\vdrvroot\0000} 20:11:27.348
+10358:     set:      Root device 'ROOT\vdrvroot\0000' is using inbox driver 'vdrvroot.inf'.
+10359:     set:      Root device 'ROOT\vdrvroot\0000' is reported by driver service.
+10360:     set:      Skipping migration of root device instance 'ROOT\vdrvroot\0000'.
+10362:     set: {Migrate Device: ROOT\vdrvroot\0000} 20:11:27.348
+10363:     set:      Disabled device 'ROOT\vdrvroot\0000' state preserved.
+10364:     set:      Migrating device interface '\\?\ROOT#vdrvroot#0000#{2e34d650-5819-42ca-84ae-d30803bae505}'.
+10365:     set:      Migrating function driver service 'vdrvroot'.
+10366:     set:      {Migrate Service: vdrvroot} 20:11:27.352
+13477:     set: Driver service 'vdrvroot' owned by 'vdrvroot.inf'.
+--- setupapi.dev.20261030_063403.log (6.5 MB, rotated Oct 30): count vhdmp|vdrvroot ---
+152
+--- setupapi.dev.20261030_063403.log: vhdmp 9549 stage/publish/reflect/update lines ---
+168:     inf:                               Hardware Id  = ACPI\PNP0A08
+311:     inf:                               Hardware Id  = ACPI\PNP0A08
+431:     inf:                               Hardware Id  = PCI\VEN_8086&DEV_467D
+544:     inf:                               Hardware Id  = PCI\VEN_8086&DEV_467D
+722:     inf:                               Hardware Id  = *INT340E
+825:     inf:                               Hardware Id  = *INT340E
+1005:     inf:                               Hardware Id  = ACPI\INTC1099
+1109:     inf:                               Hardware Id  = ACPI\INTC1099
+1815:     inf:                               Hardware Id  = Root\PawnIO
+3059:     idb:           Changing active driver package from 'usbaudio2.inf_amd64_4888b342c0b64eda' to 'usbaudio2.inf_amd64_2d81b44a6d0f7219'.
+3071:     idb:           Changing active driver package from 'wdma_usb.inf_amd64_4645541cf1e7e29f' to 'wdma_usb.inf_amd64_6b3d7ed44a9b72e6'.
+3083:     idb:           Changing active driver package from 'ntprint.inf_amd64_5395b93de7f129f7' to 'ntprint.inf_amd64_3f3acf80221b4fbb'.
+3096:     idb:           Changing active driver package from 'ntprint4.inf_amd64_6791a7020f43bdcf' to 'ntprint4.inf_amd64_d360c8c752c09547'.
+3109:     idb:           Changing active driver package from 'prnms003.inf_amd64_596999d7da6c119a' to 'prnms003.inf_amd64_45f47c798075b8c0'.
+3122:     idb:           Changing active driver package from 'prnms004.inf_amd64_d563250296c9b9dd' to 'prnms004.inf_amd64_013a7519437f5939'.
+3135:     idb:           Changing active driver package from 'prnms005.inf_amd64_d9c88e040c132270' to 'prnms005.inf_amd64_857a15113cf3dfa9'.
+3148:     idb:           Changing active driver package from 'prnms007.inf_amd64_e8a5829cdc6ccaf8' to 'prnms007.inf_amd64_94945ba749344cdd'.
+3161:     idb:           Changing active driver package from 'prnms008.inf_amd64_585c0f0f343ec6a4' to 'prnms008.inf_amd64_04a9d3872b7ebe6c'.
+3174:     idb:           Changing active driver package from 'prnms010.inf_amd64_2ebfbd4fe4ee57f3' to 'prnms010.inf_amd64_5af609786a014b2a'.
+3187:     idb:           Changing active driver package from 'prnms011.inf_amd64_f2ea162d075e5513' to 'prnms011.inf_amd64_5e2939ba0328a211'.
+3200:     idb:           Changing active driver package from 'prnms012.inf_amd64_9f2f8032758cd43a' to 'prnms012.inf_amd64_8b8a6c37e4f90e98'.
+3213:     idb:           Changing active driver package from 'prnms014.inf_amd64_bc4a49687eed1020' to 'prnms014.inf_amd64_28e995d377f04ffc'.
+3226:     idb:           Changing active driver package from 'prnms015.inf_amd64_a79779598197417e' to 'prnms015.inf_amd64_d3e57f416c1e97c9'.
+3253:     idb:           Changing active driver package from 'prnge001.inf_amd64_71d59ac1aad406f0' to 'prnge001.inf_amd64_9db8e5fd035a8fbc'.
+3266:     idb:           Changing active driver package from 'prnms002.inf_amd64_c2012d853beca612' to 'prnms002.inf_amd64_2e373f8bfe377165'.
+3329:     inf:           Hardware Id  = USB\Class_01&SubClass_00&Prot_20
+3340:     inf:           Hardware Id  = USB\Class_01&SubClass_01&Prot_20
+3344:     inf:           Hardware Id  = USB\Class_01&SubClass_02&Prot_20
+3348:     inf:           Hardware Id  = USB\Class_01&SubClass_03&Prot_20
+3383:     inf:           Hardware Id  = USB\CLASS_01
+--- setupapi.dev.20261030_063403.log: vdrvroot lines ---
+4273:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+4290:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+22633:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+22650:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+44136:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+44153:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+83611:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+83627:     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+--- setupapi.dev.20261030_063403.log: section dates around the vhdmp stage ---
+     inf:      {Query Configurability: exit(0x00000000)} 18:54:29.528
+     sig:      Signer Score  = 0x0D000003 (Inbox)
+     sto:      {Core Driver Package Import: uaspstor.inf_amd64_38a949fcafe785c9} 18:54:29.541
+     sto:           {DRIVERSTORE IMPORT BEGIN} 18:54:29.541
+     sto:           {DRIVERSTORE IMPORT BEGIN: exit(0x00000000)} 18:54:29.541
+     flq:           {FILE_QUEUE_COMMIT} 18:54:29.541
+     flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_uaspstor.inf_31bf3856ad364e35_10.0.26100.9549_none_b69f26c3ff1a5a7c\uaspstor.inf' to 'C:\WINDOWS\System32\DriverStore\FileRepository\
+     flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_uaspstor.inf_31bf3856ad364e35_10.0.26100.9549_none_b69f26c3ff1a5a7c\uaspstor.sys' to 'C:\WINDOWS\System32\DriverStore\FileRepository\
+     flq:           {FILE_QUEUE_COMMIT - exit(0x00000000)} 18:54:29.543
+     idb:           {Register Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\uaspstor.inf_amd64_38a949fcafe785c9\uaspstor.inf} 18:54:29.543
+     idb:                Created driver package object 'uaspstor.inf_amd64_38a949fcafe785c9' in SYSTEM database node.
+     idb:                Driver INF file object 'uaspstor.inf' already exists in SYSTEM database node.
+     idb:                Registered driver package 'uaspstor.inf_amd64_38a949fcafe785c9' with 'uaspstor.inf'.
+     idb:           {Register Driver Package: exit(0x00000000)} 18:54:29.543
+     sto:           {DRIVERSTORE IMPORT END} 18:54:29.543
+     sto:           {DRIVERSTORE IMPORT END: exit(0x00000000)} 18:54:29.543
+     sto:      {Core Driver Package Import: exit(0x00000000)} 18:54:29.543
+     sto: {Stage Driver Package: exit(0x00000000)} 18:54:29.543
+     sto: {Stage Driver Package: C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9549_none_2a8a9ee4a9a110a2\vhdmp.inf} 18:54:29.543
+--- setupapi.offline.20260913_201930.log: vhdmp/vdrvroot/MsVhdHba lines ---
+17767:     sto: {Import Driver Package: C:\$WINDOWS.~BT\NewOS\Windows\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9444_none_2a95e0b8a998748c\vhdmp.inf} 20:19:18.226
+17769:     sto:      Driver Package = C:\$WINDOWS.~BT\NewOS\Windows\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9444_none_2a95e0b8a998748c\vhdmp.inf
+17776:     inf:      {Query Configurability: C:\$WINDOWS.~BT\NewOS\Windows\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9444_none_2a95e0b8a998748c\vhdmp.inf} 20:19:18.229
+17777:     inf:           Driver package 'vhdmp.inf' is configurable.
+17781:     flq:           Hardlinking 'C:\$WINDOWS.~BT\NewOS\Windows\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9444_none_2a95e0b8a998748c\vhdmp.inf' to 'C:\$WINDOWS.~BT\NewOS\Windows\System32\DriverStore\FileRepository\vhdmp.inf_amd64_f29d09d26a1
+17782:     flq:           Hardlinking 'C:\$WINDOWS.~BT\NewOS\Windows\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9444_none_2a95e0b8a998748c\vhdmp.sys' to 'C:\$WINDOWS.~BT\NewOS\Windows\System32\DriverStore\FileRepository\vhdmp.inf_amd64_f29d09d26a1
+17784:     idb:      {Register Driver Package: C:\$WINDOWS.~BT\NewOS\Windows\System32\DriverStore\FileRepository\vhdmp.inf_amd64_f29d09d26a1c2fba\vhdmp.inf} 20:19:18.233
+17785:     idb:           Created driver package object 'vhdmp.inf_amd64_f29d09d26a1c2fba' in SYSTEM database node.
+17786:     idb:           Driver INF file object 'vhdmp.inf' already exists in SYSTEM database node.
+17787:     idb:           Registered driver package 'vhdmp.inf_amd64_f29d09d26a1c2fba' with 'vhdmp.inf'.
+17789:     sto:      Driver Store Filename = C:\$WINDOWS.~BT\NewOS\Windows\System32\DriverStore\FileRepository\vhdmp.inf_amd64_f29d09d26a1c2fba\vhdmp.inf
+20991:     sto: {Publish Driver Package: C:\$WINDOWS.~BT\NewOS\Windows\System32\DriverStore\FileRepository\vhdmp.inf_amd64_f29d09d26a1c2fba\vhdmp.inf} 20:19:24.036
+20993:     sto:      Driver Package = vhdmp.inf_amd64_f29d09d26a1c2fba
+20994:     idb:      {Publish Driver Package: C:\$WINDOWS.~BT\NewOS\Windows\System32\DriverStore\FileRepository\vhdmp.inf_amd64_f29d09d26a1c2fba\vhdmp.inf} 20:19:24.037
+20995:     idb:           Changing active driver package from 'vhdmp.inf_amd64_f0f40c1b0b872866' to 'vhdmp.inf_amd64_f29d09d26a1c2fba'.
+20996:     cpy:           Unpublished 'vhdmp.inf'.
+20997:     idb:           Deindexed 1 driver file for 'vhdmp.inf_amd64_f0f40c1b0b872866'.
+20998:     idb:           Deindexed 2 device IDs for 'vhdmp.inf_amd64_f0f40c1b0b872866'.
+20999:     cpy:           Published 'vhdmp.inf_amd64_f29d09d26a1c2fba\vhdmp.inf' to 'vhdmp.inf'.
+21000:     idb:           Indexed 1 driver file for 'vhdmp.inf_amd64_f29d09d26a1c2fba'.
+21001:     idb:           Indexed 2 device IDs for 'vhdmp.inf_amd64_f29d09d26a1c2fba'.
+24893:     sto: {Reflect Critical Driver Package: C:\$WINDOWS.~BT\NewOS\Windows\System32\DriverStore\FileRepository\vhdmp.inf_amd64_f29d09d26a1c2fba\vhdmp.inf}
+24900:     inf:           Section Name = vhdmp_inst
+24901:     inf:           {Add Service: vhdmp}
+24906:     inf:                Image Path    = \SystemRoot\System32\drivers\vhdmp.sys
+24908:     inf:                Updated service 'vhdmp'.
+24910:     inf:           Hardware Id  = {8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+24911:     inf:           {Configure Driver Configuration: vhdmp_inst}
+24912:     inf:                Service Name  = vhdmp
+24917:     flq:           Hardlinking 'C:\$WINDOWS.~BT\NewOS\Windows\System32\DriverStore\FileRepository\vhdmp.inf_amd64_f29d09d26a1c2fba\vhdmp.sys' to 'C:\$WINDOWS.~BT\NewOS\Windows\System32\drivers\vhdmp.sys'.
+
+=== [14] Current PnP devices (SCSIAdapter / System, filter VHD/VDRV/MsVhd) ===
+
+=== [15] Whole System event log (retained since 2026-09-13): events mentioning vhdmp|vdrvroot|MsVhdHba ===
+matches: 2
+2026-09-13 21:24:53 id=104 Microsoft-Windows-Eventlog: The Microsoft-Windows-VHDMP-Operational log file was cleared.
+2026-09-13 21:24:53 id=104 Microsoft-Windows-Eventlog: The Microsoft-Windows-VDRVROOT/Operational log file was cleared.
+--- [14b] Get-PnpDevice (all devices; filter InstanceId VDRV|VHD|STORVSP|SPACEPORT or friendly name VHD/Virtual Drive/Virtual Disk) ---
+
+Status Present Class       FriendlyName                          InstanceId               Problem
+------ ------- -----       ------------                          ----------               -------
+OK        True System      Microsoft Virtual Drive Enumerator    ROOT\VDRVROOT\0000  CM_PROB_NONE
+OK        True SCSIAdapter Microsoft Storage Spaces Controller   ROOT\SPACEPORT\0000 CM_PROB_NONE
+OK        True System      Microsoft Hyper-V Virtual Disk Server ROOT\STORVSP\0000   CM_PROB_NONE
+
+
+
+--- [14c] Get-PnpDevice class SCSIAdapter (all) ---
+
+Status Present FriendlyName                                InstanceId                                                        Problem
+------ ------- ------------                                ----------                                                        -------
+OK        True Intel RST VMD Managed Controller 09AB       PCI\VEN_8086&DEV_09AB&SUBSYS_00000000&REV_00\3&11583659&0&30 CM_PROB_NONE
+OK        True Intel RST VMD Managed Controller 09AB       PCI\VEN_8086&DEV_09AB&SUBSYS_00000000&REV_00\3&11583659&0&B8 CM_PROB_NONE
+OK        True USB Attached SCSI (UAS) Mass Storage Device USB\VID_0080&PID_A001\MSFT30201503310007F                    CM_PROB_NONE
+OK        True Microsoft Storage Spaces Controller         ROOT\SPACEPORT\0000                                          CM_PROB_NONE
+OK        True Intel RST VMD Controller 467F               PCI\VEN_8086&DEV_467F&SUBSYS_86941043&REV_00\3&11583659&0&70 CM_PROB_NONE
+
+
+
+--- [14d] Get-Service vhdmp, vdrvroot ---
+
+Name      Status StartType
+----      ------ ---------
+vdrvroot Running    Manual
+vhdmp    Running    Manual
+
+
+
+
+=== [16] INF metadata ===
+--- C:\Windows\INF\vhdmp.inf (UTF-16LE) selected lines ---
+17:Class=SCSIAdapter
+19:Provider=%MSFT%
+21:DriverVer = 06/21/2006,10.0.26100.10068
+38:[vhdmp_device.NTamd64]
+39:%VHDMP.Description%=vhdmp_inst,{8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+56:AddService=vhdmp,0x00000002,vhdmp_service_inst
+59:ServiceType=%SERVICE_KERNEL_DRIVER%
+60:StartType=%SERVICE_DEMAND_START%
+61:ErrorControl=%SERVICE_ERROR_NORMAL%
+62:ServiceBinary=%12%\vhdmp.sys
+63:LoadOrderGroup=SCSI miniport
+69:HKR,,BootFlags,%REG_DWORD_NO_CLOBBER%,0x2 ; CM_SERVICE_VIRTUAL_DISK_BOOT_LOAD
+92:VHDMP.Description="Microsoft VHD Loopback Controller"
+--- C:\Windows\INF\vdrvroot.inf (UTF-16LE) selected lines ---
+7:;    vdrvroot.inf
+13:Class=System
+14:ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+15:Provider=%MSFT%
+17:DriverVer = 06/21/2006,10.0.26100.1591
+23:vdrvroot.sys       = 3426
+33:%MSFT%=vdrvroot_device,NTamd64
+35:[vdrvroot_device.NTamd64]
+46:vdrvroot.sys,,,0x100 ; COPYFLG_PROTECTED_WINDOWS_DRIVER_FILE
+53:AddService=vdrvroot, %SPSVCINST_ASSOCSERVICE%, VDRVROOT_Service
+59:DisplayName    = %vdrvroot_svcdesc%
+61:StartType      = %SERVICE_BOOT_START%
+63:ServiceBinary  = %12%\vdrvroot.sys
+92:vdrvroot_svcdesc = "Microsoft Virtual Drive Enumerator"
+
+=== [17] END OF EVIDENCE DUMP ===
+
+=== [18] CBS Packages registry state (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\Packages; readable unelevated) ===
+Package_10_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_11_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_12_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_13_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_14_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_15_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_16_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_17_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_18_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_19_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_20_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_21_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_22_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_23_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_7_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_8_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_9_for_KB5137282~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\CbsTemp\31295346_1100533823\Windows11.0-KB5137282-x64-NDP481.cab\
+Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9347.1
+    state=0x50  LastError=0x  loc=\\?\C:\$WINDOWS.~BT\DUImageSandbox\Windows11.0-KB5126052-x64-NDP481.cab
+Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9363.1
+    state=0x50  LastError=0x  loc=\\?\C:\WINDOWS\SoftwareDistribution\Download\d6a2c87f4b4c3fc9\Windows11.0-KB5127690-x64-NDP481.cab
+Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9364.1
+    state=0x50  LastError=0x  loc=\\?\C:\WINDOWS\SoftwareDistribution\Download\a8cdfe74db9bae6c\Windows11.0-KB5137003-x64-NDP481.cab
+Package_for_DotNetRollup_481~31bf3856ad364e35~amd64~~10.0.9366.1
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\SoftwareDistribution\Download\24f1f05b8b36b644\Windows11.0-KB5137282-x64-NDP481.cab
+Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10075.1.25
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\SoftwareDistribution\Download\b9a0988185598a76\metadata\Windows11.0-KB5132057-x64\
+Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.10248.1.23
+    state=0x20  LastError=0x800F081F  loc=\\?\C:\WINDOWS\SoftwareDistribution\Download\b314b6fd5846a992\metadata\Windows11.0-KB5135566-x64\
+Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.1742.1.10
+    state=0x40  LastError=0x800F081F  loc=\\?\D:\wd\ctemp\Slipstream.Work.grmcgfju.iff\Windows\Temp\E7C50DBB-1907-4E2C-99EF-8BAEDAFE8C68\metadata\Windows11.0-KB5043080-x64\
+Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.9974.1.23
+    state=0x50  LastError=0x  loc=\\?\C:\WINDOWS\SoftwareDistribution\Download\07f17be3e928eb0a\metadata\Windows11.0-KB5132061-x64\
+Package_for_ServicingStack_10068~31bf3856ad364e35~amd64~~26100.10068.1.13
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\SoftwareDistribution\Download\b9a0988185598a76\SSU-26100.10068-x64.cab
+Package_for_ServicingStack_10248~31bf3856ad364e35~amd64~~26100.10248.1.15
+    state=0x70  LastError=0x  loc=\\?\C:\WINDOWS\SoftwareDistribution\Download\b314b6fd5846a992\SSU-26100.10248-x64.cab
+
+=== [19] Setup channel 2026-12-09: KB5135565 / KB5135566 / KB5137282 events ===
+2026-12-09 04:59:34 id=1    Initiating changes for package KB5043080. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Windows Professional Edition. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Language Pack. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Microsoft-Windows-Licenses-Professional-Package. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Microsoft-Windows-MediaPlayer-ru-RU. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Microsoft .NET Framework 3.0 OnDemand. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Microsoft-Windows-Printing-PMCPPC-FoD-ru-RU. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Microsoft-Windows-EnterpriseClientSync-Host-FOD-en-US. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Microsoft-Windows-EnterpriseClientSync-Host-FOD-en-US. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Microsoft-Windows-SenseClient-FoD-en-US. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Microsoft-Windows-TerminalServices-AppServer-Client-FOD-en-US. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package Microsoft-Windows-TerminalServices-AppServer-Client-FOD-en-US. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:34 id=1    Initiating changes for package KB777778. Current state is Staged. Target state is Staged. Client id: Arbiter.
+2026-12-09 04:59:47 id=2    Package KB5043080 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Windows Professional Edition was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Language Pack was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Microsoft-Windows-Licenses-Professional-Package was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Microsoft-Windows-MediaPlayer-ru-RU was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Microsoft .NET Framework 3.0 OnDemand was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Microsoft-Windows-Printing-PMCPPC-FoD-ru-RU was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Microsoft-Windows-EnterpriseClientSync-Host-FOD-en-US was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Microsoft-Windows-EnterpriseClientSync-Host-FOD-en-US was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Microsoft-Windows-SenseClient-FoD-en-US was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Microsoft-Windows-TerminalServices-AppServer-Client-FOD-en-US was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package Microsoft-Windows-TerminalServices-AppServer-Client-FOD-en-US was successfully changed to the Staged state.
+2026-12-09 04:59:47 id=2    Package KB777778 was successfully changed to the Staged state.
+2026-12-09 04:59:56 id=1    Initiating changes for package KB5135565. Current state is Absent. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-09 05:00:10 id=2    Package KB5135565 was successfully changed to the Staged state.
+2026-12-09 05:14:30 id=1    Initiating changes for package KB5137282. Current state is Absent. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-09 05:14:44 id=2    Package KB5137282 was successfully changed to the Staged state.
+2026-12-09 05:14:46 id=1    Initiating changes for package KB5137282. Current state is Staged. Target state is Installed. Client id: UpdateAgentLCU.
+2026-12-09 05:15:10 id=1    Initiating changes for package KB5135565. Current state is Staged. Target state is Installed. Client id: UpdateAgentLCU.
+2026-12-09 05:15:13 id=2    Package KB5135565 was successfully changed to the Installed state.
+2026-12-09 05:15:26 id=1    Initiating changes for package KB5135566. Current state is Absent. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-09 05:16:49 id=3    Package KB5135566 failed to be changed to the Staged state. Status: 0x80070306.
+2026-12-09 05:16:49 id=1013 Initiating system store corruption detection and repair. Detection Only: 0, Automatically Triggered: 1.
+--- Setup channel 2026-12-09 09:45 -> 2026-12-10 18:05 KB5135566 failure events ---
+2026-12-09 09:50:05 id=1    Initiating changes for package KB5043080. Current state is Staged. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-09 09:50:05 id=1    Initiating changes for package KB5135566. Current state is Resolved. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-09 09:51:07 id=3    Package KB5043080 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-09 09:51:07 id=3    Package KB5135566 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-10 17:59:01 id=1    Initiating changes for package KB5043080. Current state is Staged. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-10 17:59:01 id=1    Initiating changes for package KB5135566. Current state is Resolved. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-10 18:00:04 id=3    Package KB5043080 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-10 18:00:04 id=3    Package KB5135566 failed to be changed to the Staged state. Status: 0x800f081f.
+--- Setup channel 2026-12-12 -> 2026-12-19: KB5135566 / KB5143899 failure events ---
+2026-12-12 08:21:58 id=1    Initiating changes for package KB5043080. Current state is Staged. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-12 08:21:58 id=1    Initiating changes for package KB5143899. Current state is Absent. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-12 08:23:04 id=3    Package KB5043080 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-12 08:23:04 id=3    Package KB5143899 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-12 13:19:14 id=1    Initiating changes for package KB5043080. Current state is Staged. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-12 13:19:14 id=1    Initiating changes for package KB5143899. Current state is Absent. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-12 13:20:15 id=3    Package KB5043080 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-12 13:20:15 id=3    Package KB5143899 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-13 21:27:05 id=1    Initiating changes for package KB5043080. Current state is Staged. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-13 21:27:05 id=1    Initiating changes for package KB5143899. Current state is Absent. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-13 21:28:10 id=3    Package KB5043080 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-13 21:28:10 id=3    Package KB5143899 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-19 21:26:23 id=1    Initiating changes for package KB5043080. Current state is Staged. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-19 21:26:23 id=1    Initiating changes for package KB5143899. Current state is Absent. Target state is Staged. Client id: UpdateAgentLCU.
+2026-12-19 21:27:30 id=3    Package KB5043080 failed to be changed to the Staged state. Status: 0x800f081f.
+2026-12-19 21:27:30 id=3    Package KB5143899 failed to be changed to the Staged state. Status: 0x800f081f.
+--- CBS.log Doqe lock/q-stage/q-install/install/complete/unlock lines (02:28:44-02:28:46) ---
+26476: 2026-12-20 02:28:44, Info                  CBS    Doqe: Disabling Device installs
+26477: 2026-12-20 02:28:44, Info                  CBS    Doqe: Locking driver updates, Count 7
+26492: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvms_mp_windows.inf, Ranking: 1, Device-Install: 0, Key: 1, Identity: dual_wvms_mp_windows.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26493: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvms_pp.inf, Ranking: 1, Device-Install: 0, Key: 2, Identity: dual_wvms_pp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26494: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvms_vsft.inf, Ranking: 1, Device-Install: 0, Key: 3, Identity: dual_wvms_vsft.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26495: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvms_vspp.inf, Ranking: 1, Device-Install: 0, Key: 4, Identity: dual_wvms_vspp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26496: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvmbusr.inf, Ranking: 1, Device-Install: 0, Key: 5, Identity: dual_wvmbusr.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9974, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26497: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wstorvsp.inf, Ranking: 1, Device-Install: 0, Key: 6, Identity: dual_wstorvsp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9818, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26498: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-stage: Inf: wvpcivsp.inf, Ranking: 1, Device-Install: 0, Key: 7, Identity: dual_wvpcivsp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9818, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26515: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvms_mp_windows.inf, Ranking: 1, Device-Install: 0, Key: 1, Identity: dual_wvms_mp_windows.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26516: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvms_pp.inf, Ranking: 1, Device-Install: 0, Key: 2, Identity: dual_wvms_pp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26517: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvms_vsft.inf, Ranking: 1, Device-Install: 0, Key: 3, Identity: dual_wvms_vsft.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26518: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvms_vspp.inf, Ranking: 1, Device-Install: 0, Key: 4, Identity: dual_wvms_vspp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.1, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26519: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvmbusr.inf, Ranking: 1, Device-Install: 0, Key: 5, Identity: dual_wvmbusr.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9974, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26520: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wstorvsp.inf, Ranking: 1, Device-Install: 0, Key: 6, Identity: dual_wstorvsp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9818, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26521: 2026-12-20 02:28:44, Info                  CBS    Doqe:   q-install: Inf: wvpcivsp.inf, Ranking: 1, Device-Install: 0, Key: 7, Identity: dual_wvpcivsp.inf, Culture=neutral, Type=dualModeDriver, Version=10.0.26100.9818, PublicKeyToken=31bf3856ad364e35, ProcessorArchitecture=amd64, versionScope=NonSxS
+26522: 2026-12-20 02:28:44, Info                  CBS    Perf: Doqe: Install started.
+26523: 2026-12-20 02:28:44, Info                  CBS    Doqe: [Forward] Installing driver updates, Count 7
+26540: 2026-12-20 02:28:44, Info                  CBS            INSTALL index: 0, phase: 3, result 0, inf: wvms_mp_windows.inf
+26541: 2026-12-20 02:28:44, Info                  CBS            INSTALL index: 1, phase: 3, result 0, inf: wvms_pp.inf
+26542: 2026-12-20 02:28:44, Info                  CBS            INSTALL index: 2, phase: 3, result 0, inf: wvms_vsft.inf
+26543: 2026-12-20 02:28:44, Info                  CBS            INSTALL index: 3, phase: 3, result 0, inf: wvms_vspp.inf
+26544: 2026-12-20 02:28:44, Info                  CBS            INSTALL index: 4, phase: 3, result 0, inf: wvmbusr.inf
+26545: 2026-12-20 02:28:44, Info                  CBS            INSTALL index: 5, phase: 3, result 0, inf: wstorvsp.inf
+26546: 2026-12-20 02:28:44, Info                  CBS            INSTALL index: 6, phase: 3, result 0, inf: wvpcivsp.inf
+26547: 2026-12-20 02:28:44, Info                  CBS    Doqe: System reboot NOT required.
+26548: 2026-12-20 02:28:44, Info                  CBS    Perf: Doqe: Install ended.
+26549: 2026-12-20 02:28:44, Info                  CBS    Shtd: Non-critical driver operations completed successfully.
+26550: 2026-12-20 02:28:44, Info                  CBS    Failed to read PreviousCurrentBuildNumber from the registry. [HRESULT = 0x80070490 - ERROR_NOT_FOUND]
+26568: 2026-12-20 02:28:46, Info                  CBS    Doqe: Unlocking driver updates, Count 7
+26569: 2026-12-20 02:28:46, Info                  CBS    Shtd: Shutdown processing complete.
+26570: 2026-12-20 02:28:46, Info                  CBS    Flush: registry...

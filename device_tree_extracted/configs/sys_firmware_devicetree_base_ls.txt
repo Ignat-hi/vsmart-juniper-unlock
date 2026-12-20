@@ -1,0 +1,24 @@
+total 0
+-r--r--r--   1 root root  4 2026-12-18 01:03 #address-cells
+-r--r--r--   1 root root  4 2026-12-18 01:03 #size-cells
+drwxr-xr-x  13 root root  0 2026-12-18 01:03 .
+drwxr-xr-x   3 root root  0 2026-12-18 01:03 ..
+drwxr-xr-x   2 root root  0 2026-12-18 01:03 __symbols__
+drwxr-xr-x   2 root root  0 2026-12-18 01:03 aliases
+drwxr-xr-x   2 root root  0 2026-12-18 01:03 chosen
+-r--r--r--   1 root root 39 2026-12-18 01:03 compatible
+drwxr-xr-x  11 root root  0 2026-12-18 01:03 cpus
+drwxr-xr-x   6 root root  0 2026-12-18 01:03 energy-costs
+drwxr-xr-x   3 root root  0 2026-12-18 01:03 firmware
+-r--r--r--   1 root root  4 2026-12-18 01:03 interrupt-parent
+drwxr-xr-x   2 root root  0 2026-12-18 01:03 mem-offline
+drwxr-xr-x   2 root root  0 2026-12-18 01:03 memory
+-r--r--r--   1 root root  4 2026-12-18 01:03 model
+-r--r--r--   1 root root  1 2026-12-18 01:03 name
+drwxr-xr-x   2 root root  0 2026-12-18 01:03 psci
+-r--r--r--   1 root root  8 2026-12-18 01:03 qcom,board-id
+-r--r--r--   1 root root  8 2026-12-18 01:03 qcom,msm-id
+-r--r--r--   1 root root  8 2026-12-18 01:03 qcom,msm-name
+-r--r--r--   1 root root 16 2026-12-18 01:03 qcom,pmic-name
+drwxr-xr-x  29 root root  0 2026-12-18 01:03 reserved-memory
+drwxr-xr-x 390 root root  0 2026-12-18 01:03 soc

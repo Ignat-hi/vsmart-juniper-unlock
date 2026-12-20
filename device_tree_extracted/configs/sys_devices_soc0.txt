@@ -1,0 +1,174 @@
+total 0
+drwxr-xr-x   3 root root    0 1970-01-11 19:04 .
+drwxr-xr-x 106 root root    0 1970-01-11 19:04 ..
+-r--r--r--   1 root root 4096 2026-12-18 01:09 accessory_chip
+-r--r--r--   1 root root 4096 2026-12-18 01:09 build_id
+-r--r--r--   1 root root 4096 2026-12-18 01:09 chip_family
+-r--r--r--   1 root root 4096 2026-12-18 01:09 chip_name
+-r--r--r--   1 root root 4096 2026-12-18 01:09 family
+-r--r--r--   1 root root 4096 2026-12-18 01:09 foundry_id
+-r--r--r--   1 root root 4096 2026-12-18 01:09 hw_platform
+-rw-r--r--   1 root root 4096 2026-12-17 02:59 image_crm_version
+-rw-r--r--   1 root root 4096 2026-12-17 02:59 image_variant
+-rw-r--r--   1 root root 4096 2026-12-17 02:59 image_version
+-r--r--r--   1 root root 4096 2026-12-18 01:09 images
+-r--r--r--   1 root root 4096 2026-12-18 01:09 lcd_tp_info
+-r--r--r--   1 root root 4096 2026-12-18 01:09 machine
+-r--r--r--   1 root root 4096 2026-12-18 01:09 ncluster_array_offset
+-r--r--r--   1 root root 4096 2026-12-18 01:09 ndefective_parts_array_offset
+-r--r--r--   1 root root 4096 2026-12-18 01:09 nmodem_supported
+-r--r--r--   1 root root 4096 2026-12-18 01:09 nproduct_id
+-r--r--r--   1 root root 4096 2026-12-18 01:09 num_clusters
+-r--r--r--   1 root root 4096 2026-12-18 01:09 num_defective_parts
+-r--r--r--   1 root root 4096 2026-12-18 01:09 platform_subtype
+-r--r--r--   1 root root 4096 2026-12-18 01:09 platform_subtype_id
+-r--r--r--   1 root root 4096 2026-12-18 01:09 platform_version
+-r--r--r--   1 root root 4096 2026-12-18 01:09 pmic_die_revision
+-r--r--r--   1 root root 4096 2026-12-18 01:09 pmic_model
+drwxr-xr-x   2 root root    0 2026-12-18 01:09 power
+-r--r--r--   1 root root 4096 2026-12-18 01:09 raw_device_family
+-r--r--r--   1 root root 4096 2026-12-18 01:09 raw_device_number
+-r--r--r--   1 root root 4096 2026-12-18 01:09 raw_id
+-r--r--r--   1 root root 4096 2026-12-18 01:09 raw_version
+-r--r--r--   1 root root 4096 2026-12-18 01:09 revision
+-rw-r--r--   1 root root 4096 2026-12-17 02:59 select_image
+-r--r--r--   1 root root 4096 2026-12-18 01:09 serial_number
+-r--r--r--   1 root root 4096 1970-01-11 19:04 soc_id
+lrwxrwxrwx   1 root root    0 2026-12-18 01:09 subsystem -> ../../bus/soc
+-rw-r--r--   1 root root 4096 2026-12-18 01:09 uevent
+-r--r--r--   1 root root 4096 2026-12-18 01:09 vendor
+====
+== /sys/devices/soc0/accessory_chip
+0
+
+== /sys/devices/soc0/build_id
+
+
+== /sys/devices/soc0/chip_family
+0x64
+
+== /sys/devices/soc0/chip_name
+SM_NICOBAR
+
+== /sys/devices/soc0/family
+Snapdragon
+
+== /sys/devices/soc0/foundry_id
+3
+
+== /sys/devices/soc0/hw_platform
+QRD
+
+== /sys/devices/soc0/image_crm_version
+REL
+
+
+== /sys/devices/soc0/image_variant
+juniper_rus-user
+
+
+== /sys/devices/soc0/image_version
+10:QKQ1.200603.001:V441E_RUS_U_A5_201208
+
+
+== /sys/devices/soc0/images
+0:
+	CRM:		00:BOOT.XF.4.0-00210-NICOBARLAZ-1
+	Variant:	NicobarPkgLAA
+	Version:	:vsm-build-svr08-pp
+1:
+	CRM:		01:TZ.XF.5.1.1-00098
+	Variant:	NAKAANAAA
+	Version:	:CRM
+10:
+	CRM:		10:QKQ1.200603.001:V441E_RUS_U_A5_201208
+
+	Variant:	juniper_rus-user
+
+	Version:	REL
+
+11:
+	CRM:		11:MPSS.AT.4.3.1-00376-NICOBAR_GEN_PACK-1.326116.1
+	Variant:	nicobar.gen.prodQ
+	Version:	:vsm-build-svr08-pp
+12:
+	CRM:		12:ADSP.VT.5.4-00294-NICOBAR-1
+	Variant:	nicobar.adsp.prodQ
+	Version:	:vsm-build-svr08-pp
+14:
+	CRM:		14:VIDEO.VE.5.4-00026-PROD-1
+	Variant:	PROD
+	Version:	
+16:
+	CRM:		16:CDSP.VT.2.4-00179-NICOBAR-1
+	Variant:	nicobar.cdsp.prodQ
+	Version:	:vsm-build-svr08-pp
+
+== /sys/devices/soc0/lcd_tp_info
+tianma
+
+== /sys/devices/soc0/machine
+TRINKET
+
+== /sys/devices/soc0/ncluster_array_offset
+0xb0
+
+== /sys/devices/soc0/ndefective_parts_array_offset
+0xb4
+
+== /sys/devices/soc0/nmodem_supported
+0xff
+
+== /sys/devices/soc0/nproduct_id
+0x411
+
+== /sys/devices/soc0/num_clusters
+0x1
+
+== /sys/devices/soc0/num_defective_parts
+0xc
+
+== /sys/devices/soc0/platform_subtype
+QRD
+
+== /sys/devices/soc0/platform_subtype_id
+0
+
+== /sys/devices/soc0/platform_version
+65536
+
+== /sys/devices/soc0/pmic_die_revision
+65537
+
+== /sys/devices/soc0/pmic_model
+65581
+
+== /sys/devices/soc0/raw_device_family
+0x9
+
+== /sys/devices/soc0/raw_device_number
+0x1
+
+== /sys/devices/soc0/raw_id
+266
+
+== /sys/devices/soc0/raw_version
+0
+
+== /sys/devices/soc0/revision
+1.0
+
+== /sys/devices/soc0/select_image
+10
+
+== /sys/devices/soc0/serial_number
+881763302
+
+== /sys/devices/soc0/soc_id
+394
+
+== /sys/devices/soc0/uevent
+
+== /sys/devices/soc0/vendor
+Qualcomm
+

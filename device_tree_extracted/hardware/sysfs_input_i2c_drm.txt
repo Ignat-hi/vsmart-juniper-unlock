@@ -1,0 +1,44 @@
+== input_names
+/sys/class/input/input0/ name=qpnp_pon
+/sys/class/input/input1/ name=touchpanel-input
+/sys/class/input/input2/ name=gpio-keys
+/sys/class/input/input3/ name=synaptics_tcm_touch
+/sys/class/input/input4/ name=trinket-idp-snd-card Headset Jack
+/sys/class/input/input5/ name=trinket-idp-snd-card Button Jack
+== i2c
+/sys/bus/i2c/devices/0-0020/ abov_sar
+/sys/bus/i2c/devices/1-0008/ i2c-pmic
+/sys/bus/i2c/devices/1-0009/ i2c-pmic
+/sys/bus/i2c/devices/1-000c/ i2c-pmic
+/sys/bus/i2c/devices/1-0027/ sec-nfc
+/sys/bus/i2c/devices/1-0034/ aw882xx_smartpa
+/sys/bus/i2c/devices/i2c-0/ Geni-I2C
+/sys/bus/i2c/devices/i2c-1/ Geni-I2C
+== config.gz
+-r--r--r-- 1 root root 34983 2026-12-18 01:11 /proc/config.gz
+== drm
+total 0
+drwxr-xr-x  2 root root    0 2026-12-18 01:11 .
+drwxr-xr-x 98 root root    0 1970-01-11 19:04 ..
+lrwxrwxrwx  1 root root    0 2026-12-18 01:11 card0 -> ../../devices/platform/soc/5e00000.qcom,mdss_mdp/drm/card0
+lrwxrwxrwx  1 root root    0 2026-12-18 01:11 card0-DSI-1 -> ../../devices/platform/soc/5e00000.qcom,mdss_mdp/drm/card0/card0-DSI-1
+lrwxrwxrwx  1 root root    0 2026-12-18 01:11 card0-Virtual-1 -> ../../devices/platform/soc/5e00000.qcom,mdss_mdp/drm/card0/card0-Virtual-1
+lrwxrwxrwx  1 root root    0 2026-12-18 01:11 renderD128 -> ../../devices/platform/soc/5e00000.qcom,mdss_mdp/drm/renderD128
+lrwxrwxrwx  1 root root    0 2026-12-18 01:11 sde-crtc-0 -> ../../devices/platform/soc/5e00000.qcom,mdss_mdp/drm/card0/sde-crtc-0
+lrwxrwxrwx  1 root root    0 2026-12-18 01:11 sde-crtc-1 -> ../../devices/platform/soc/5e00000.qcom,mdss_mdp/drm/card0/sde-crtc-1
+-r--r--r--  1 root root 4096 2026-12-18 01:11 version
+== mdss
+total 0
+drwxr-xr-x   6 root root    0 2026-12-18 01:10 .
+drwxr-xr-x 348 root root    0 1970-01-11 19:04 ..
+drwxr-xr-x   3 root root    0 2026-12-18 01:11 5e00000.qcom,mdss_mdp:qcom,smmu_sde_sec_cb
+drwxr-xr-x   3 root root    0 1970-01-11 19:04 backlight
+lrwxrwxrwx   1 root root    0 2026-12-18 01:11 driver -> ../../../../bus/platform/drivers/msm_drm
+-rw-r--r--   1 root root 4096 2026-12-18 01:11 driver_override
+drwxr-xr-x   4 root root    0 2026-12-18 01:11 drm
+lrwxrwxrwx   1 root root    0 2026-12-18 01:11 iommu_group -> ../../../../kernel/iommu_groups/10
+-r--r--r--   1 root root 4096 2026-12-18 01:11 modalias
+lrwxrwxrwx   1 root root    0 2026-12-18 01:11 of_node -> ../../../../firmware/devicetree/base/soc/qcom,mdss_mdp@5e00000
+drwxr-xr-x   2 root root    0 2026-12-18 01:11 power
+lrwxrwxrwx   1 root root    0 2026-12-18 01:11 subsystem -> ../../../../bus/platform
+-rw-r--r--   1 root root 4096 2026-12-18 01:11 uevent

@@ -1,0 +1,5 @@
+uid=0(root) gid=0(root) groups=0(root)
+20
+               total        used        free      shared  buff/cache   available
+Mem:           32505       12134       20147          17         223       20241
+Swap:          32000           0       32000

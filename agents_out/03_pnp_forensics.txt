@@ -1,0 +1,3603 @@
+03_pnp_forensics.txt - elevated READ-ONLY PnP forensics (vdrvroot / vhdmp / FsDepends)
+GeneratedLocal: 2026-12-20 03:51:22.375 +05:00
+ComputerName: DESKTOP-3S2KROU
+WindowsIdentity.Name: DESKTOP-3S2KROU\Ignat
+WindowsIdentity.User: S-1-5-21-983079686-3406571867-1110736373-1001
+WindowsIdentity.AuthenticationType: NTLM
+WindowsIdentity.IsSystem: False
+IsAdmin: True
+Is64BitProcess: True; Is64BitOS: True
+PSVersion: 5.1.26100.10068; PSEdition: Desktop
+OSVersion: Microsoft Windows NT 10.0.26200.0
+ReportPath: C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\03_pnp_forensics.txt
+WindowsProductName=Windows 10 IoT Enterprise DisplayVersion=25H2 CurrentBuild=26200 UBR=10075 BuildLabEx=26100.1.amd64fre.ge_release.240331-1435
+
+==========================================================================================
+=== 0. Elevated identity proof (whoami /all) ===
+==========================================================================================
+
+--- whoami /all ---
+CMD: "C:\WINDOWS\System32\whoami.exe" /all
+EXIT=0 TIMED_OUT=False ELAPSED_MS=75
+
+USER INFORMATION
+----------------
+
+User Name             SID                                          
+===================== =============================================
+desktop-3s2krou\ignat S-1-5-21-983079686-3406571867-1110736373-1001
+
+
+GROUP INFORMATION
+-----------------
+
+Group Name                                                    Type             SID          Attributes                                                     
+============================================================= ================ ============ ===============================================================
+Everyone                                                      Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\Local account and member of Administrators group Well-known group S-1-5-114    Mandatory group, Enabled by default, Enabled group             
+BUILTIN\Administrators                                        Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner
+BUILTIN\Users                                                 Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\INTERACTIVE                                      Well-known group S-1-5-4      Mandatory group, Enabled by default, Enabled group             
+CONSOLE LOGON                                                 Well-known group S-1-2-1      Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\Authenticated Users                              Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\This Organization                                Well-known group S-1-5-15     Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\Local account                                    Well-known group S-1-5-113    Mandatory group, Enabled by default, Enabled group             
+LOCAL                                                         Well-known group S-1-2-0      Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\NTLM Authentication                              Well-known group S-1-5-64-10  Mandatory group, Enabled by default, Enabled group             
+Mandatory Label\High Mandatory Level                          Label            S-1-16-12288                                                                
+
+
+PRIVILEGES INFORMATION
+----------------------
+
+Privilege Name                            Description                                                        State   
+========================================= ================================================================== ========
+SeAssignPrimaryTokenPrivilege             Replace a process level token                                      Disabled
+SeLockMemoryPrivilege                     Lock pages in memory                                               Disabled
+SeIncreaseQuotaPrivilege                  Adjust memory quotas for a process                                 Disabled
+SeSecurityPrivilege                       Manage auditing and security log                                   Disabled
+SeTakeOwnershipPrivilege                  Take ownership of files or other objects                           Disabled
+SeLoadDriverPrivilege                     Load and unload device drivers                                     Disabled
+SeSystemProfilePrivilege                  Profile system performance                                         Disabled
+SeSystemtimePrivilege                     Change the system time                                             Disabled
+SeProfileSingleProcessPrivilege           Profile single process                                             Disabled
+SeIncreaseBasePriorityPrivilege           Increase scheduling priority                                       Disabled
+SeCreatePagefilePrivilege                 Create a pagefile                                                  Disabled
+SeBackupPrivilege                         Back up files and directories                                      Disabled
+SeRestorePrivilege                        Restore files and directories                                      Disabled
+SeShutdownPrivilege                       Shut down the system                                               Disabled
+SeDebugPrivilege                          Debug programs                                                     Enabled 
+SeSystemEnvironmentPrivilege              Modify firmware environment values                                 Disabled
+SeChangeNotifyPrivilege                   Bypass traverse checking                                           Enabled 
+SeRemoteShutdownPrivilege                 Force shutdown from a remote system                                Disabled
+SeUndockPrivilege                         Remove computer from docking station                               Disabled
+SeManageVolumePrivilege                   Perform volume maintenance tasks                                   Disabled
+SeImpersonatePrivilege                    Impersonate a client after authentication                          Enabled 
+SeCreateGlobalPrivilege                   Create global objects                                              Enabled 
+SeIncreaseWorkingSetPrivilege             Increase a process working set                                     Disabled
+SeTimeZonePrivilege                       Change the time zone                                               Disabled
+SeCreateSymbolicLinkPrivilege             Create symbolic links                                              Disabled
+SeDelegateSessionUserImpersonatePrivilege Obtain an impersonation token for another user in the same session Disabled
+
+==========================================================================================
+=== 1. Driver store inventory (pnputil /enum-drivers) ===
+==========================================================================================
+
+--- pnputil /enum-drivers (ALL raw output) ---
+CMD: "C:\WINDOWS\System32\pnputil.exe" /enum-drivers
+EXIT=0 TIMED_OUT=False ELAPSED_MS=62
+Microsoft PnP Utility
+
+Published Name:     oem96.inf
+Original Name:      0.hdxapoext_dts4.inf
+Provider Name:      AAF Optimus
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {f528ad90-2bd3-42d2-9c34-807dbeec38af}
+Driver Version:     09/12/2026 26.11.10.2
+Signer Name:        AAF Optimus Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem38.inf
+Original Name:      3.hdxapoext_realtek.inf
+Provider Name:      AAF Optimus
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {f528ad91-2bd3-42d2-9c34-807dbeec38af}
+Driver Version:     09/12/2026 26.11.10.2
+Signer Name:        AAF Optimus Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem99.inf
+Original Name:      alderlakedmasecextension.inf
+Provider Name:      INTEL
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {aaa2e5d0-bba2-4900-95b4-fee1e274e6fe}
+Driver Version:     07/18/1968 10.1.45.9
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem153.inf
+Original Name:      alderlakepch-ssystem.inf
+Provider Name:      INTEL
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/18/1968 10.1.37.7
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem74.inf
+Original Name:      alderlakesystem.inf
+Provider Name:      INTEL
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/18/1968 10.1.45.9
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem172.inf
+Original Name:      amdkmpfd.inf
+Provider Name:      AMD
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     08/20/2025 25.10.0.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem191.inf
+Original Name:      appleusb.inf
+Provider Name:      Apple, Inc.
+Class Name:         USBDevice
+Class GUID:         {88bae032-5a81-49f0-bc3d-a4ff138216d6}
+Driver Version:     06/14/2023 538.0.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem103.inf
+Original Name:      appleusb.inf
+Provider Name:      Apple, Inc.
+Class Name:         USBDevice
+Class GUID:         {88bae032-5a81-49f0-bc3d-a4ff138216d6}
+Driver Version:     10/02/2020 486.0.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem56.inf
+Original Name:      avolutess3ext.inf
+Provider Name:      A-Volute
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {1b98ef90-ca0e-11e7-8f1a-0800200c9a66}
+Driver Version:     07/13/2022 1.3.18.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem18.inf
+Original Name:      ccdcmbcjsax64.inf
+Provider Name:      Samsung
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/05/2010 7.1.30.51
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem108.inf
+Original Name:      dtsapo4ultraasusextensionpkg.inf
+Provider Name:      DTS
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {6b788680-000d-4b52-a7a0-6ada904b4a07}
+Driver Version:     08/17/2022 1.11.6.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem138.inf
+Original Name:      dttcfg_ext.inf
+Provider Name:      Intel
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {7d4fedf2-d555-4079-9e17-1dc620214757}
+Driver Version:     02/15/2024 9.0.11405.42569
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem157.inf
+Original Name:      dtt_ext.inf
+Provider Name:      Intel
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {bc7814a1-a80e-44b3-87c6-652eac676387}
+Driver Version:     05/23/2024 9.0.11701.44281
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem37.inf
+Original Name:      flashusb.inf
+Provider Name:      Intel Mobile Communications
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     02/27/2013 1.0.1.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem139.inf
+Original Name:      gna.inf
+Provider Name:      Intel Corporation
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/26/2021 3.0.0.1457
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem23.inf
+Original Name:      heci.inf
+Provider Name:      Intel
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/22/2024 2452.7.1.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem136.inf
+Original Name:      hspusb.inf
+Provider Name:      MobileTop
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     08/18/2009 2.1.2.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem94.inf
+Original Name:      ialpss2_gpio2_adl.inf
+Provider Name:      Intel Corporation
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/01/2024 30.100.2426.82
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem63.inf
+Original Name:      ialpss2_i2c_adl.inf
+Provider Name:      Intel Corporation
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/01/2024 30.100.2426.82
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem105.inf
+Original Name:      ianvme.inf
+Provider Name:      Intel
+Class Name:         SCSIAdapter
+Class GUID:         {4d36e97b-e325-11ce-bfc1-08002be10318}
+Driver Version:     08/26/2021 5.3.0.1005
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem34.inf
+Original Name:      iastorhsa_ext.inf
+Provider Name:      Intel Corporation
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {8541b81c-193b-4f91-a86b-53df20c1974b}
+Driver Version:     06/29/2023 19.5.7.1058
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem4.inf
+Original Name:      iastorvd.inf
+Provider Name:      Intel Corporation
+Class Name:         SCSIAdapter
+Class GUID:         {4d36e97b-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/06/2024 20.2.4.1019
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem166.inf
+Original Name:      iastorvd.inf
+Provider Name:      Intel Corporation
+Class Name:         SCSIAdapter
+Class GUID:         {4d36e97b-e325-11ce-bfc1-08002be10318}
+Driver Version:     04/11/2025 20.2.6.1025
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem174.inf
+Original Name:      iccwdt.inf
+Provider Name:      Intel
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/02/2025 11.7.0.1021
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem132.inf
+Original Name:      ipf_acpi.inf
+Provider Name:      Intel
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     05/22/2024 2.2.10001.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem118.inf
+Original Name:      ipf_acpi.inf
+Provider Name:      Intel
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     01/19/2024 1.0.11405.42038
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem79.inf
+Original Name:      ipf_cpu.inf
+Provider Name:      Intel
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     05/22/2024 2.2.10001.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem9.inf
+Original Name:      ipf_ef_ext.inf
+Provider Name:      Intel
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {002c4697-5b34-4222-b9c9-6277b0869281}
+Driver Version:     01/22/2024 2.1.10104.12
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem112.inf
+Original Name:      pieextension.inf
+Provider Name:      Intel Corporation
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {4d3c822d-417d-4b03-b562-cd33f5fda354}
+Driver Version:     10/29/2023 23.1010.0.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem173.inf
+Original Name:      ptimon.inf
+Provider Name:      Intel
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     04/27/2012 1.9.0.1004
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem171.inf
+Original Name:      rog-strix-b660-i-gaming-wifi-asus-1620.inf
+Provider Name:      ASUSTeK COMPUTER INC.
+Class Name:         Firmware
+Class GUID:         {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Driver Version:     08/12/2022 10.1.2.1620
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem177.inf
+Original Name:      rogkb.inf
+Provider Name:      ASUSTeK Computer Inc.
+Class Name:         Keyboard
+Class GUID:         {4d36e96b-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/10/2026 1.0.47.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem176.inf
+Original Name:      rogms.inf
+Provider Name:      ASUSTeK Computer Inc.
+Class Name:         Mouse
+Class GUID:         {4d36e96f-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/23/2026 1.0.69.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem156.inf
+Original Name:      secnvme.inf
+Provider Name:      Samsung Electronics Co., Ltd
+Class Name:         SCSIAdapter
+Class GUID:         {4d36e97b-e325-11ce-bfc1-08002be10318}
+Driver Version:     01/21/2020 3.3.0.2003
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem29.inf
+Original Name:      secubus.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     06/19/2009 4.52.5.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem66.inf
+Original Name:      spacedeskdriverandroidcontrol.inf
+Provider Name:      datronicsoft Technology GmbH
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/09/2024 1.0.462.10
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem129.inf
+Original Name:      spacedeskdriverandroidusb.inf
+Provider Name:      datronicsoft Technology GmbH
+Class Name:         USBDevice
+Class GUID:         {88bae032-5a81-49f0-bc3d-a4ff138216d6}
+Driver Version:     10/09/2024 1.0.462.11
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem123.inf
+Original Name:      spacedeskdriverbus.inf
+Provider Name:      datronicsoft
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/09/2024 1.0.462.45
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem125.inf
+Original Name:      spacedeskdriverhid.inf
+Provider Name:      datronicsoft
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/07/2024 1.0.465.35
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem159.inf
+Original Name:      spacedeskktminputmouse.inf
+Provider Name:      datronicsoft
+Class Name:         Mouse
+Class GUID:         {4d36e96f-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/09/2024 1.0.462.11
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem40.inf
+Original Name:      ssadbus.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem106.inf
+Original Name:      ssadsdm2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem41.inf
+Original Name:      ssaebus.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     02/05/2010 5.14.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem86.inf
+Original Name:      ssaeunic.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     02/05/2010 5.14.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem154.inf
+Original Name:      ssbcbus.inf
+Provider Name:      Samsung Electronics Co., LTD
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     07/05/2007 4.40.7.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem43.inf
+Original Name:      sscdbus.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem140.inf
+Original Name:      sscdsdm2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem80.inf
+Original Name:      sscebus.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem87.inf
+Original Name:      sscesdm2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem30.inf
+Original Name:      ssdudfu.inf
+Provider Name:      SAMSUNG Electronics Co.,Ltd.
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     06/01/2011 5.28.6.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem45.inf
+Original Name:      ssecbus.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     01/15/2009 4.50.3.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem68.inf
+Original Name:      ssecobx2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     01/15/2009 4.50.3.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem145.inf
+Original Name:      ssecsdm2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     01/15/2009 4.50.3.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem71.inf
+Original Name:      ssecunic.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     01/15/2009 4.50.3.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem11.inf
+Original Name:      ssm_bus.inf
+Provider Name:      SAMSUNG Electronics Co.,Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     11/25/2009 5.12.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem122.inf
+Original Name:      ssm_ser2.inf
+Provider Name:      SAMSUNG Electronics Co.,Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/25/2009 5.12.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem52.inf
+Original Name:      sssdbus.inf
+Provider Name:      Samsung Electronic, Co. Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     11/25/2009 5.2.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem75.inf
+Original Name:      sssdobx2.inf
+Provider Name:      Samsung Electronic, Co. Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/25/2009 5.2.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem124.inf
+Original Name:      sssdsdm2.inf
+Provider Name:      Samsung Electronic, Co. Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/25/2009 5.2.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem180.inf
+Original Name:      ssudbus.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     04/08/2026 2.21.4.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem70.inf
+Original Name:      ssudbus.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem12.inf
+Original Name:      ssuddmgr.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem89.inf
+Original Name:      ssudmarv.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem130.inf
+Original Name:      ssudncm.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd.
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem49.inf
+Original Name:      ssudobex.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem7.inf
+Original Name:      ssudrmnet.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd.
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem126.inf
+Original Name:      ssudsdb.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd.
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem78.inf
+Original Name:      ssudserd.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem111.inf
+Original Name:      ssusbdownload.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     07/29/2008 1.1.807.29178
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem158.inf
+Original Name:      ss_bbus.inf
+Provider Name:      Samsung Electronics Co., LTD
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     09/19/2009 5.0.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem95.inf
+Original Name:      ss_bsdm2.inf
+Provider Name:      Samsung Electronics Co., LTD
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/19/2009 5.0.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem31.inf
+Original Name:      ss_bus.inf
+Provider Name:      SAMSUNG Electronics Co.,Ltd. 
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     09/21/2009 5.0.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem19.inf
+Original Name:      ss_conn_usb_driver.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd.
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem10.inf
+Original Name:      ss_conn_usb_driver2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd.
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem113.inf
+Original Name:      usbaapl64.inf
+Provider Name:      Apple, Inc.
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     05/19/2017 6.0.9999.69
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem119.inf
+Original Name:      uvhid.inf
+Provider Name:      Unified Intents AB
+Class Name:         HIDClass
+Class GUID:         {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Driver Version:     11/20/2021 12.57.52.419
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem22.inf
+Original Name:      vboxsup.inf
+Provider Name:      Oracle Corporation
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/19/2026 7.2.22.25245
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem187.inf
+Original Name:      vboxusb.inf
+Provider Name:      Oracle Corporation
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     10/19/2026 7.2.22.25245
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem188.inf
+Original Name:      vboxusbmon.inf
+Provider Name:      Oracle Corporation
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/19/2026 7.2.22.25245
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem82.inf
+Original Name:      vhidflt.inf
+Provider Name:      Virtual HID Provider
+Class Name:         HIDClass
+Class GUID:         {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Driver Version:     11/03/2021 18.13.46.429
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem141.inf
+Original Name:      via_usb_ets.inf
+Provider Name:      SAMSUNG Inc
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     10/12/2009 1.1.0.9
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem16.inf
+Original Name:      via_usb_hub.inf
+Provider Name:      SAMSUNG Inc
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     12/01/2009 2.2.11.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem61.inf
+Original Name:      vmci.inf
+Provider Name:      VMware, Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/29/2021 9.8.18.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem116.inf
+Original Name:      vmusb.inf
+Provider Name:      VMware, Inc.
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     09/28/2022 4.3.1.6
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem164.inf
+Original Name:      a-volutenh3aposwc.inf
+Provider Name:      A-Volute
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     10/27/2021 3.5.1.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem190.inf
+Original Name:      android_winusb.inf
+Provider Name:      Google, Inc.
+Class Name:         AndroidUsbDeviceClass
+Class GUID:         {3f966bd9-fa04-4ec5-991c-d326973b5128}
+Driver Version:     08/28/2014 11.0.0.0
+Signer Name:        Google LLC
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem100.inf
+Original Name:      aqnic650.inf
+Provider Name:      Marvell
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/12/2021 2.2.3.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem163.inf
+Original Name:      avolutess3vad.inf
+Provider Name:      Nahimic
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/14/2021 1.0.2.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem62.inf
+Original Name:      btath_audio_flt.inf
+Provider Name:      Qualcomm Atheros Communications
+Class Name:         BluetoothVirtual
+Class GUID:         {c7c038ad-1f2d-44d4-b2fe-d912be20e6d5}
+Driver Version:     06/22/2016 4.0.0.688
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem161.inf
+Original Name:      c7xxphone.inf
+Provider Name:      Samsung Electronics
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     04/14/2010 4.2.407.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem114.inf
+Original Name:      ccdcmbsamx64.inf
+Provider Name:      Samsung
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/05/2010 7.1.30.51
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem151.inf
+Original Name:      ccdcmbsaox64.inf
+Provider Name:      Samsung
+Class Name:         Wireless Communication Devices
+Class GUID:         {4f919108-4adf-11d5-882d-00b0d02fe381}
+Driver Version:     02/05/2010 7.1.30.51
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem65.inf
+Original Name:      ccdcmbsax64.inf
+Provider Name:      Samsung
+Class Name:         Wireless Communication Devices
+Class GUID:         {4f919108-4adf-11d5-882d-00b0d02fe381}
+Driver Version:     02/05/2010 7.1.30.51
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem53.inf
+Original Name:      dal.inf
+Provider Name:      Intel
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     03/31/2024 1.46.2024.221
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem5.inf
+Original Name:      dal.inf
+Provider Name:      Intel
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     07/11/2023 1.44.2023.710
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem59.inf
+Original Name:      dtsapo4xultrahsa.inf
+Provider Name:      DTS
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     09/12/2026 1.7.0.0
+Signer Name:        AAF Optimus Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem131.inf
+Original Name:      dtt_sw.inf
+Provider Name:      Intel
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     05/23/2024 9.0.11701.44281
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem28.inf
+Original Name:      e1d68x64.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/10/2021 12.19.1.37
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem155.inf
+Original Name:      e1r68x64.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/23/2021 12.18.12.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem8.inf
+Original Name:      e2f.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/02/2025 1.1.4.45
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem167.inf
+Original Name:      e2fn.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/03/2025 2.1.5.7
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem25.inf
+Original Name:      e2kw10x64.inf
+Provider Name:      Killer
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/01/2021 10.53.1001.2021
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem69.inf
+Original Name:      e2xw10x64.inf
+Provider Name:      Rivet Networks
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/20/2018 9.0.0.49
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem42.inf
+Original Name:      e3xw10x64.inf
+Provider Name:      Killer
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/01/2021 10.53.1001.2021
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem134.inf
+Original Name:      hdx.inf
+Provider Name:      AAF Optimus
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/12/2026 11.10.10029.1
+Signer Name:        AAF Optimus Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem104.inf
+Original Name:      iastorhsacomponent.inf
+Provider Name:      Intel Corporation
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     12/06/2024 20.2.4.1019
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem13.inf
+Original Name:      ibtusb.inf
+Provider Name:      Intel Corporation
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     10/17/2023 23.10.0.2
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem128.inf
+Original Name:      ibtusb.inf
+Provider Name:      Intel Corporation
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     10/17/2023 23.10.0.2
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem46.inf
+Original Name:      ibtusb.inf
+Provider Name:      Intel Corporation
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     10/17/2023 23.10.0.2
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem121.inf
+Original Name:      ibtusb.inf
+Provider Name:      Intel Corporation
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     03/19/2025 23.130.0.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem55.inf
+Original Name:      ibtusb.inf
+Provider Name:      Intel Corporation
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     10/17/2023 23.10.0.2
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem44.inf
+Original Name:      ibtusb.inf
+Provider Name:      Intel Corporation
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     10/17/2023 23.10.0.2
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem168.inf
+Original Name:      ibtusb.inf
+Provider Name:      Intel Corporation
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     12/18/2025 24.20.0.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem51.inf
+Original Name:      ibtusb.inf
+Provider Name:      Intel Corporation
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     10/17/2023 23.10.0.2
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem47.inf
+Original Name:      iclsclient.inf
+Provider Name:      Intel
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     08/01/2024 1.74.210.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem67.inf
+Original Name:      idmwfp.inf
+Provider Name:      Tonec FZE
+Class Name:         NetService
+Class GUID:         {4d36e974-e325-11ce-bfc1-08002be10318}
+Driver Version:     06/13/2026 6.43.1.91
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem160.inf
+Original Name:      iriunaud.inf
+Provider Name:      Iriun
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/18/2020 1.1.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem144.inf
+Original Name:      iriunv0.inf
+Provider Name:      Iriun
+Class Name:         Camera
+Class GUID:         {ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Driver Version:     01/14/2024 1.7.4.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem3.inf
+Original Name:      mbtmdm.inf
+Provider Name:      Schunid
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     01/06/2011 2.6.5.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem147.inf
+Original Name:      mewmiprov.inf
+Provider Name:      Intel
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     03/18/2025 2512.7.1.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem2.inf
+Original Name:      mt7612us.inf
+Provider Name:      Xbox
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/11/2017 1.0.46.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem92.inf
+Original Name:      mt7612us_rl.inf
+Provider Name:      Xbox
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/11/2017 1.0.46.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem102.inf
+Original Name:      netaapl64.inf
+Provider Name:      Apple
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/15/2013 1.8.5.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem137.inf
+Original Name:      netadapter.inf
+Provider Name:      VMware, Inc.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/11/2023 14.0.0.8
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem93.inf
+Original Name:      netbridge.inf
+Provider Name:      VMware, Inc.
+Class Name:         NetService
+Class GUID:         {4d36e974-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/11/2023 14.0.0.8
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem183.inf
+Original Name:      netmp60.inf
+Provider Name:      Famatech
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/08/2026 12.27.18.555
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem24.inf
+Original Name:      netmp60.inf
+Provider Name:      Famatech
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     08/11/2022 15.39.54.8
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem36.inf
+Original Name:      netr28ux.inf
+Provider Name:      MediaTek, Inc.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/16/2017 5.1.34.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem21.inf
+Original Name:      netrtwlane.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/01/2021 2024.0.10.135
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem17.inf
+Original Name:      netwtw04.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/26/2023 19.51.49.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem90.inf
+Original Name:      netwtw06.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/18/2021 22.100.0.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem169.inf
+Original Name:      netwtw08.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     04/13/2026 24.40.0.4
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem152.inf
+Original Name:      netwtw08.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/15/2022 22.130.0.5
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem54.inf
+Original Name:      netwtw08.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     04/07/2025 23.130.1.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem83.inf
+Original Name:      netwtw08.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/31/2023 23.10.0.8
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem165.inf
+Original Name:      netwtw08.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     06/12/2025 23.150.0.4
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem135.inf
+Original Name:      netwtw6e.inf
+Provider Name:      Intel
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/31/2023 23.10.0.8
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem185.inf
+Original Name:      npcap.inf
+Provider Name:      Nmap Project
+Class Name:         NetService
+Class GUID:         {4d36e974-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/30/2019 16.51.41.390
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem186.inf
+Original Name:      npcap.inf
+Provider Name:      Nmap Project
+Class Name:         NetService
+Class GUID:         {4d36e974-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/20/2026 14.15.37.52
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem110.inf
+Original Name:      nvhda.inf
+Provider Name:      NVIDIA Corporation
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/23/2026 1.4.6.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem179.inf
+Original Name:      nvvad.inf
+Provider Name:      NVIDIA
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/28/2024 4.65.0.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem39.inf
+Original Name:      nvvad.inf
+Provider Name:      NVIDIA
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     08/04/2026 4.92.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem149.inf
+Original Name:      nv_dispi.inf
+Provider Name:      NVIDIA
+Class Name:         Display
+Class GUID:         {4d36e968-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/04/2026 32.0.16.1692
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem178.inf
+Original Name:      nv_dispi.inf
+Provider Name:      NVIDIA
+Class Name:         Display
+Class GUID:         {4d36e968-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/17/2026 32.0.16.1714
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem97.inf
+Original Name:      oemvista.inf
+Provider Name:      TAP-ProtonVPN Windows Provider V9
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/08/2020 9.24.6.601
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem175.inf
+Original Name:      pawnio.inf
+Provider Name:      namazso
+Class Name:         SoftwareDevice
+Class GUID:         {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+Driver Version:     03/11/2026 2.2.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem143.inf
+Original Name:      piecomponent.inf
+Provider Name:      Intel Corporation
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     02/06/2025 23.1120.0.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem162.inf
+Original Name:      prnms009.inf
+Provider Name:      Microsoft
+Class Name:         Printer
+Class GUID:         {4d36e979-e325-11ce-bfc1-08002be10318}
+Class Version:      4.0
+Driver Version:     06/21/2006 10.0.26100.4484
+Signer Name:        Microsoft Windows
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem98.inf
+Original Name:      realtekhsa.inf
+Provider Name:      AAF Optimus
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     09/12/2026 26.11.10.2
+Signer Name:        AAF Optimus Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem77.inf
+Original Name:      rt640x64.inf
+Provider Name:      Realtek
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/24/2021 10.55.1224.2021
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem91.inf
+Original Name:      rtump64x64sta.inf
+Provider Name:      Realtek
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/07/2021 10.45.20.308
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem50.inf
+Original Name:      secumdm2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     06/19/2009 4.52.5.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem57.inf
+Original Name:      spacedeskdisplay.inf
+Provider Name:      datronicsoft
+Class Name:         Display
+Class GUID:         {4d36e968-e325-11ce-bfc1-08002be10318}
+Class Version:      2.0
+Driver Version:     12/18/2024 10.2.389.172
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem27.inf
+Original Name:      spacedeskdriveraudio.inf
+Provider Name:      datronicsoft
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/09/2024 1.0.462.17
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem20.inf
+Original Name:      spacedeskvideocapture.inf
+Provider Name:      datronicsoft
+Class Name:         Camera
+Class GUID:         {ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Driver Version:     12/10/2024 1.0.467.8
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem60.inf
+Original Name:      ssadadb2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {f72fe0d4-cbcb-407d-8814-9ed673d0dd6b}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem6.inf
+Original Name:      ssadmdm2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem146.inf
+Original Name:      ssadndis.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     05/13/2011 5.28.2.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem33.inf
+Original Name:      ssaeadb2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {f72fe0d4-cbcb-407d-8814-9ed673d0dd6b}
+Driver Version:     02/05/2010 5.14.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem109.inf
+Original Name:      ssaemdm2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/05/2010 5.14.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem127.inf
+Original Name:      ssaendis.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/05/2010 5.14.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem64.inf
+Original Name:      ssbcmdm2.inf
+Provider Name:      Samsung Electronics Co., LTD
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/05/2007 4.40.7.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem84.inf
+Original Name:      sscdw2k.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem115.inf
+Original Name:      sscemdm2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/30/2012 5.30.14.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem107.inf
+Original Name:      ssecmdm2.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     01/15/2009 4.50.3.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem35.inf
+Original Name:      ssecndis.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     01/15/2009 4.50.3.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem142.inf
+Original Name:      ssm_mdm2.inf
+Provider Name:      SAMSUNG Electronics Co.,Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/25/2009 5.12.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem0.inf
+Original Name:      sssdmdm2.inf
+Provider Name:      Samsung Electronic, Co. Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/25/2009 5.2.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem182.inf
+Original Name:      ssudadb.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         AndroidUsbDeviceClass
+Class GUID:         {3f966bd9-fa04-4ec5-991c-d326973b5128}
+Driver Version:     04/08/2026 2.21.4.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem85.inf
+Original Name:      ssudadb.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         AndroidUsbDeviceClass
+Class GUID:         {3f966bd9-fa04-4ec5-991c-d326973b5128}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem88.inf
+Original Name:      ssudeadb.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         USB
+Class GUID:         {f72fe0d4-cbcb-407d-8814-9ed673d0dd6b}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem133.inf
+Original Name:      ssudmdm.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem181.inf
+Original Name:      ssudmdm.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     04/08/2026 2.21.4.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem101.inf
+Original Name:      ssudmtp.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         WPD
+Class GUID:         {eec5ad98-8080-425f-922a-dabf3de3f69a}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem117.inf
+Original Name:      ssudnd5.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem1.inf
+Original Name:      ssudnet.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem81.inf
+Original Name:      ssudqcnet.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem26.inf
+Original Name:      ssudrmnetmp.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem72.inf
+Original Name:      ssudrnds.inf
+Provider Name:      SAMSUNG Electronics Co., Ltd. 
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/04/2020 2.17.10.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem48.inf
+Original Name:      ss_bmdm2.inf
+Provider Name:      Samsung Electronics Co., LTD
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/19/2009 5.0.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem15.inf
+Original Name:      ss_mdm2.inf
+Provider Name:      SAMSUNG Electronics Co.,Ltd. 
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/21/2009 5.0.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem14.inf
+Original Name:      steamstreamingmicrophone.inf
+Provider Name:      Valve Corporation
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/28/2017 8.33.15.17
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem120.inf
+Original Name:      steamstreamingspeakers.inf
+Provider Name:      Valve Corporation
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/20/2017 17.56.13.764
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem32.inf
+Original Name:      vbmmecable64_win10.inf
+Provider Name:      VB-Audio Software
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/07/2024 3.3.1.7
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem189.inf
+Original Name:      vboxnetadp6.inf
+Provider Name:      Oracle Corporation
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/19/2026 7.2.22.25245
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem58.inf
+Original Name:      vboxnetlwf.inf
+Provider Name:      Oracle Corporation
+Class Name:         NetService
+Class GUID:         {4d36e974-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/19/2026 7.2.22.25245
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem150.inf
+Original Name:      via_usb_modem.inf
+Provider Name:      SAMSUNG Inc
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/12/2009 2.0.23.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem184.inf
+Original Name:      voiceclarityep_audio_component.inf
+Provider Name:      Microsoft Corporation
+Class Name:         AudioProcessingObject
+Class GUID:         {5989fce8-9cd0-467d-8a6a-5419e31529d4}
+Driver Version:     10/16/2026 1.0.4.55794
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem170.inf
+Original Name:      voiceclarityep_audio_component.inf
+Provider Name:      Microsoft Corporation
+Class Name:         AudioProcessingObject
+Class GUID:         {5989fce8-9cd0-467d-8a6a-5419e31529d4}
+Driver Version:     06/16/2026 1.0.4.7057
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem76.inf
+Original Name:      wintun.inf
+Provider Name:      WireGuard LLC
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/13/2021 0.14.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem148.inf
+Original Name:      wireguard.inf
+Provider Name:      WireGuard LLC
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/12/2021 0.10.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem73.inf
+Original Name:      zttap300.inf
+Provider Name:      ZeroTier
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/24/2020 3.0.0.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+[parse] driver-record blocks=193; PublishedName lines=192; matching blocks=0
+[note] pnputil /enum-drivers enumerates 3rd-party (OEM) driver packages only; inbox vhdmp.inf is not expected to appear here.
+
+==========================================================================================
+=== 1b. INF files on disk and oem*.inf references ===
+==========================================================================================
+--- INF: C:\WINDOWS\INF\vhdmp.inf ---
+Exists=True Length=3388 Created=2026-11-20 15:42:00.457 Modified=2026-11-20 15:42:00.458
+FileVersion= ProductVersion= FileDescription= CompanyName= OriginalFilename= InternalName=
+SHA256=945667B1D079CE1586327C2D2587B78C171236FF4DC79781B5059BBC0BDC22EA
+SignatureStatus=Valid Signer=CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+--- vhdmp.inf full contents ---
+;/*++
+;
+;Copyright (c) Microsoft Corporation.  All rights reserved.
+;
+;Module Name:
+;
+;    vhdmp.inf
+;
+;Abstract:
+;
+;    Installation inf for the VHD Loopback Controller
+;
+;--*/
+
+[Version]
+Signature="$Windows NT$"
+Class=SCSIAdapter
+ClassGUID={4D36E97B-E325-11CE-BFC1-08002BE10318}
+Provider=%MSFT%
+PnpLockdown=1
+DriverVer = 06/21/2006,10.0.26100.10068
+
+[SourceDisksNames]
+3426=windows cd
+
+[SourceDisksFiles]
+vhdmp.sys=3426
+
+[DestinationDirs]
+vhdmp_copyfiles=12
+
+[ControlFlags]
+BasicDriverOk=*
+
+[Manufacturer]
+%MSFT%=vhdmp_device,NTamd64
+
+[vhdmp_device.NTamd64]
+%VHDMP.Description%=vhdmp_inst,{8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+
+;
+; General installation section
+;
+
+[vhdmp_inst]
+CopyFiles=vhdmp_copyfiles
+
+[vhdmp_copyfiles]
+vhdmp.sys,,,0x100 ;COPYFLG_PROTECTED_WINDOWS_DRIVER_FILE
+
+;
+; Service Installation
+;
+
+[vhdmp_inst.Services]
+AddService=vhdmp,0x00000002,vhdmp_service_inst
+
+[vhdmp_service_inst]
+ServiceType=%SERVICE_KERNEL_DRIVER%
+StartType=%SERVICE_DEMAND_START%
+ErrorControl=%SERVICE_ERROR_NORMAL%
+ServiceBinary=%12%\vhdmp.sys
+LoadOrderGroup=SCSI miniport
+AddReg=vhdmp_service_addreg
+
+[vhdmp_service_addreg]
+HKR,"Parameters\PnpInterface","5",%REG_DWORD%,0x00000001
+HKR,"Parameters", "BusType", 0x00010001, 0x0000000f
+HKR,,BootFlags,%REG_DWORD_NO_CLOBBER%,0x2 ; CM_SERVICE_VIRTUAL_DISK_BOOT_LOAD
+
+;
+; Strings
+;
+
+[Strings]
+
+;
+; Non-Localizable
+;
+MSFT="Microsoft"
+
+REG_DWORD=0x00010001
+REG_DWORD_NO_CLOBBER=0x00010003
+REG_EXPAND_SZ=0x00020000
+SERVICE_KERNEL_DRIVER=1
+SERVICE_DEMAND_START=3
+SERVICE_ERROR_NORMAL=1
+
+;
+; Localizable
+;
+VHDMP.Description="Microsoft VHD Loopback Controller"
+--- Select-String on C:\Windows\INF\vhdmp.inf (pattern vhdmp|vdrvroot|MsVhdHba|8e7bd593, context 2) ---
+line 7: ;    vhdmp.inf
+  pre: ;Module Name:
+  pre: ;
+  post: ;
+  post: ;Abstract:
+line 27: vhdmp.sys=3426
+  pre: 
+  pre: [SourceDisksFiles]
+  post: 
+  post: [DestinationDirs]
+line 30: vhdmp_copyfiles=12
+  pre: 
+  pre: [DestinationDirs]
+  post: 
+  post: [ControlFlags]
+line 36: %MSFT%=vhdmp_device,NTamd64
+  pre: 
+  pre: [Manufacturer]
+  post: 
+  post: [vhdmp_device.NTamd64]
+line 38: [vhdmp_device.NTamd64]
+  pre: %MSFT%=vhdmp_device,NTamd64
+  pre: 
+  post: %VHDMP.Description%=vhdmp_inst,{8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+  post: 
+line 39: %VHDMP.Description%=vhdmp_inst,{8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+  pre: 
+  pre: [vhdmp_device.NTamd64]
+  post: 
+  post: ;
+line 45: [vhdmp_inst]
+  pre: ;
+  pre: 
+  post: CopyFiles=vhdmp_copyfiles
+  post: 
+line 46: CopyFiles=vhdmp_copyfiles
+  pre: 
+  pre: [vhdmp_inst]
+  post: 
+  post: [vhdmp_copyfiles]
+line 48: [vhdmp_copyfiles]
+  pre: CopyFiles=vhdmp_copyfiles
+  pre: 
+  post: vhdmp.sys,,,0x100 ;COPYFLG_PROTECTED_WINDOWS_DRIVER_FILE
+  post: 
+line 49: vhdmp.sys,,,0x100 ;COPYFLG_PROTECTED_WINDOWS_DRIVER_FILE
+  pre: 
+  pre: [vhdmp_copyfiles]
+  post: 
+  post: ;
+line 55: [vhdmp_inst.Services]
+  pre: ;
+  pre: 
+  post: AddService=vhdmp,0x00000002,vhdmp_service_inst
+  post: 
+line 56: AddService=vhdmp,0x00000002,vhdmp_service_inst
+  pre: 
+  pre: [vhdmp_inst.Services]
+  post: 
+  post: [vhdmp_service_inst]
+line 58: [vhdmp_service_inst]
+  pre: AddService=vhdmp,0x00000002,vhdmp_service_inst
+  pre: 
+  post: ServiceType=%SERVICE_KERNEL_DRIVER%
+  post: StartType=%SERVICE_DEMAND_START%
+line 62: ServiceBinary=%12%\vhdmp.sys
+  pre: StartType=%SERVICE_DEMAND_START%
+  pre: ErrorControl=%SERVICE_ERROR_NORMAL%
+  post: LoadOrderGroup=SCSI miniport
+  post: AddReg=vhdmp_service_addreg
+line 64: AddReg=vhdmp_service_addreg
+  pre: ServiceBinary=%12%\vhdmp.sys
+  pre: LoadOrderGroup=SCSI miniport
+  post: 
+  post: [vhdmp_service_addreg]
+line 66: [vhdmp_service_addreg]
+  pre: AddReg=vhdmp_service_addreg
+  pre: 
+  post: HKR,"Parameters\PnpInterface","5",%REG_DWORD%,0x00000001
+  post: HKR,"Parameters", "BusType", 0x00010001, 0x0000000f
+line 92: VHDMP.Description="Microsoft VHD Loopback Controller"
+  pre: ; Localizable
+  pre: ;
+
+--- oem*.inf files mentioning vhdmp|vdrvroot|MsVhdHba|8e7bd593 ---
+oem*.inf file count: 192
+(no matches in oem*.inf)
+
+==========================================================================================
+=== 2. Registry: Services and Enum queries ===
+==========================================================================================
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Services\vdrvroot" /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Services\vdrvroot" /s
+EXIT=0 TIMED_OUT=False ELAPSED_MS=16
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot
+    ImagePath    REG_EXPAND_SZ    System32\drivers\vdrvroot.sys
+    Type    REG_DWORD    0x1
+    Start    REG_DWORD    0x0
+    ErrorControl    REG_DWORD    0x3
+    Group    REG_SZ    Boot Bus Extender
+    Tag    REG_DWORD    0x4
+    DisplayName    REG_SZ    @vdrvroot.inf,%vdrvroot_svcdesc%;Microsoft Virtual Drive Enumerator
+    Owners    REG_MULTI_SZ    vdrvroot.inf
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot\Parameters
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot\Parameters\Wdf
+    WdfMajorVersion    REG_DWORD    0x1
+    WdfMinorVersion    REG_DWORD    0xf
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot\StartOverride
+    0    REG_DWORD    0x3
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot\Enum
+    Count    REG_DWORD    0x1
+    NextInstance    REG_DWORD    0x1
+    0    REG_SZ    ROOT\vdrvroot\0000
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Services\vhdmp" /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Services\vhdmp" /s
+EXIT=0 TIMED_OUT=False ELAPSED_MS=15
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vhdmp
+    ImagePath    REG_EXPAND_SZ    \SystemRoot\System32\drivers\vhdmp.sys
+    Type    REG_DWORD    0x1
+    Start    REG_DWORD    0x3
+    ErrorControl    REG_DWORD    0x1
+    Group    REG_SZ    SCSI miniport
+    Tag    REG_DWORD    0x22
+    Owners    REG_MULTI_SZ    vhdmp.inf
+    BootFlags    REG_DWORD    0x2
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vhdmp\Parameters
+    BusType    REG_DWORD    0xf
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vhdmp\Parameters\PnpInterface
+    5    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vhdmp\SharedState
+    WppRecorder_TraceGuid    REG_SZ    {3c70c3b0-2fae-41d3-b68d-8f7fcaf79adb}
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Services\FsDepends" /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Services\FsDepends" /s
+EXIT=0 TIMED_OUT=False ELAPSED_MS=15
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\FsDepends
+    BootFlags    REG_DWORD    0x2
+    DependOnService    REG_MULTI_SZ    fltmgr
+    Description    REG_SZ    @%SystemRoot%\system32\drivers\fsdepends.sys,-10000
+    DisplayName    REG_SZ    @%SystemRoot%\system32\drivers\fsdepends.sys,-10001
+    ErrorControl    REG_DWORD    0x3
+    Group    REG_SZ    FSFilter Top
+    ImagePath    REG_EXPAND_SZ    System32\drivers\FsDepends.sys
+    Start    REG_DWORD    0x3
+    SupportedFeatures    REG_DWORD    0x7
+    Tag    REG_DWORD    0x1
+    Type    REG_DWORD    0x2
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\FsDepends\Instances
+    DefaultInstance    REG_SZ    FsDepends
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\FsDepends\Instances\FsDepends
+    Altitude    REG_SZ    407000
+    Flags    REG_DWORD    0x0
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\FsDepends\Parameters
+    VirtualDiskExpandOnMount    REG_DWORD    0x1
+    VirtualDiskMaxTreeDepth    REG_DWORD    0x2
+    VirtualDiskNoLocalMount    REG_DWORD    0x0
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\FsDepends\Parameters\AccessControl
+    ISOMountAllowNormalUser    REG_DWORD    0x1
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Services\vdrvroot\Enum" /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Services\vdrvroot\Enum" /s
+EXIT=0 TIMED_OUT=False ELAPSED_MS=12
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\vdrvroot\Enum
+    Count    REG_DWORD    0x1
+    NextInstance    REG_DWORD    0x1
+    0    REG_SZ    ROOT\vdrvroot\0000
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Services\vhdmp\Enum" /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Services\vhdmp\Enum" /s
+EXIT=1 TIMED_OUT=False ELAPSED_MS=12
+[stderr]
+ERROR: The system was unable to find the specified registry key or value.
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT" /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT" /s
+EXIT=0 TIMED_OUT=False ELAPSED_MS=18
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000
+    HardwareID    REG_MULTI_SZ    ROOT\vdrvroot
+    ConfigFlags    REG_DWORD    0x0
+    DeviceReported    REG_DWORD    0x1
+    Service    REG_SZ    vdrvroot
+    Capabilities    REG_DWORD    0x0
+    ClassGUID    REG_SZ    {4d36e97d-e325-11ce-bfc1-08002be10318}
+    DeviceDesc    REG_SZ    @vdrvroot.inf,%vdrvroot.devicedesc%;Microsoft Virtual Drive Enumerator
+    Driver    REG_SZ    {4d36e97d-e325-11ce-bfc1-08002be10318}\0048
+    Mfg    REG_SZ    @vdrvroot.inf,%msft%;Microsoft
+    Security    REG_BINARY    010004900000000000000000000000001400000002005C0004000000000018000000001001020000000000052000000020020000000014000000001001010000000000051200000000001400000000C0010100000000000100000000000014000000008001010000000000050C000000
+    ContainerID    REG_SZ    {00000000-0000-0000-FFFF-FFFFFFFFFFFF}
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000\Device Parameters
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000\Device Parameters\VirtualDriveSupport
+    VHD    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000\Device Parameters\WDF
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VDRVROOT\0000\Properties
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Enum\ROOT\MSVHDHBA" /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Enum\ROOT\MSVHDHBA" /s
+EXIT=1 TIMED_OUT=False ELAPSED_MS=12
+[stderr]
+ERROR: The system was unable to find the specified registry key or value.
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Enum\ROOT" ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Enum\ROOT"
+EXIT=0 TIMED_OUT=False ELAPSED_MS=12
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\ACPI_HAL
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\BasicDisplay
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\BasicRender
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\CAMERA
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\CompositeBus
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\HIDCLASS
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\hvservice
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\KDNIC
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\MEDIA
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\mssmbios
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\NdisVirtualBus
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\NET
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\PAWNIO
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\RDPBUS
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\SPACEDESK_ANDROID_CONTROL
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\SPACEDESK_VIRTUAL_BUS
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\spaceport
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\SteamStreamingMicrophone
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\SteamStreamingSpeakers
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\storvsp
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\SYSTEM
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\UMBUS
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\UNNAMED_DEVICE
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\vdrvroot
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VID
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VMBus
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VMWARE
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VMWVMCIHOSTDEV
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\volmgr
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\ROOT\VPCIVSP
+
+--- Recursive Enum searches (reg query ... /f ... /s, output capped at 80 lines each) ---
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Enum" /f MsVhdHba /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Enum" /f MsVhdHba /s
+EXIT=1 TIMED_OUT=False ELAPSED_MS=176
+
+End of search: 0 match(es) found.
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Enum" /f 8e7bd593 /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Enum" /f 8e7bd593 /s
+EXIT=1 TIMED_OUT=False ELAPSED_MS=171
+
+End of search: 0 match(es) found.
+
+--- reg query "HKLM\SYSTEM\CurrentControlSet\Enum" /f vhdmp /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\SYSTEM\CurrentControlSet\Enum" /f vhdmp /s
+EXIT=1 TIMED_OUT=False ELAPSED_MS=167
+
+End of search: 0 match(es) found.
+
+==========================================================================================
+=== 3. Driver binaries and DriverStore FileRepository ===
+==========================================================================================
+--- Driver binary: C:\WINDOWS\System32\drivers\vdrvroot.sys ---
+Exists=True Length=124216 Created=2025-09-16 00:39:59.477 Modified=2025-09-16 00:39:59.477
+FileVersion=10.0.26100.1591 (WinBuild.160101.0800) ProductVersion=10.0.26100.1591 FileDescription=Virtual Drive Root Enumerator CompanyName=Microsoft Corporation OriginalFilename=vdrvroot.sys.mui InternalName=vdrvroot.sys
+SHA256=0029FA9FE4F3055244D25646BF833705B937A7553430C50D055F643E993BDB6D
+SignatureStatus=Valid Signer=CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+--- Driver binary: C:\WINDOWS\System32\drivers\vhdmp.sys ---
+Exists=True Length=1072504 Created=2026-11-20 15:42:19.111 Modified=2026-11-20 15:42:19.172
+FileVersion=10.0.26100.8875 (WinBuild.160101.0800) ProductVersion=10.0.26100.8875 FileDescription=VHD Miniport Driver CompanyName=Microsoft Corporation OriginalFilename=vhdmp.sys.mui InternalName=vhdmp.sys
+SHA256=E5920533554CD5D631FBBB7CF88E1E0290387E8501759D0CF8A5D2D6781B7556
+SignatureStatus=Valid Signer=CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+--- Driver binary: C:\WINDOWS\System32\drivers\FsDepends.sys ---
+Exists=True Length=126312 Created=2026-11-11 00:11:45.171 Modified=2026-11-11 00:11:45.176
+FileVersion=10.0.26100.9974 (WinBuild.160101.0800) ProductVersion=10.0.26100.9974 FileDescription=File System Dependency Manager Mini Filter Driver CompanyName=Microsoft Corporation OriginalFilename=FsDepends.sys InternalName=FsDepends.sys
+SHA256=C18CB47F28F774BC6C3DF9CEDB88B1468645F11A6D31E2C79888C0284DA0E6E7
+SignatureStatus=Valid Signer=CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+
+FileRepository=C:\WINDOWS\System32\DriverStore\FileRepository Exists=True
+DriverStore filter 'vhdmp.inf*': 1 directorie(s)
+DriverStore filter '*vdrvroot*': 1 directorie(s)
+DriverStore filter '*vhdmp*': 1 directorie(s)
+Known dir vhdmp.inf_amd64_fa1eced90c759b09: Exists=False
+Known dir vhdmp.inf_amd64_b8aaefd6be99c41d: Exists=True
+System32 vhdmp.sys SHA256: E5920533554CD5D631FBBB7CF88E1E0290387E8501759D0CF8A5D2D6781B7556
+Matching DriverStore dirs total: 2
+
+--- DriverStore dir: C:\WINDOWS\System32\DriverStore\FileRepository\vdrvroot.inf_amd64_f1a4bd2901856b58 ---
+Created=2025-09-16 00:46:53.656 Modified=2025-09-16 00:46:53.656
+Files=2
+  file: vdrvroot.inf  Length=3756  Modified=2025-09-16 00:39:59.477
+    Version: FileVersion= ProductVersion= Company= Description=
+    SHA256=9E58E26CCFD5C40471102EA4967D12278EFF6AAF42CE88795100E78E1FB404BB
+  file: vdrvroot.sys  Length=124216  Modified=2025-09-16 00:39:59.477
+    Version: FileVersion=10.0.26100.1591 (WinBuild.160101.0800) ProductVersion=10.0.26100.1591 Company=Microsoft Corporation Description=Virtual Drive Root Enumerator
+    SHA256=0029FA9FE4F3055244D25646BF833705B937A7553430C50D055F643E993BDB6D
+
+--- DriverStore dir: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d ---
+Created=2026-11-20 16:46:20.763 Modified=2026-11-20 16:46:20.764
+Files=2
+  file: vhdmp.inf  Length=3388  Modified=2026-11-20 15:42:00.458
+    Version: FileVersion= ProductVersion= Company= Description=
+    SHA256=945667B1D079CE1586327C2D2587B78C171236FF4DC79781B5059BBC0BDC22EA
+  file: vhdmp.sys  Length=1072504  Modified=2026-11-20 15:42:19.172
+    Version: FileVersion=10.0.26100.10068 (WinBuild.160101.0800) ProductVersion=10.0.26100.10068 Company=Microsoft Corporation Description=VHD Miniport Driver
+    SHA256=E5920533554CD5D631FBBB7CF88E1E0290387E8501759D0CF8A5D2D6781B7556  MatchesSystem32DriversVhdmpSys=True
+
+==========================================================================================
+=== 4. Registry: HKLM\DRIVERS\DriverDatabase ===
+==========================================================================================
+
+--- reg query "HKLM\DRIVERS\DriverDatabase\DriverInfFiles" /f vhdmp /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\DRIVERS\DriverDatabase\DriverInfFiles" /f vhdmp /s
+EXIT=1 TIMED_OUT=False ELAPSED_MS=24
+
+End of search: 0 match(es) found.
+
+--- reg query "HKLM\DRIVERS\DriverDatabase\DriverPackages" /f vhdmp /s ---
+CMD: "C:\WINDOWS\System32\reg.exe" query "HKLM\DRIVERS\DriverDatabase\DriverPackages" /f vhdmp /s
+EXIT=1 TIMED_OUT=False ELAPSED_MS=177
+
+End of search: 0 match(es) found.
+
+DriverInfFiles child keys matching vhdmp: 0 -> 
+DriverPackages child keys matching vhdmp|vdrvroot: 0 -> 
+
+DriverInfFiles total child keys: 560; DriverPackages total child keys: 562
+  DriverDatabase probe vhdmp.inf: DriverInfFiles=False; DriverPackages=0 []
+  DriverDatabase probe vdrvroot.inf: DriverInfFiles=False; DriverPackages=0 []
+  DriverDatabase probe pci.inf: DriverInfFiles=False; DriverPackages=0 []
+  DriverDatabase probe uaspstor.inf: DriverInfFiles=False; DriverPackages=0 []
+  DriverDatabase probe disk.inf: DriverInfFiles=False; DriverPackages=0 []
+  DriverDatabase probe volume.inf: DriverInfFiles=False; DriverPackages=0 []
+  DriverDatabase probe 61883.inf: DriverInfFiles=True; DriverPackages=1 [61883.inf_amd64_9b37c5172d1526af]
+  FileRepository probe vhdmp.inf*: 1 [vhdmp.inf_amd64_b8aaefd6be99c41d]
+  FileRepository probe vdrvroot.inf*: 1 [vdrvroot.inf_amd64_f1a4bd2901856b58]
+  FileRepository probe pci.inf*: 1 [pci.inf_amd64_16a68319fcb46060]
+  FileRepository probe uaspstor.inf*: 1 [uaspstor.inf_amd64_6462479a7e4a76ef]
+  FileRepository probe disk.inf*: 1 [disk.inf_amd64_d93dea479c63ad48]
+  FileRepository probe volume.inf*: 1 [volume.inf_amd64_6a657d6f29264781]
+  FileRepository probe 61883.inf*: 1 [61883.inf_amd64_9b37c5172d1526af]
+
+==========================================================================================
+=== 5. Event logs (VHDMP-Operational, VDRVROOT/Operational, System last 3h) ===
+==========================================================================================
+--- Event logs matching VHD|VDRV ---
+
+LogName                                IsEnabled RecordCount     LogType LogFilePath                                                                   
+-------                                --------- -----------     ------- -----------                                                                   
+Microsoft-Windows-VHDMP-Operational         True           4 Operational %SystemRoot%\System32\Winevt\Logs\Microsoft-Windows-VHDMP-Operational.evtx    
+Microsoft-Windows-VDRVROOT/Operational      True           0 Operational %SystemRoot%\System32\Winevt\Logs\microsoft-windows-vdrvroot%4operational.evtx
+
+--- wevtutil qe Microsoft-Windows-VHDMP-Operational /c:30 /rd:true /f:text ---
+CMD: "C:\WINDOWS\System32\wevtutil.exe" qe "Microsoft-Windows-VHDMP-Operational" /c:30 /rd:true /f:text
+EXIT=0 TIMED_OUT=False ELAPSED_MS=20
+Event[0]
+  Log Name: Microsoft-Windows-VHDMP-Operational
+  Source: Microsoft-Windows-VHDMP
+  Date: 2026-12-20T02:37:37.6970000Z
+  Event ID: 223
+  Task: N/A
+  Level: Information 
+  Opcode: Info  
+  Keyword: Activity, 
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: DESKTOP-3S2KROU
+  Description: 
+Using following values [0x0, 0x1000000, 0x32, 0x800000] for CtLog 
+
+Event[1]
+  Log Name: Microsoft-Windows-VHDMP-Operational
+  Source: Microsoft-Windows-VHDMP
+  Date: 2026-12-20T02:37:37.6970000Z
+  Event ID: 215
+  Task: N/A
+  Level: Information 
+  Opcode: Info  
+  Keyword: Activity, 
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: DESKTOP-3S2KROU
+  Description: 
+No configurations were found for CtLogPerfOpts; Using default [0x0] 
+
+Event[2]
+  Log Name: Microsoft-Windows-VHDMP-Operational
+  Source: Microsoft-Windows-VHDMP
+  Date: 2026-12-20T00:23:39.2260000Z
+  Event ID: 223
+  Task: N/A
+  Level: Information 
+  Opcode: Info  
+  Keyword: Activity, 
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: DESKTOP-3S2KROU
+  Description: 
+Using following values [0x0, 0x1000000, 0x32, 0x800000] for CtLog 
+
+Event[3]
+  Log Name: Microsoft-Windows-VHDMP-Operational
+  Source: Microsoft-Windows-VHDMP
+  Date: 2026-12-20T00:23:39.2260000Z
+  Event ID: 215
+  Task: N/A
+  Level: Information 
+  Opcode: Info  
+  Keyword: Activity, 
+  User: S-1-5-18
+  User Name: NT AUTHORITY\SYSTEM
+  Computer: DESKTOP-3S2KROU
+  Description: 
+No configurations were found for CtLogPerfOpts; Using default [0x0] 
+
+--- wevtutil qe Microsoft-Windows-VDRVROOT/Operational /c:30 /rd:true /f:text ---
+CMD: "C:\WINDOWS\System32\wevtutil.exe" qe "Microsoft-Windows-VDRVROOT/Operational" /c:30 /rd:true /f:text
+EXIT=0 TIMED_OUT=False ELAPSED_MS=13
+(no output)
+
+--- Structured Get-WinEvent: VHDMP-Operational (up to 30) ---
+VHDMP-Operational events read: 4
+--- VHDMP event TimeCreated=2026-12-20 02:37:37.697 Id=223 Level=Information Provider=Microsoft-Windows-VHDMP ---
+Properties: 0 | 16777216 | 50 | 8388608
+Message: Using following values [0x0, 0x1000000, 0x32, 0x800000] for CtLog
+--- VHDMP event TimeCreated=2026-12-20 02:37:37.697 Id=215 Level=Information Provider=Microsoft-Windows-VHDMP ---
+Properties: 0
+Message: No configurations were found for CtLogPerfOpts; Using default [0x0]
+--- VHDMP event TimeCreated=2026-12-20 00:23:39.226 Id=223 Level=Information Provider=Microsoft-Windows-VHDMP ---
+Properties: 0 | 16777216 | 50 | 8388608
+Message: Using following values [0x0, 0x1000000, 0x32, 0x800000] for CtLog
+--- VHDMP event TimeCreated=2026-12-20 00:23:39.226 Id=215 Level=Information Provider=Microsoft-Windows-VHDMP ---
+Properties: 0
+Message: No configurations were found for CtLogPerfOpts; Using default [0x0]
+
+--- Structured Get-WinEvent: VDRVROOT/Operational (up to 30) ---
+[Get-WinEvent VDRVROOT] No events were found that match the specified selection criteria.
+VDRVROOT/Operational events read: 0
+
+--- System log last 3h (StartTime=2026-12-20 00:51:24) filtered by provider/message (vdrv|vhdmp|vhd|virtual disk) ---
+System events total(last 3h, cap 5000)=228; matched=10
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 3:12:22
+ProviderName     : Virtual Disk Service
+Id               : 4
+LevelDisplayName : Information
+Message          : Service stopped.
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 3:12:21
+ProviderName     : Virtual Disk Service
+Id               : 3
+LevelDisplayName : Information
+Message          : Service started.
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 3:10:48
+ProviderName     : Virtual Disk Service
+Id               : 4
+LevelDisplayName : Information
+Message          : Service stopped.
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 3:10:47
+ProviderName     : Virtual Disk Service
+Id               : 3
+LevelDisplayName : Information
+Message          : Service started.
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 3:07:26
+ProviderName     : Virtual Disk Service
+Id               : 4
+LevelDisplayName : Information
+Message          : Service stopped.
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 3:07:24
+ProviderName     : Virtual Disk Service
+Id               : 3
+LevelDisplayName : Information
+Message          : Service started.
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 2:41:21
+ProviderName     : Virtual Disk Service
+Id               : 4
+LevelDisplayName : Information
+Message          : Service stopped.
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 2:41:20
+ProviderName     : Virtual Disk Service
+Id               : 3
+LevelDisplayName : Information
+Message          : Service started.
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 2:37:39
+ProviderName     : Virtual Disk Service
+Id               : 4
+LevelDisplayName : Information
+Message          : Service stopped.
+--- System event match ---
+
+
+TimeCreated      : 20.12.2026 2:37:38
+ProviderName     : Virtual Disk Service
+Id               : 3
+LevelDisplayName : Information
+Message          : Service started.
+
+==========================================================================================
+=== 6. setupapi.dev.log - last 4000 lines, matches with context 8 ===
+==========================================================================================
+File=C:\WINDOWS\INF\setupapi.dev.log Length=3265331 LastWriteTime=2026-12-20 02:29:18.531
+TailLinesRead=4000
+--- Boot Session lines in tail ---
+tail line 3123: [Boot Session: 2026/12/19 21:07:52.500]
+tail line 3938: [Boot Session: 2026/12/20 02:28:59.500]
+Tail pattern=(?i)vhdmp|vdrvroot|MsVhdHba|8e7bd593 matches=2
+Matching tail line numbers (1-based): 3977, 3993
+Context windows=1
+--- context tail lines 3969-4000 ---
+   [tail 3969] 
+   [tail 3970] >>>  [Enable Device Install]
+   [tail 3971] >>>  Section start 2026/12/20 02:29:11.889
+   [tail 3972]       cmd: C:\WINDOWS\winsxs\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\TiWorker.exe -Embedding
+   [tail 3973]      ump: Device 'ROOT\CompositeBus\0000' has problem. Code = 22, Status = 0x00000000.
+   [tail 3974]      ump: Device 'ROOT\NdisVirtualBus\0000' has problem. Code = 22, Status = 0x00000000.
+   [tail 3975]      ump: Device 'ROOT\NET\0004' has problem. Code = 22, Status = 0x00000000.
+   [tail 3976]      ump: Device 'ROOT\UMBUS\0000' has problem. Code = 22, Status = 0x00000000.
+>> [tail 3977]      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+   [tail 3978]      ump: Device 'ROOT\VMWARE\0000' has problem. Code = 22, Status = 0x00000000.
+   [tail 3979]      ump: Device 'ROOT\VMWARE\0001' has problem. Code = 22, Status = 0x00000000.
+   [tail 3980]      ump: DeviceInstall service is not started.
+   [tail 3981] <<<  Section end 2026/12/20 02:29:11.892
+   [tail 3982] <<<  [Exit status: SUCCESS]
+   [tail 3983] 
+   [tail 3984] 
+   [tail 3985] >>>  [Enable Device Install]
+   [tail 3986] >>>  Section start 2026/12/20 02:29:18.528
+   [tail 3987]       cmd: C:\WINDOWS\winsxs\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\TiWorker.exe -Embedding
+   [tail 3988]      ump: DeviceInstall service is not disabled.
+   [tail 3989]      ump: Device 'ROOT\CompositeBus\0000' has problem. Code = 22, Status = 0x00000000.
+   [tail 3990]      ump: Device 'ROOT\NdisVirtualBus\0000' has problem. Code = 22, Status = 0x00000000.
+   [tail 3991]      ump: Device 'ROOT\NET\0004' has problem. Code = 22, Status = 0x00000000.
+   [tail 3992]      ump: Device 'ROOT\UMBUS\0000' has problem. Code = 22, Status = 0x00000000.
+>> [tail 3993]      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+   [tail 3994]      ump: Device 'ROOT\VMWARE\0000' has problem. Code = 22, Status = 0x00000000.
+   [tail 3995]      ump: Device 'ROOT\VMWARE\0001' has problem. Code = 22, Status = 0x00000000.
+   [tail 3996]      ump: DeviceInstall service is not started.
+   [tail 3997] <<<  Section end 2026/12/20 02:29:18.531
+   [tail 3998] <<<  [Exit status: SUCCESS]
+   [tail 3999] 
+   [tail 4000] àà³;Õ&éÉ1 ÀÊ1     àà³;Õ&½Â1 ”Ã1     àà³;Õ&2ß0 	à0     àà³;Õ&ê0, Á1,     àà³;Õ&ß/, ¶0,     àà³;Õ&ÿ., Ö/,     àà³;Õ&ô-, Ë.,     àà³;Õ&-, ë-,     àà³;Õ&	,, à,,     àà³;Õ&)+,  ,,     àà³;Õ&*, õ*,     àà³;Õ&>), *,     
+
+==========================================================================================
+=== 6b. setupapi.dev.log - full-file match summary + pre-tail context 8 (read-only extra) ===
+==========================================================================================
+Full log lines=46794
+Full log pattern=(?i)vhdmp|vdrvroot|MsVhdHba|8e7bd593 matches=104
+TailStartFileLine(1-based)=42795; matches before tail=102
+--- Compact list of full-log match lines (cap 160) ---
+L1597 [pre-tail]:      sto: {Stage Driver Package: C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9974_none_2a62d1faa9be4c46\vhdmp.inf} 10:29:11.837
+L1602 [pre-tail]:      inf:      {Query Configurability: C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9974_none_2a62d1faa9be4c46\vhdmp.inf} 10:29:11.838
+L1603 [pre-tail]:      inf:           Driver package 'vhdmp.inf' is configurable.
+L1606 [pre-tail]:      sto:      {Core Driver Package Import: vhdmp.inf_amd64_fa1eced90c759b09} 10:29:11.839
+L1610 [pre-tail]:      flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9974_none_2a62d1faa9be4c46\vhdmp.inf' to 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf'.
+L1611 [pre-tail]:      flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.9974_none_2a62d1faa9be4c46\vhdmp.sys' to 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.sys'.
+L1613 [pre-tail]:      idb:           {Register Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 10:29:11.841
+L1614 [pre-tail]:      idb:                Created driver package object 'vhdmp.inf_amd64_fa1eced90c759b09' in SYSTEM database node.
+L1615 [pre-tail]:      idb:                Driver INF file object 'vhdmp.inf' already exists in SYSTEM database node.
+L1616 [pre-tail]:      idb:                Registered driver package 'vhdmp.inf_amd64_fa1eced90c759b09' with 'vhdmp.inf'.
+L2561 [pre-tail]:      sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 10:29:13.147
+L2562 [pre-tail]:      sto:      Driver Package = vhdmp.inf_amd64_fa1eced90c759b09
+L2563 [pre-tail]:      idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 10:29:13.147
+L2564 [pre-tail]:      idb:           Changing active driver package from 'vhdmp.inf_amd64_7560e00283dece12' to 'vhdmp.inf_amd64_fa1eced90c759b09'.
+L2565 [pre-tail]:      cpy:           Unpublished 'vhdmp.inf'.
+L2566 [pre-tail]:      idb:           Deindexed 1 driver file for 'vhdmp.inf_amd64_7560e00283dece12'.
+L2567 [pre-tail]:      idb:           Deindexed 2 device IDs for 'vhdmp.inf_amd64_7560e00283dece12'.
+L2568 [pre-tail]:      cpy:           Published 'vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf' to 'vhdmp.inf'.
+L2569 [pre-tail]:      idb:           Indexed 1 driver file for 'vhdmp.inf_amd64_fa1eced90c759b09'.
+L2570 [pre-tail]:      idb:           Indexed 2 device IDs for 'vhdmp.inf_amd64_fa1eced90c759b09'.
+L9472 [pre-tail]:      sto: No effective section names for 'vhdmp.inf'.
+L9473 [pre-tail]:      sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf}
+L9479 [pre-tail]:      idb:           vhdmp.inf_amd64_fa1eced90c759b09 (active)
+L9480 [pre-tail]:      idb:           vhdmp.inf_amd64_7560e00283dece12
+L9482 [pre-tail]:      inf:           Section Name = vhdmp_inst
+L9483 [pre-tail]:      inf:           {Add Service: vhdmp}
+L9488 [pre-tail]:      inf:                Image Path    = \SystemRoot\System32\drivers\vhdmp.sys
+L9490 [pre-tail]:      inf:                Updated service 'vhdmp'.
+L9492 [pre-tail]:      inf:           Hardware Id  = {8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+L9493 [pre-tail]:      inf:           {Configure Driver Configuration: vhdmp_inst}
+L9494 [pre-tail]:      inf:                Service Name  = vhdmp
+L9499 [pre-tail]:      flq:           Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.sys' to 'C:\WINDOWS\System32\drivers\vhdmp.sys'.
+L9500 [pre-tail]:      idb:           Last driver package 'vhdmp.inf_amd64_7560e00283dece12' to copy 'C:\WINDOWS\System32\drivers\vhdmp.sys' needs reconfiguration.
+L13613 [pre-tail]:      sto: {Update Device Drivers: vhdmp.inf} 10:29:15.463
+L19744 [pre-tail]:      sto: {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12\vhdmp.inf} 10:29:16.715
+L19745 [pre-tail]:      sto:      Driver Package = vhdmp.inf_amd64_7560e00283dece12
+L19746 [pre-tail]:      idb:      {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12\vhdmp.inf} 10:29:16.715
+L19747 [pre-tail]:      idb:           Driver package 'vhdmp.inf_amd64_fa1eced90c759b09' is already active.
+L19749 [pre-tail]:      cpy:      Published 'vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf' to 'vhdmp.inf'.
+L20050 [pre-tail]:      sto: Higher version of 'vhdmp.inf' is currently reflected.
+L20051 [pre-tail]:      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf
+L20506 [pre-tail]:      sto: {Unstage Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12\vhdmp.inf} 10:30:01.755
+L20511 [pre-tail]:      sto:      {Core Driver Package Delete: vhdmp.inf_amd64_7560e00283dece12} 10:30:01.755
+L20514 [pre-tail]:      idb:           {Unregister Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12\vhdmp.inf} 10:30:01.755
+L20515 [pre-tail]:      idb:                Unregistered driver package 'vhdmp.inf_amd64_7560e00283dece12' from 'vhdmp.inf'.
+L20516 [pre-tail]:      idb:                Deleted driver package object 'vhdmp.inf_amd64_7560e00283dece12' from SYSTEM database node.
+L20517 [pre-tail]:      idb:                Driver packages registered to 'vhdmp.inf':
+L20518 [pre-tail]:      idb:                     vhdmp.inf_amd64_fa1eced90c759b09
+L20520 [pre-tail]:      cpy:           {Delete Directory: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_7560e00283dece12} 10:30:01.757
+L21319 [pre-tail]:      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+L21335 [pre-tail]:      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+L23127 [pre-tail]:      sto: {Stage Driver Package: C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10068_none_d71c597fa6ecb3de\vhdmp.inf} 16:46:20.761
+L23132 [pre-tail]:      inf:      {Query Configurability: C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10068_none_d71c597fa6ecb3de\vhdmp.inf} 16:46:20.762
+L23133 [pre-tail]:      inf:           Driver package 'vhdmp.inf' is configurable.
+L23136 [pre-tail]:      sto:      {Core Driver Package Import: vhdmp.inf_amd64_b8aaefd6be99c41d} 16:46:20.763
+L23140 [pre-tail]:      flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10068_none_d71c597fa6ecb3de\vhdmp.inf' to 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf'.
+L23141 [pre-tail]:      flq:                Hardlinking 'C:\WINDOWS\WinSxS\amd64_dual_vhdmp.inf_31bf3856ad364e35_10.0.26100.10068_none_d71c597fa6ecb3de\vhdmp.sys' to 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.sys'.
+L23143 [pre-tail]:      idb:           {Register Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf} 16:46:20.764
+L23144 [pre-tail]:      idb:                Created driver package object 'vhdmp.inf_amd64_b8aaefd6be99c41d' in SYSTEM database node.
+L23145 [pre-tail]:      idb:                Driver INF file object 'vhdmp.inf' already exists in SYSTEM database node.
+L23146 [pre-tail]:      idb:                Registered driver package 'vhdmp.inf_amd64_b8aaefd6be99c41d' with 'vhdmp.inf'.
+L24526 [pre-tail]:      sto: {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf} 16:46:21.739
+L24527 [pre-tail]:      sto:      Driver Package = vhdmp.inf_amd64_b8aaefd6be99c41d
+L24528 [pre-tail]:      idb:      {Publish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf} 16:46:21.740
+L24529 [pre-tail]:      idb:           Changing active driver package from 'vhdmp.inf_amd64_fa1eced90c759b09' to 'vhdmp.inf_amd64_b8aaefd6be99c41d'.
+L24530 [pre-tail]:      cpy:           Unpublished 'vhdmp.inf'.
+L24531 [pre-tail]:      idb:           Deindexed 1 driver file for 'vhdmp.inf_amd64_fa1eced90c759b09'.
+L24532 [pre-tail]:      idb:           Deindexed 2 device IDs for 'vhdmp.inf_amd64_fa1eced90c759b09'.
+L24533 [pre-tail]:      cpy:           Published 'vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf' to 'vhdmp.inf'.
+L24534 [pre-tail]:      idb:           Indexed 1 driver file for 'vhdmp.inf_amd64_b8aaefd6be99c41d'.
+L24535 [pre-tail]:      idb:           Indexed 2 device IDs for 'vhdmp.inf_amd64_b8aaefd6be99c41d'.
+L26560 [pre-tail]:      sto: No effective section names for 'vhdmp.inf'.
+L26561 [pre-tail]:      sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf}
+L26567 [pre-tail]:      idb:           vhdmp.inf_amd64_b8aaefd6be99c41d (active)
+L26568 [pre-tail]:      idb:           vhdmp.inf_amd64_fa1eced90c759b09
+L26570 [pre-tail]:      inf:           Section Name = vhdmp_inst
+L26571 [pre-tail]:      inf:           {Add Service: vhdmp}
+L26576 [pre-tail]:      inf:                Image Path    = \SystemRoot\System32\drivers\vhdmp.sys
+L26578 [pre-tail]:      inf:                Updated service 'vhdmp'.
+L26580 [pre-tail]:      inf:           Hardware Id  = {8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+L26581 [pre-tail]:      inf:           {Configure Driver Configuration: vhdmp_inst}
+L26582 [pre-tail]:      inf:                Service Name  = vhdmp
+L26587 [pre-tail]:      flq:           Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.sys' to 'C:\WINDOWS\System32\drivers\vhdmp.sys'.
+L26588 [pre-tail]:      idb:           Last driver package 'vhdmp.inf_amd64_fa1eced90c759b09' to copy 'C:\WINDOWS\System32\drivers\vhdmp.sys' needs reconfiguration.
+L31579 [pre-tail]:      sto: {Update Device Drivers: vhdmp.inf} 16:46:25.495
+L38803 [pre-tail]:      sto: {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:46:26.827
+L38804 [pre-tail]:      sto:      Driver Package = vhdmp.inf_amd64_fa1eced90c759b09
+L38805 [pre-tail]:      idb:      {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:46:26.827
+L38806 [pre-tail]:      idb:           Driver package 'vhdmp.inf_amd64_b8aaefd6be99c41d' is already active.
+L38808 [pre-tail]:      cpy:      Published 'vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf' to 'vhdmp.inf'.
+L39149 [pre-tail]:      sto: Higher version of 'vhdmp.inf' is currently reflected.
+L39150 [pre-tail]:      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf
+L39968 [pre-tail]:      sto: {Unstage Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:47:08.427
+L39973 [pre-tail]:      sto:      {Core Driver Package Delete: vhdmp.inf_amd64_fa1eced90c759b09} 16:47:08.428
+L39976 [pre-tail]:      idb:           {Unregister Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:47:08.428
+L39977 [pre-tail]:      idb:                Unregistered driver package 'vhdmp.inf_amd64_fa1eced90c759b09' from 'vhdmp.inf'.
+L39978 [pre-tail]:      idb:                Deleted driver package object 'vhdmp.inf_amd64_fa1eced90c759b09' from SYSTEM database node.
+L39979 [pre-tail]:      idb:                Driver packages registered to 'vhdmp.inf':
+L39980 [pre-tail]:      idb:                     vhdmp.inf_amd64_b8aaefd6be99c41d
+L39982 [pre-tail]:      cpy:           {Delete Directory: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09} 16:47:08.429
+L40742 [pre-tail]:      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+L40758 [pre-tail]:      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+L46771 [in-tail]:      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+L46787 [in-tail]:      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+--- Context 8 around last 20 pre-tail matches (merged) ---
+--- context file lines 26579-26596 ---
+   [L26579]      inf:           {Add Service: exit(0x00000000)}
+>> [L26580]      inf:           Hardware Id  = {8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba
+>> [L26581]      inf:           {Configure Driver Configuration: vhdmp_inst}
+>> [L26582]      inf:                Service Name  = vhdmp
+   [L26583]      inf:                Config Flags  = 0x00000000
+   [L26584]      inf:           {Configure Driver Configuration: exit(0x00000000)}
+   [L26585]      inf:      {Configure Driver: exit(0x00000000)}
+   [L26586]      flq:      {FILE_QUEUE_COMMIT} 16:46:22.654
+>> [L26587]      flq:           Hardlinking 'C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.sys' to 'C:\WINDOWS\System32\drivers\vhdmp.sys'.
+>> [L26588]      idb:           Last driver package 'vhdmp.inf_amd64_fa1eced90c759b09' to copy 'C:\WINDOWS\System32\drivers\vhdmp.sys' needs reconfiguration.
+   [L26589]      flq:      {FILE_QUEUE_COMMIT - exit(0x00000000)} 16:46:22.658
+   [L26590]      sto:      Driver configuration complete.
+   [L26591]      sto: {Reflect Driver Package: exit(0x00000000)}
+   [L26592]      sto: No effective section names for 'pci.inf'.
+   [L26593]      sto: {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\pci.inf_amd64_16a68319fcb46060\pci.inf}
+   [L26594]      sto:      Flags          = 0x00020FFF
+   [L26595]      inf:      Config Options = IsolationCompat
+   [L26596]      inf:      Class GUID     = {4d36e97d-e325-11ce-bfc1-08002be10318}
+--- context file lines 31571-31587 ---
+   [L31571]      sto:      {Update Device: USB\VID_0080&PID_A001\MSFT30201503310007F}
+   [L31572]      sto:           Updating installed driver version:
+   [L31573]      sto:                Driver Version Last     = 06/21/2006,10.0.26100.9818
+   [L31574]      sto:                Driver Version New      = 06/21/2006,10.0.26100.10068
+   [L31575]      sto:                Driver Node Strong Name = uaspstor.inf:392c3d53efa88202:UASPort_Install_Control:10.0.26100.10068:USB\Class_08&SubClass_06&Prot_62
+   [L31576]      sto:      {Update Device: exit(0x00000000)}
+   [L31577]      sto:      Updated drivers for 1 device node.
+   [L31578]      sto: {Update Device Drivers: exit(0x00000000)} 16:46:25.495
+>> [L31579]      sto: {Update Device Drivers: vhdmp.inf} 16:46:25.495
+   [L31580]      sto:      Driver Version = 06/21/2006,10.0.26100.10068
+   [L31581]      sto:      No device nodes require driver updates.
+   [L31582]      sto: {Update Device Drivers: exit(0x00000000)} 16:46:25.496
+   [L31583]      sto: {Update Device Drivers: pci.inf} 16:46:25.496
+   [L31584]      sto:      Driver Version = 06/21/2006,10.0.26100.10068
+   [L31585]      sto:      {Update Device: ACPI\PNP0A08\0}
+   [L31586]      sto:           Using driver package 'oem172.inf' that includes 'pci.inf'.
+   [L31587]      sto:           {Reflect Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\amdkmpfd.inf_amd64_9924f61ed3b197db\amdkmpfd.inf}
+--- context file lines 38795-38816 ---
+   [L38795]      sto: {Unpublish Driver Package: exit(0x00000000)} 16:46:26.825
+   [L38796]      sto: {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\bthprint.inf_amd64_ed18b8c0d3f44534\bthprint.inf} 16:46:26.825
+   [L38797]      sto:      Driver Package = bthprint.inf_amd64_ed18b8c0d3f44534
+   [L38798]      idb:      {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\bthprint.inf_amd64_ed18b8c0d3f44534\bthprint.inf} 16:46:26.826
+   [L38799]      idb:           Driver package 'bthprint.inf_amd64_308371328d93076b' is already active.
+   [L38800]      idb:      {Unpublish Driver Package: exit(0x00000000)} 16:46:26.826
+   [L38801]      cpy:      Published 'bthprint.inf_amd64_308371328d93076b\bthprint.inf' to 'bthprint.inf'.
+   [L38802]      sto: {Unpublish Driver Package: exit(0x00000000)} 16:46:26.827
+>> [L38803]      sto: {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:46:26.827
+>> [L38804]      sto:      Driver Package = vhdmp.inf_amd64_fa1eced90c759b09
+>> [L38805]      idb:      {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:46:26.827
+>> [L38806]      idb:           Driver package 'vhdmp.inf_amd64_b8aaefd6be99c41d' is already active.
+   [L38807]      idb:      {Unpublish Driver Package: exit(0x00000000)} 16:46:26.827
+>> [L38808]      cpy:      Published 'vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf' to 'vhdmp.inf'.
+   [L38809]      sto: {Unpublish Driver Package: exit(0x00000000)} 16:46:26.828
+   [L38810]      sto: {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\mptfthermalpolicy.inf_amd64_f8a92411c9538b6a\mptfthermalpolicy.inf} 16:46:26.828
+   [L38811]      sto:      Driver Package = mptfthermalpolicy.inf_amd64_f8a92411c9538b6a
+   [L38812]      idb:      {Unpublish Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\mptfthermalpolicy.inf_amd64_f8a92411c9538b6a\mptfthermalpolicy.inf} 16:46:26.828
+   [L38813]      idb:           Driver package 'mptfthermalpolicy.inf_amd64_bb7466a6820d953f' is already active.
+   [L38814]      idb:      {Unpublish Driver Package: exit(0x00000000)} 16:46:26.828
+   [L38815]      cpy:      Published 'mptfthermalpolicy.inf_amd64_bb7466a6820d953f\mptfthermalpolicy.inf' to 'MptfThermalPolicy.inf'.
+   [L38816]      sto: {Unpublish Driver Package: exit(0x00000000)} 16:46:26.829
+--- context file lines 39141-39158 ---
+   [L39141]      sto: Higher version of 'npsvctrig.inf' is currently reflected.
+   [L39142]      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\npsvctrig.inf_amd64_21ee287394162bb4\npsvctrig.inf
+   [L39143]      sto: Higher version of 'netcxrd.inf' is currently reflected.
+   [L39144]      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\netcxrd.inf_amd64_8e7f41b8a8678f72\netcxrd.inf
+   [L39145]      sto: Skipping non-native x86 driver package 'prnms003.inf' on amd64.
+   [L39146]      sto: Skipping non-native x86 driver package 'ntprint.inf' on amd64.
+   [L39147]      sto: Higher version of 'bthprint.inf' is currently reflected.
+   [L39148]      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\bthprint.inf_amd64_308371328d93076b\bthprint.inf
+>> [L39149]      sto: Higher version of 'vhdmp.inf' is currently reflected.
+>> [L39150]      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_b8aaefd6be99c41d\vhdmp.inf
+   [L39151]      sto: Higher version of 'MptfThermalPolicy.inf' is currently reflected.
+   [L39152]      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\mptfthermalpolicy.inf_amd64_bb7466a6820d953f\mptfthermalpolicy.inf
+   [L39153]      sto: Higher version of 'MptfCore.inf' is currently reflected.
+   [L39154]      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\mptfcore.inf_amd64_6681c7fd4aee22c1\mptfcore.inf
+   [L39155]      sto: Higher version of 'PlutonHsp2.inf' is currently reflected.
+   [L39156]      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\plutonhsp2.inf_amd64_c3407663fcc88c71\plutonhsp2.inf
+   [L39157]      sto: Higher version of 'pluton-heci.inf' is currently reflected.
+   [L39158]      sto:      Filename = C:\WINDOWS\System32\DriverStore\FileRepository\pluton-heci.inf_amd64_4a3082c89369deb3\pluton-heci.inf
+--- context file lines 39960-39990 ---
+   [L39960]      idb:                     pci.inf_amd64_16a68319fcb46060
+   [L39961]      idb:           {Unregister Driver Package: exit(0x00000000)} 16:47:08.426
+   [L39962]      cpy:           {Delete Directory: C:\WINDOWS\System32\DriverStore\FileRepository\pci.inf_amd64_88de6fa309f040a9} 16:47:08.426
+   [L39963]      cpy:           {Delete Directory: exit(0x00000000)} 16:47:08.426
+   [L39964]      sto:           {DRIVERSTORE DELETE END} 16:47:08.427
+   [L39965]      sto:           {DRIVERSTORE DELETE END: exit(0x00000000)} 16:47:08.427
+   [L39966]      sto:      {Core Driver Package Delete: exit(0x00000000)} 16:47:08.427
+   [L39967]      sto: {Unstage Driver Package: exit(0x00000000)} 16:47:08.427
+>> [L39968]      sto: {Unstage Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:47:08.427
+   [L39969]      inf:      Provider       = Microsoft
+   [L39970]      inf:      Class GUID     = {4d36e97b-e325-11ce-bfc1-08002be10318}
+   [L39971]      inf:      Driver Version = 06/21/2006,10.0.26100.9974
+   [L39972]      inf:      Version Flags  = 0x00000003
+>> [L39973]      sto:      {Core Driver Package Delete: vhdmp.inf_amd64_fa1eced90c759b09} 16:47:08.428
+   [L39974]      sto:           {DRIVERSTORE DELETE BEGIN} 16:47:08.428
+   [L39975]      sto:           {DRIVERSTORE DELETE BEGIN: exit(0x00000000)} 16:47:08.428
+>> [L39976]      idb:           {Unregister Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:47:08.428
+>> [L39977]      idb:                Unregistered driver package 'vhdmp.inf_amd64_fa1eced90c759b09' from 'vhdmp.inf'.
+>> [L39978]      idb:                Deleted driver package object 'vhdmp.inf_amd64_fa1eced90c759b09' from SYSTEM database node.
+>> [L39979]      idb:                Driver packages registered to 'vhdmp.inf':
+>> [L39980]      idb:                     vhdmp.inf_amd64_b8aaefd6be99c41d
+   [L39981]      idb:           {Unregister Driver Package: exit(0x00000000)} 16:47:08.429
+>> [L39982]      cpy:           {Delete Directory: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09} 16:47:08.429
+   [L39983]      cpy:           {Delete Directory: exit(0x00000000)} 16:47:08.429
+   [L39984]      sto:           {DRIVERSTORE DELETE END} 16:47:08.429
+   [L39985]      sto:           {DRIVERSTORE DELETE END: exit(0x00000000)} 16:47:08.429
+   [L39986]      sto:      {Core Driver Package Delete: exit(0x00000000)} 16:47:08.429
+   [L39987]      sto: {Unstage Driver Package: exit(0x00000000)} 16:47:08.429
+   [L39988]      sto: {Unstage Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\uaspstor.inf_amd64_a1db588cc3457435\uaspstor.inf} 16:47:08.430
+   [L39989]      inf:      Provider       = Microsoft
+   [L39990]      inf:      Class GUID     = {4d36e97b-e325-11ce-bfc1-08002be10318}
+--- context file lines 40734-40766 ---
+   [L40734] 
+   [L40735] >>>  [Enable Device Install]
+   [L40736] >>>  Section start 2026/11/20 16:47:08.581
+   [L40737]       cmd: C:\WINDOWS\winsxs\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10068_none_51ab6e8874a22c71\TiWorker.exe -Embedding
+   [L40738]      ump: Device 'ROOT\CompositeBus\0000' has problem. Code = 22, Status = 0x00000000.
+   [L40739]      ump: Device 'ROOT\NdisVirtualBus\0000' has problem. Code = 22, Status = 0x00000000.
+   [L40740]      ump: Device 'ROOT\NET\0004' has problem. Code = 22, Status = 0x00000000.
+   [L40741]      ump: Device 'ROOT\UMBUS\0000' has problem. Code = 22, Status = 0x00000000.
+>> [L40742]      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+   [L40743]      ump: Device 'ROOT\VMWARE\0000' has problem. Code = 22, Status = 0x00000000.
+   [L40744]      ump: Device 'ROOT\VMWARE\0001' has problem. Code = 22, Status = 0x00000000.
+   [L40745]      ump: DeviceInstall service is not started.
+   [L40746] <<<  Section end 2026/11/20 16:47:08.584
+   [L40747] <<<  [Exit status: SUCCESS]
+   [L40748] 
+   [L40749] 
+   [L40750] >>>  [Enable Device Install]
+   [L40751] >>>  Section start 2026/11/20 16:47:11.405
+   [L40752]       cmd: C:\WINDOWS\winsxs\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10068_none_51ab6e8874a22c71\TiWorker.exe -Embedding
+   [L40753]      ump: DeviceInstall service is not disabled.
+   [L40754]      ump: Device 'ROOT\CompositeBus\0000' has problem. Code = 22, Status = 0x00000000.
+   [L40755]      ump: Device 'ROOT\NdisVirtualBus\0000' has problem. Code = 22, Status = 0x00000000.
+   [L40756]      ump: Device 'ROOT\NET\0004' has problem. Code = 22, Status = 0x00000000.
+   [L40757]      ump: Device 'ROOT\UMBUS\0000' has problem. Code = 22, Status = 0x00000000.
+>> [L40758]      ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+   [L40759]      ump: Device 'ROOT\VMWARE\0000' has problem. Code = 22, Status = 0x00000000.
+   [L40760]      ump: Device 'ROOT\VMWARE\0001' has problem. Code = 22, Status = 0x00000000.
+   [L40761]      ump: DeviceInstall service is not started.
+   [L40762] <<<  Section end 2026/11/20 16:47:11.407
+   [L40763] <<<  [Exit status: SUCCESS]
+   [L40764] 
+   [L40765] 
+   [L40766] >>>  [Restart Device - SWD\WPDBUSENUM\{5EBCB79C-8416-11F1-BFF6-A036BC26F243}#0000000007500000]
+
+==========================================================================================
+=== 7. Current PnP devices and properties ===
+==========================================================================================
+Get-PnpDevice matches: 1
+--- Get-PnpDevice (Format-List *) ---
+
+
+Class                       : System
+FriendlyName                : Microsoft Virtual Drive Enumerator
+InstanceId                  : ROOT\VDRVROOT\0000
+Problem                     : CM_PROB_NONE
+ConfigManagerErrorCode      : CM_PROB_NONE
+ProblemDescription          : This device is working properly.
+Caption                     : Microsoft Virtual Drive Enumerator
+Description                 : Microsoft Virtual Drive Enumerator
+InstallDate                 : 
+Name                        : Microsoft Virtual Drive Enumerator
+Status                      : OK
+Availability                : 
+ConfigManagerUserConfig     : False
+CreationClassName           : Win32_PnPEntity
+DeviceID                    : ROOT\VDRVROOT\0000
+ErrorCleared                : 
+ErrorDescription            : 
+LastErrorCode               : 
+PNPDeviceID                 : ROOT\VDRVROOT\0000
+PowerManagementCapabilities : 
+PowerManagementSupported    : 
+StatusInfo                  : 
+SystemCreationClassName     : Win32_ComputerSystem
+SystemName                  : DESKTOP-3S2KROU
+ClassGuid                   : {4d36e97d-e325-11ce-bfc1-08002be10318}
+CompatibleID                : 
+HardwareID                  : {ROOT\vdrvroot}
+Manufacturer                : Microsoft
+PNPClass                    : System
+Present                     : True
+Service                     : vdrvroot
+PSComputerName              : 
+CimClass                    : ROOT/cimv2:Win32_PnPEntity
+CimInstanceProperties       : {Caption, Description, InstallDate, Name...}
+CimSystemProperties         : Microsoft.Management.Infrastructure.CimSystemProperties
+Explicit Get-PnpDevice ROOT\VDRVROOT\0000: FOUND count=1
+
+
+Class                       : System
+FriendlyName                : Microsoft Virtual Drive Enumerator
+InstanceId                  : ROOT\VDRVROOT\0000
+Problem                     : CM_PROB_NONE
+ConfigManagerErrorCode      : CM_PROB_NONE
+ProblemDescription          : This device is working properly.
+Caption                     : Microsoft Virtual Drive Enumerator
+Description                 : Microsoft Virtual Drive Enumerator
+InstallDate                 : 
+Name                        : Microsoft Virtual Drive Enumerator
+Status                      : OK
+Availability                : 
+ConfigManagerUserConfig     : False
+CreationClassName           : Win32_PnPEntity
+DeviceID                    : ROOT\VDRVROOT\0000
+ErrorCleared                : 
+ErrorDescription            : 
+LastErrorCode               : 
+PNPDeviceID                 : ROOT\VDRVROOT\0000
+PowerManagementCapabilities : 
+PowerManagementSupported    : 
+StatusInfo                  : 
+SystemCreationClassName     : Win32_ComputerSystem
+SystemName                  : DESKTOP-3S2KROU
+ClassGuid                   : {4d36e97d-e325-11ce-bfc1-08002be10318}
+CompatibleID                : 
+HardwareID                  : {ROOT\vdrvroot}
+Manufacturer                : Microsoft
+PNPClass                    : System
+Present                     : True
+Service                     : vdrvroot
+PSComputerName              : 
+CimClass                    : ROOT/cimv2:Win32_PnPEntity
+CimInstanceProperties       : {Caption, Description, InstallDate, Name...}
+CimSystemProperties         : Microsoft.Management.Infrastructure.CimSystemProperties
+Explicit Get-PnpDevice ROOT\MSVHDHBA\0000: NOT FOUND
+
+--- Get-PnpDeviceProperty ROOT\VDRVROOT\0000 (all properties, Data flattened) ---
+Properties count: 51
+{3464F7A4-2444-40B1-980A-E0903CB6D912} 10 [UInt32] = 3
+{80497100-8C73-48B9-AAD9-CE387E19C56E} 6 [UInt32] = 0
+{80497100-8C73-48B9-AAD9-CE387E19C56E} 7 [UInt64] = 0
+{83DA6326-97A6-4088-9453-A1923F573B29} 10 [String] = HTREE\ROOT\0
+{83DA6326-97A6-4088-9453-A1923F573B29} 15 [Boolean] = True
+{83DA6326-97A6-4088-9453-A1923F573B29} 3 [String] = vdrvroot.inf:db04a16c0998f229:VDRVROOT:10.0.26100.1591:ROOT\vdrvroot
+{A8B865DD-2E3D-4094-AD97-E593A70C75D6} 26 [Boolean] = False
+DEVPKEY_Device_BaseContainerId [Guid] = {00000000-0000-0000-FFFF-FFFFFFFFFFFF}
+DEVPKEY_Device_Capabilities [UInt32] = 0
+DEVPKEY_Device_Class [String] = System
+DEVPKEY_Device_ClassGuid [Guid] = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+DEVPKEY_Device_ConfigFlags [UInt32] = 0
+DEVPKEY_Device_ConfigurationId [String] = vdrvroot.inf:ROOT\vdrvroot,VDRVROOT
+DEVPKEY_Device_ContainerId [Guid] = {00000000-0000-0000-FFFF-FFFFFFFFFFFF}
+DEVPKEY_Device_DeviceDesc [String] = Microsoft Virtual Drive Enumerator
+DEVPKEY_Device_DevNodeStatus [UInt32] = 25174027
+DEVPKEY_Device_Driver [String] = {4d36e97d-e325-11ce-bfc1-08002be10318}\0048
+DEVPKEY_Device_DriverDate [FileTime] = 06/21/2006 06:00:00
+DEVPKEY_Device_DriverDesc [String] = Microsoft Virtual Drive Enumerator
+DEVPKEY_Device_DriverInfPath [String] = vdrvroot.inf
+DEVPKEY_Device_DriverInfSection [String] = VDRVROOT
+DEVPKEY_Device_DriverProvider [String] = Microsoft
+DEVPKEY_Device_DriverRank [UInt32] = 16711680
+DEVPKEY_Device_DriverVersion [String] = 10.0.26100.1591
+DEVPKEY_Device_EnumeratorName [String] = ROOT
+DEVPKEY_Device_FirstInstallDate [FileTime] = 09/13/2026 20:26:20
+DEVPKEY_Device_HardwareIds [StringList] = ROOT\vdrvroot
+DEVPKEY_Device_HasProblem [Boolean] = False
+DEVPKEY_Device_InLocalMachineContainer [Boolean] = True
+DEVPKEY_Device_InstallDate [FileTime] = 09/13/2026 20:26:20
+DEVPKEY_Device_InstallState [UInt32] = 0
+DEVPKEY_Device_InstanceId [String] = ROOT\VDRVROOT\0000
+DEVPKEY_Device_IsPresent [Boolean] = True
+DEVPKEY_Device_IsRebootRequired [Boolean] = False
+DEVPKEY_Device_LastArrivalDate [FileTime] = 12/20/2026 02:41:16
+DEVPKEY_Device_Manufacturer [String] = Microsoft
+DEVPKEY_Device_MatchingDeviceId [String] = ROOT\vdrvroot
+DEVPKEY_Device_Parent [String] = HTREE\ROOT\0
+DEVPKEY_Device_PDOName [String] = \Device\0000000e
+DEVPKEY_Device_PowerData [Binary] = 56, 0, 0, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0
+DEVPKEY_Device_ProblemCode [UInt32] = 0
+DEVPKEY_Device_RemovalPolicy [UInt32] = 1
+DEVPKEY_Device_RemovalPolicyDefault [UInt32] = 1
+DEVPKEY_Device_Reported [Boolean] = True
+DEVPKEY_Device_ReportedDeviceIdsHash [UInt32] = 3948404174
+DEVPKEY_Device_SafeRemovalRequired [Boolean] = False
+DEVPKEY_Device_Security [SecurityDescriptor] = Win32_SecurityDescriptor
+DEVPKEY_Device_Service [String] = vdrvroot
+DEVPKEY_Device_Siblings [StringList] = ROOT\volmgr\0000, ROOT\PAWNIO\0000, ROOT\VMBus\0000, ROOT\BasicDisplay\0000, ROOT\hvservice\0000, ROOT\NET\0000, ROOT\NET\0001, ROOT\NET\0004, ROOT\VMWARE\0000, ROOT\VMWARE\0001, ROOT\CAMERA\0000, ROOT\VID\0000, ROOT\CompositeBus\0000, ROOT\spaceport\0000, ROOT\KDNIC\0000, ROOT\UMBUS\0000, ROOT\ACPI_HAL\0000, ROOT\VPCIVSP\0000, ROOT\BasicRender\0000, ROOT\SPACEDESK_ANDROID_CONTROL\0000, ROOT\SteamStreamingMicrophone\0000, ROOT\SteamStreamingSpeakers\0000, ROOT\VMWVMCIHOSTDEV\0000, ROOT\storvsp\0000, ROOT\SPACEDESK_VIRTUAL_BUS\0000, ROOT\UNNAMED_DEVICE\0000, ROOT\NdisVirtualBus\0000, ROOT\mssmbios\0000, ROOT\SYSTEM\0000, ROOT\HIDCLASS\0000, ROOT\HIDCLASS\0001, ROOT\RDPBUS\0000, ROOT\MEDIA\0000, ROOT\MEDIA\0001, SWD\COMPUTER\MFG_ASUS&FAM_To_be_filled_by_O.E.M.&PROD_System_Product_Name&SKU_SKU, SWD\MSDAS\{ce958e9a-424f-4c88-86f4-11314821e75a}, SWD\RADIO\{3DB5895D-CC28-44B3-AD3D-6F01A782B8D2}, SWD\MMDEVAPI\MicrosoftGSWavetableSynth, SWD\Wintun\{4D1F5918-B803-12D4-F5F6-C1B87E0D628D}, SWD\PRINTENUM\PrintQueues
+DEVPKEY_Device_Stack [StringList] = \Driver\vdrvroot, \Driver\PnpManager
+DEVPKEY_NAME [String] = Microsoft Virtual Drive Enumerator
+
+--- Get-PnpDeviceProperty ROOT\VDRVROOT\0000 -KeyName DEVPKEY_Device_Children (explicit) ---
+DEVPKEY_Device_Children = '<null>' (raw='')
+
+--- pnputil /enum-devices /instanceid "ROOT\VDRVROOT\0000" ---
+CMD: "C:\WINDOWS\System32\pnputil.exe" /enum-devices /instanceid "ROOT\VDRVROOT\0000"
+EXIT=0 TIMED_OUT=False ELAPSED_MS=16
+Microsoft PnP Utility
+
+Instance ID:                ROOT\vdrvroot\0000
+Device Description:         Microsoft Virtual Drive Enumerator
+Class Name:                 System
+Class GUID:                 {4d36e97d-e325-11ce-bfc1-08002be10318}
+Manufacturer Name:          Microsoft
+Status:                     Started
+Driver Name:                vdrvroot.inf
+
+--- pnputil /enum-devices /instanceid "ROOT\VDRVROOT\0000" /properties ---
+CMD: "C:\WINDOWS\System32\pnputil.exe" /enum-devices /instanceid "ROOT\VDRVROOT\0000" /properties
+EXIT=0 TIMED_OUT=False ELAPSED_MS=16
+Microsoft PnP Utility
+
+Instance ID:                ROOT\vdrvroot\0000
+Device Description:         Microsoft Virtual Drive Enumerator
+Class Name:                 System
+Class GUID:                 {4d36e97d-e325-11ce-bfc1-08002be10318}
+Manufacturer Name:          Microsoft
+Status:                     Started
+Driver Name:                vdrvroot.inf
+Properties:
+    DEVPKEY_Device_DeviceDesc [String]:
+        Microsoft Virtual Drive Enumerator
+    DEVPKEY_Device_HardwareIds [String List]:
+        ROOT\vdrvroot
+    DEVPKEY_Device_Service [String]:
+        vdrvroot
+    DEVPKEY_Device_Class [String]:
+        System
+    DEVPKEY_Device_ClassGuid [GUID]:
+        {4d36e97d-e325-11ce-bfc1-08002be10318}
+    DEVPKEY_Device_Driver [String]:
+        {4d36e97d-e325-11ce-bfc1-08002be10318}\0048
+    DEVPKEY_Device_ConfigFlags [UINT32]:
+        0x00000000 (0)
+    DEVPKEY_Device_Manufacturer [String]:
+        Microsoft
+    DEVPKEY_Device_PDOName [String]:
+        \Device\0000000e
+    DEVPKEY_Device_Capabilities [UINT32]:
+        0x00000000 (0)
+    DEVPKEY_Device_EnumeratorName [String]:
+        ROOT
+    DEVPKEY_Device_Security [Security Descriptor]:
+        D:P(A;;GA;;;BA)(A;;GA;;;SY)(A;;GWGR;;;WD)(A;;GR;;;RC)
+    DEVPKEY_Device_PowerData [Binary]:
+        38 00 00 00 01 00 00 00 09 00 00 00 00 00 00 00 
+        00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 
+        04 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 
+        04 00 00 00 00 00 00 00
+    DEVPKEY_Device_RemovalPolicy [UINT32]:
+        0x00000001 (1)
+    DEVPKEY_Device_RemovalPolicyDefault [UINT32]:
+        0x00000001 (1)
+    DEVPKEY_Device_InstallState [UINT32]:
+        0x00000000 (0)
+    DEVPKEY_Device_BaseContainerId [GUID]:
+        {00000000-0000-0000-ffff-ffffffffffff}
+    DEVPKEY_Device_Reported [Boolean]:
+        TRUE
+    DEVPKEY_NAME [String]:
+        Microsoft Virtual Drive Enumerator
+    DEVPKEY_Device_InstanceId [String]:
+        ROOT\vdrvroot\0000
+    DEVPKEY_Device_DevNodeStatus [UINT32]:
+        0x0180200B (25174027)
+    DEVPKEY_Device_ProblemCode [UINT32]:
+        0x00000000 (0)
+    DEVPKEY_Device_Parent [String]:
+        HTREE\ROOT\0
+    DEVPKEY_Device_Siblings [String List]:
+        ROOT\volmgr\0000
+        ROOT\PAWNIO\0000
+        ROOT\VMBus\0000
+        ROOT\BasicDisplay\0000
+        ROOT\hvservice\0000
+        ROOT\NET\0000
+        ROOT\NET\0001
+        ROOT\NET\0004
+        ROOT\VMWARE\0000
+        ROOT\VMWARE\0001
+        ROOT\CAMERA\0000
+        ROOT\VID\0000
+        ROOT\CompositeBus\0000
+        ROOT\spaceport\0000
+        ROOT\KDNIC\0000
+        ROOT\UMBUS\0000
+        ROOT\ACPI_HAL\0000
+        ROOT\VPCIVSP\0000
+        ROOT\BasicRender\0000
+        ROOT\SPACEDESK_ANDROID_CONTROL\0000
+        ROOT\SteamStreamingMicrophone\0000
+        ROOT\SteamStreamingSpeakers\0000
+        ROOT\VMWVMCIHOSTDEV\0000
+        ROOT\storvsp\0000
+        ROOT\SPACEDESK_VIRTUAL_BUS\0000
+        ROOT\UNNAMED_DEVICE\0000
+        ROOT\NdisVirtualBus\0000
+        ROOT\mssmbios\0000
+        ROOT\SYSTEM\0000
+        ROOT\HIDCLASS\0000
+        ROOT\HIDCLASS\0001
+        ROOT\RDPBUS\0000
+        ROOT\MEDIA\0000
+        ROOT\MEDIA\0001
+        SWD\COMPUTER\MFG_ASUS&FAM_To_be_filled_by_O.E.M.&PROD_System_Product_Name&SKU_SKU
+        SWD\MSDAS\{ce958e9a-424f-4c88-86f4-11314821e75a}
+        SWD\RADIO\{3DB5895D-CC28-44B3-AD3D-6F01A782B8D2}
+        SWD\MMDEVAPI\MicrosoftGSWavetableSynth
+        SWD\Wintun\{4D1F5918-B803-12D4-F5F6-C1B87E0D628D}
+        SWD\PRINTENUM\PrintQueues
+    DEVPKEY_Device_SafeRemovalRequired [Boolean]:
+        FALSE
+    DEVPKEY_Device_ContainerId [GUID]:
+        {00000000-0000-0000-ffff-ffffffffffff}
+    DEVPKEY_Device_IsPresent [Boolean]:
+        TRUE
+    DEVPKEY_Device_HasProblem [Boolean]:
+        FALSE
+    {83da6326-97a6-4088-9453-a1923f573b29}[15] [Boolean]:
+        TRUE
+    DEVPKEY_Device_IsRebootRequired [Boolean]:
+        FALSE
+    DEVPKEY_Device_ReportedDeviceIdsHash [UINT32]:
+        0xEB57DDCE (3948404174)
+    DEVPKEY_Device_InLocalMachineContainer [Boolean]:
+        TRUE
+    DEVPKEY_Device_Stack [String List]:
+        \Driver\vdrvroot
+        \Driver\PnpManager
+    {a8b865dd-2e3d-4094-ad97-e593a70c75d6}[26] [Boolean]:
+        FALSE
+    {3464f7a4-2444-40b1-980a-e0903cb6d912}[10] [UINT32]:
+        0x00000003 (3)
+    DEVPKEY_Device_ConfigurationId [String]:
+        vdrvroot.inf:ROOT\vdrvroot,VDRVROOT
+    {80497100-8c73-48b9-aad9-ce387e19c56e}[6] [UINT32]:
+        0x00000000 (0)
+    {80497100-8c73-48b9-aad9-ce387e19c56e}[7] [UINT64]:
+        0x0000000000000000 (0)
+    {83da6326-97a6-4088-9453-a1923f573b29}[3] [String]:
+        vdrvroot.inf:db04a16c0998f229:VDRVROOT:10.0.26100.1591:ROOT\vdrvroot
+    {83da6326-97a6-4088-9453-a1923f573b29}[10] [String]:
+        HTREE\ROOT\0
+    DEVPKEY_Device_InstallDate [FILETIME]:
+        13.09.2026 15:26:20
+    DEVPKEY_Device_FirstInstallDate [FILETIME]:
+        13.09.2026 15:26:20
+    DEVPKEY_Device_LastArrivalDate [FILETIME]:
+        19.12.2026 21:41:16
+    DEVPKEY_Device_DriverDate [FILETIME]:
+        21.06.2006 0:00:00
+    DEVPKEY_Device_DriverVersion [String]:
+        10.0.26100.1591
+    DEVPKEY_Device_DriverDesc [String]:
+        Microsoft Virtual Drive Enumerator
+    DEVPKEY_Device_DriverInfPath [String]:
+        vdrvroot.inf
+    DEVPKEY_Device_DriverInfSection [String]:
+        VDRVROOT
+    DEVPKEY_Device_MatchingDeviceId [String]:
+        ROOT\vdrvroot
+    DEVPKEY_Device_DriverProvider [String]:
+        Microsoft
+    DEVPKEY_Device_DriverRank [UINT32]:
+        0x00FF0000 (16711680)
+
+--- pnputil /enum-devices /instanceid "ROOT\VDRVROOT\0000" /relations /drivers /stack ---
+CMD: "C:\WINDOWS\System32\pnputil.exe" /enum-devices /instanceid "ROOT\VDRVROOT\0000" /relations /drivers /stack
+EXIT=0 TIMED_OUT=False ELAPSED_MS=18
+Microsoft PnP Utility
+
+Instance ID:                ROOT\vdrvroot\0000
+Device Description:         Microsoft Virtual Drive Enumerator
+Class Name:                 System
+Class GUID:                 {4d36e97d-e325-11ce-bfc1-08002be10318}
+Manufacturer Name:          Microsoft
+Status:                     Started
+Driver Name:                vdrvroot.inf
+Parent:                     HTREE\ROOT\0
+Stack:                      vdrvroot
+                            PnpManager
+Matching Drivers:
+    Driver Name:            vdrvroot.inf
+    Provider Name:          Microsoft
+    Class Name:             System
+    Class GUID:             {4d36e97d-e325-11ce-bfc1-08002be10318}
+    Driver Version:         06/21/2006 10.0.26100.1591
+    Signer Name:            Microsoft Windows
+    Matching Device ID:     ROOT\vdrvroot
+    Driver Rank:            00FF0000
+    Driver Status:          Best Ranked / Installed
+
+--- pnputil /enum-devices /deviceid "{8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba" ---
+CMD: "C:\WINDOWS\System32\pnputil.exe" /enum-devices /deviceid "{8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba"
+EXIT=0 TIMED_OUT=False ELAPSED_MS=15
+Microsoft PnP Utility
+
+No devices were found on the system.
+
+--- pnputil /enum-devicetree "ROOT\VDRVROOT\0000" /services /stack /drivers ---
+CMD: "C:\WINDOWS\System32\pnputil.exe" /enum-devicetree "ROOT\VDRVROOT\0000" /services /stack /drivers
+EXIT=0 TIMED_OUT=False ELAPSED_MS=51
+Microsoft PnP Utility
+
++-ROOT\vdrvroot\0000 (Microsoft Virtual Drive Enumerator) [Started]
+    Driver:  vdrvroot.inf
+    Service: vdrvroot
+    Stack:
+      vdrvroot
+      PnpManager
+
+--- pnputil /enum-devices /problem ---
+CMD: "C:\WINDOWS\System32\pnputil.exe" /enum-devices /problem
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+Microsoft PnP Utility
+
+No devices were found on the system.
+
+==========================================================================================
+=== 8. Filter drivers, service configuration and driver state ===
+==========================================================================================
+
+--- fltmc ---
+CMD: "C:\WINDOWS\System32\fltmc.exe" 
+EXIT=0 TIMED_OUT=False ELAPSED_MS=12
+
+Filter Name                     Num Instances    Altitude    Frame
+------------------------------  -------------  ------------  -----
+bindflt                                 1       409800         0
+UCPD                                    6       385250.5       0
+storqosflt                              0       244000         0
+wcifs                                   0       189900         0
+CldFlt                                  0       180451         0
+bfs                                     8       150000         0
+FileCrypt                               0       141100         0
+UnionFS                                 0       130850         0
+npsvctrig                               1        46000         0
+Wof                                     3        40700         0
+FileInfo                                6        40500         0
+WinSetupMon                             1        40300         0
+
+--- fltmc instances ---
+CMD: "C:\WINDOWS\System32\fltmc.exe" instances
+EXIT=0 TIMED_OUT=False ELAPSED_MS=13
+Filter                Volume Name                              Altitude        Instance Name       Frame   SprtFtrs  VlStatus
+--------------------  -------------------------------------  ------------  ----------------------  -----   --------  --------
+FileInfo                                                         40500     FileInfo                  0     0000000f  
+FileInfo              C:                                         40500     FileInfo                  0     0000000f  
+FileInfo                                                         40500     FileInfo                  0     0000000f  
+FileInfo              E:                                         40500     FileInfo                  0     0000000f  
+FileInfo              \Device\HarddiskVolumeShadowCopy3          40500     FileInfo                  0     0000000f  
+FileInfo              \Device\Mup                                40500     FileInfo                  0     0000000f  
+UCPD                                                            385250.5   UCPD - Top Instance       0     0000000f  
+UCPD                  C:                                        385250.5   UCPD - Top Instance       0     0000000f  
+UCPD                                                            385250.5   UCPD - Top Instance       0     0000000f  
+UCPD                  E:                                        385250.5   UCPD - Top Instance       0     0000000f  
+UCPD                  \Device\HarddiskVolumeShadowCopy3         385250.5   UCPD - Top Instance       0     0000000f  
+UCPD                  \Device\Mup                               385250.5   UCPD - Top Instance       0     0000000f  
+WinSetupMon           C:                                         40300     WinSetupMon               0     00000008  
+Wof                   C:                                         40700     Wof Instance              0     0000000f  
+Wof                   E:                                         40700     Wof Instance              0     0000000f  
+Wof                   \Device\HarddiskVolumeShadowCopy3          40700     Wof Instance              0     0000000f  
+bfs                                                             150000     bfs                       0     0000000f  
+bfs                   C:                                        150000     bfs                       0     0000000f  
+bfs                                                             150000     bfs                       0     0000000f  
+bfs                   E:                                        150000     bfs                       0     0000000f  
+bfs                   \Device\HarddiskVolumeShadowCopy3         150000     bfs                       0     0000000f  
+bfs                   \Device\Mailslot                          150000     bfs                       0     0000000f  
+bfs                   \Device\Mup                               150000     bfs                       0     0000000f  
+bfs                   \Device\NamedPipe                         150000     bfs                       0     0000000f  
+bindflt               C:                                        409800     bindflt Instance          0     0000000f  
+npsvctrig             \Device\NamedPipe                          46000     npsvctrig                 0     00000008
+
+--- sc qc vdrvroot ---
+CMD: "C:\WINDOWS\System32\sc.exe" qc vdrvroot
+EXIT=0 TIMED_OUT=False ELAPSED_MS=15
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: vdrvroot
+        TYPE               : 1  KERNEL_DRIVER 
+        START_TYPE         : 3   DEMAND_START
+        ERROR_CONTROL      : 3   CRITICAL
+        BINARY_PATH_NAME   : \SystemRoot\System32\drivers\vdrvroot.sys
+        LOAD_ORDER_GROUP   : Boot Bus Extender
+        TAG                : 4
+        DISPLAY_NAME       : ????????????? ??????????? ?????? (??????????)
+        DEPENDENCIES       : 
+        SERVICE_START_NAME :
+
+--- sc query vdrvroot ---
+CMD: "C:\WINDOWS\System32\sc.exe" query vdrvroot
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+
+SERVICE_NAME: vdrvroot 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+--- sc qtriggerinfo vdrvroot ---
+CMD: "C:\WINDOWS\System32\sc.exe" qtriggerinfo vdrvroot
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+[SC] QueryServiceConfig2 SUCCESS
+
+    The service vdrvroot has not registered for any start or stop triggers.
+
+--- sc qc vhdmp ---
+CMD: "C:\WINDOWS\System32\sc.exe" qc vhdmp
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: vhdmp
+        TYPE               : 1  KERNEL_DRIVER 
+        START_TYPE         : 3   DEMAND_START
+        ERROR_CONTROL      : 1   NORMAL
+        BINARY_PATH_NAME   : \SystemRoot\System32\drivers\vhdmp.sys
+        LOAD_ORDER_GROUP   : SCSI miniport
+        TAG                : 34
+        DISPLAY_NAME       : vhdmp
+        DEPENDENCIES       : 
+        SERVICE_START_NAME :
+
+--- sc query vhdmp ---
+CMD: "C:\WINDOWS\System32\sc.exe" query vhdmp
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+
+SERVICE_NAME: vhdmp 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+--- sc qtriggerinfo vhdmp ---
+CMD: "C:\WINDOWS\System32\sc.exe" qtriggerinfo vhdmp
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+[SC] QueryServiceConfig2 SUCCESS
+
+    The service vhdmp has not registered for any start or stop triggers.
+
+--- sc qc FsDepends ---
+CMD: "C:\WINDOWS\System32\sc.exe" qc FsDepends
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: FsDepends
+        TYPE               : 2  FILE_SYSTEM_DRIVER 
+        START_TYPE         : 3   DEMAND_START
+        ERROR_CONTROL      : 3   CRITICAL
+        BINARY_PATH_NAME   : System32\drivers\FsDepends.sys
+        LOAD_ORDER_GROUP   : FSFilter Top
+        TAG                : 1
+        DISPLAY_NAME       : File System Dependency Minifilter
+        DEPENDENCIES       : fltmgr
+        SERVICE_START_NAME :
+
+--- sc query FsDepends ---
+CMD: "C:\WINDOWS\System32\sc.exe" query FsDepends
+EXIT=0 TIMED_OUT=False ELAPSED_MS=12
+
+SERVICE_NAME: FsDepends 
+        TYPE               : 2  FILE_SYSTEM_DRIVER  
+        STATE              : 1  STOPPED 
+        WIN32_EXIT_CODE    : 1077  (0x435)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+--- sc qtriggerinfo FsDepends ---
+CMD: "C:\WINDOWS\System32\sc.exe" qtriggerinfo FsDepends
+EXIT=0 TIMED_OUT=False ELAPSED_MS=12
+[SC] QueryServiceConfig2 SUCCESS
+
+    The service FsDepends has not registered for any start or stop triggers.
+
+--- sc enumdepend FsDepends 100 ---
+CMD: "C:\WINDOWS\System32\sc.exe" enumdepend FsDepends 100
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+[SC] EnumDependentServices: entriesread = 0
+
+--- sc enumdepend vhdmp 100 ---
+CMD: "C:\WINDOWS\System32\sc.exe" enumdepend vhdmp 100
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+[SC] EnumDependentServices: entriesread = 0
+
+--- sc enumdepend vdrvroot 100 ---
+CMD: "C:\WINDOWS\System32\sc.exe" enumdepend vdrvroot 100
+EXIT=0 TIMED_OUT=False ELAPSED_MS=11
+[SC] EnumDependentServices: entriesread = 0
+
+--- sc query type= driver (blocks matching vdrv|vhd|FsDep, case-insensitive) ---
+CMD: "C:\WINDOWS\System32\sc.exe" query type= driver
+EXIT=0 TIMED_OUT=False ELAPSED_MS=223
+Total service blocks=191; matching blocks=3
+SERVICE_NAME: NVHDA
+DISPLAY_NAME: Service for NVIDIA High Definition Audio Driver
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+SERVICE_NAME: vdrvroot
+DISPLAY_NAME: ????????????? ??????????? ?????? (??????????)
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+SERVICE_NAME: vhdmp
+DISPLAY_NAME: vhdmp
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+--- Win32_SystemDriver (filtered) ---
+Win32_SystemDriver matches: 3
+
+
+Name        : FsDepends
+DisplayName : File System Dependency Minifilter
+State       : Stopped
+Status      : OK
+Started     : False
+StartMode   : Manual
+ServiceType : File System Driver
+PathName    : C:\WINDOWS\system32\drivers\FsDepends.sys
+
+Name        : vdrvroot
+DisplayName : Перечислитель виртуальных дисков (Майкрософт)
+State       : Running
+Status      : OK
+Started     : True
+StartMode   : Manual
+ServiceType : Kernel Driver
+PathName    : C:\WINDOWS\system32\drivers\vdrvroot.sys
+
+Name        : vhdmp
+DisplayName : vhdmp
+State       : Running
+Status      : OK
+Started     : True
+StartMode   : Manual
+ServiceType : Kernel Driver
+PathName    : C:\WINDOWS\system32\drivers\vhdmp.sys
+
+=== COLLECTION COMPLETE ===
+CompletedLocal: 2026-12-20 03:51:29.678 +05:00

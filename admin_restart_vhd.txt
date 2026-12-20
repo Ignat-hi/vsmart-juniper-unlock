@@ -1,0 +1,22 @@
+﻿whoami: desktop-3s2krou\ignat
+time: 2026-12-20T04:45:56.7775777+05:00
+--- device before ---
+OK | SCSIAdapter | Problem=CM_PROB_NONE | {8E7BD593-6E6C-4C52-86A6-77175494DD8E}\MSVHDHBA\1&3030E83&0&01
+--- pnputil /restart-device ---
+pnputil exit=3010
+Microsoft PnP Utility
+
+Restarting device:         {8e7bd593-6e6c-4c52-86a6-77175494dd8e}\MsVhdHba\1&3030e83&0&01
+System reboot is needed to complete configuration operations!
+--- device after ---
+Error | SCSIAdapter | Problem=CM_PROB_NEED_RESTART | {8E7BD593-6E6C-4C52-86A6-77175494DD8E}\MSVHDHBA\1&3030E83&0&01
+sc query vhdmp:  SERVICE_NAME: vhdmp TYPE : 1 KERNEL_DRIVER STATE : 1 STOPPED WIN32_EXIT_CODE : 31 (0x1f) SERVICE_EXIT_CODE : 0 (0x0) CHECKPOINT : 0x0 WAIT_HINT : 0x0 
+--- virtdisk_test.py ---
+virtdisk_test exit=
+CreateVirtualDisk(v1,max=4G)       rc=-1069940716 (0xc03a0014)
+OpenVirtualDisk(v1,access=0)       rc=2 (0x00000002)
+  no file: [WinError 2] Не удается найти указанный файл: 'E:\\wsl\\vdtest\\t.vhdx'
+--- vdrvroot_query.py 1 2 ---
+query exit=
+CreateFile OK
+query(dev=2,slot=1) ok=0 err=50 (0x00000032) ret=0 t=0.00s data=

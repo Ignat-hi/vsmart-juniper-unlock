@@ -1,0 +1,97 @@
+﻿whoami: desktop-3s2krou\ignat
+integrity: Mandatory Label\High Mandatory Level                          Label            S-1-16-12288                                                                
+--- before: ROOT\VDRVROOT\0000 ---
+Status       : Error
+Problem      : CM_PROB_DISABLED
+FriendlyName : Microsoft Virtual Drive Enumerator
+Enable-PnpDevice: OK
+Status       : OK
+Problem      : CM_PROB_NONE
+FriendlyName : Microsoft Virtual Drive Enumerator
+--- before: ROOT\COMPOSITEBUS\0000 ---
+Status       : Error
+Problem      : CM_PROB_DISABLED
+FriendlyName : Composite Bus Enumerator
+Enable-PnpDevice: OK
+Status       : OK
+Problem      : CM_PROB_NONE
+FriendlyName : Composite Bus Enumerator
+--- before: ROOT\UMBUS\0000 ---
+Status       : Error
+Problem      : CM_PROB_DISABLED
+FriendlyName : UMBus Root Bus Enumerator
+Enable-PnpDevice: OK
+Status       : OK
+Problem      : CM_PROB_NONE
+FriendlyName : UMBus Root Bus Enumerator
+--- before: ROOT\NDISVIRTUALBUS\0000 ---
+Status       : Error
+Problem      : CM_PROB_DISABLED
+FriendlyName : NDIS Virtual Network Adapter Enumerator
+Enable-PnpDevice: OK
+Status       : OK
+Problem      : CM_PROB_NONE
+FriendlyName : NDIS Virtual Network Adapter Enumerator
+--- pnputil /scan-devices ---
+Microsoft PnP Utility
+
+Scanning for device hardware changes.
+Scan complete.
+--- vhdmp service ---
+SERVICE_NAME: vhdmp 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 1  STOPPED 
+        WIN32_EXIT_CODE    : 1077  (0x435)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+SERVICE_NAME: vhdmp 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+        PID                : 0
+        FLAGS              :
+SERVICE_NAME: vhdmp 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+--- MsVhdHba device ---
+
+--- diskpart vhdx probe on E: ---
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: DESKTOP-3S2KROU
+
+DISKPART> 
+DiskPart has encountered an error: A virtual disk support provider for the specified file was not found.
+See the System Event Log for more information.
+
+DISKPART> 
+DiskPart has encountered an error: The system cannot find the file specified.
+See the System Event Log for more information.
+
+There is no virtual disk selected.
+
+DISKPART> 
+There is no virtual disk selected.
+Please select a virtual disk and try again.
+
+DISKPART> 
+Leaving DiskPart...
+
+--- after: problem devices ---
+Status Class FriendlyName                               InstanceId                Problem
+------ ----- ------------                               ----------                -------
+Error  Net   ZeroTier Virtual Port                      ROOT\NET\0004    CM_PROB_DISABLED
+Error  Net   VMware Virtual Ethernet Adapter for VMnet1 ROOT\VMWARE\0000 CM_PROB_DISABLED
+Error  Net   VMware Virtual Ethernet Adapter for VMnet8 ROOT\VMWARE\0001 CM_PROB_DISABLED

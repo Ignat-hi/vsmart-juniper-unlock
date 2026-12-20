@@ -1,0 +1,188 @@
+﻿whoami: desktop-3s2krou\ignat
+--- bcdedit {current} ---
+
+Windows Boot Loader
+-------------------
+identifier              {current}
+device                  partition=C:
+path                    \WINDOWS\system32\winload.efi
+description             Windows 11
+locale                  en-US
+inherit                 {bootloadersettings}
+recoverysequence        {6edd9110-3a45-11ef-a1ed-fe9f2fd5ab4c}
+displaymessageoverride  Recovery
+recoveryenabled         Yes
+isolatedcontext         Yes
+allowedinmemorysettings 0x15000075
+osdevice                partition=C:
+systemroot              \WINDOWS
+resumeobject            {6edd910d-3a45-11ef-a1ed-fe9f2fd5ab4c}
+nx                      OptIn
+bootmenupolicy          Standard
+hypervisorlaunchtype    Auto
+
+--- dism featureinfo VirtualMachinePlatform ---
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.10068
+
+Image Version: 10.0.26200.10075
+
+???????? ? ???????:
+
+??? ??????? : VirtualMachinePlatform
+???????????? ??? : ????????? ??????????? ??????
+???????? : ???????? ????????? ????????? ??? ??????????? ?????
+????????? ???????????? : Possible
+????????? : ???????
+
+?????? ????????:
+
+(?????? ???????? ?? ???????)
+
+The operation completed successfully.
+
+--- dism featureinfo Microsoft-Windows-Subsystem-Linux ---
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.10068
+
+Image Version: 10.0.26200.10075
+
+???????? ? ???????:
+
+??? ??????? : Microsoft-Windows-Subsystem-Linux
+???????????? ??? : ?????????? Windows ??? Linux
+???????? : ????????????? ?????? ? ????? ??? ??????? ??????????? ??????? ? ???????? Linux ? ???????????????? ?????? ? Windows.
+????????? ???????????? : Possible
+????????? : ???????
+
+?????? ????????:
+
+ServerComponent\Description : ????????????? ?????? ? ????? ??? ??????? ??????????? ??????? ? ???????? Linux ? ???????????????? ?????? ? Windows.
+ServerComponent\DisplayName : ?????????? Windows ??? Linux
+ServerComponent\Id : 1033
+ServerComponent\Type : Feature
+ServerComponent\UniqueName : Microsoft-Windows-Subsystem-Linux
+ServerComponent\Deploys\Update\Name : Microsoft-Windows-Subsystem-Linux
+
+The operation completed successfully.
+
+--- sc query vhdmp (before) ---
+
+SERVICE_NAME: vhdmp 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 1  STOPPED 
+        WIN32_EXIT_CODE    : 1077  (0x435)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+--- sc start vhdmp ---
+
+SERVICE_NAME: vhdmp 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+        PID                : 0
+        FLAGS              : 
+
+--- sc query vhdmp (after) ---
+
+SERVICE_NAME: vhdmp 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+--- Start-Service vds ---
+vds started
+
+Status   Name               DisplayName                           
+------   ----               -----------                           
+Running  vds                Виртуальный диск                      
+
+
+
+--- diskpart vhdx probe ---
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: DESKTOP-3S2KROU
+
+DISKPART> 
+DiskPart has encountered an error: A virtual disk support provider for the specified file was not found.
+See the System Event Log for more information.
+
+DISKPART> 
+DiskPart has encountered an error: The system cannot find the file specified.
+See the System Event Log for more information.
+
+There is no virtual disk selected.
+
+DISKPART> 
+There is no virtual disk selected.
+Please select a virtual disk and try again.
+
+DISKPART> 
+Leaving DiskPart...
+
+--- dism enable VirtualMachinePlatform ---
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.10068
+
+Image Version: 10.0.26200.10075
+
+????????? ???????
+
+[                           0.1%                           ] 
+
+[=============              22.5%                          ] 
+
+[====================       35.0%                          ] 
+
+[===========================52.0%                          ] 
+
+[===========================69.0%========                  ] 
+
+[===========================70.5%========                  ] 
+
+[==========================100.0%==========================] 
+The operation completed successfully.
+
+--- dism enable Microsoft-Windows-Subsystem-Linux ---
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.10068
+
+Image Version: 10.0.26200.10075
+
+????????? ???????
+
+[                           0.1%                           ] 
+
+[=============              22.5%                          ] 
+
+[====================       35.0%                          ] 
+
+[===========================52.0%                          ] 
+
+[===========================69.0%========                  ] 
+
+[===========================70.5%========                  ] 
+
+[==========================100.0%==========================] 
+The operation completed successfully.
+
+--- pending flags ---
+CBS RebootPending: True
+WU RebootRequired: True

@@ -1,0 +1,26 @@
+Volume Name : 
+Volume Serial Number : 0x76790f61
+Max Component Length : 255
+File System Name : NTFS
+Is ReadWrite
+Not Thinly-Provisioned
+Supports Case-sensitive filenames
+Preserves Case of filenames
+Supports Unicode in filenames
+Preserves & Enforces ACL's
+Supports file-based Compression
+Supports Disk Quotas
+Supports Sparse files
+Supports Reparse Points
+Returns Handle Close Result Information
+Supports POSIX-style Unlink and Rename
+Supports Bypass IO
+Supports Case-Sensitive Directories
+Supports Object Identifiers
+Supports Encrypted File System
+Supports Named Streams
+Supports Transactions
+Supports Hard Links
+Supports Extended Attributes
+Supports Open By FileID
+Supports USN Journal

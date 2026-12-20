@@ -1,0 +1,28 @@
+whoami: desktop-3s2krou\ignat
+--- bcdedit {current} ---
+
+Windows Boot Loader
+-------------------
+identifier              {current}
+device                  partition=C:
+path                    \WINDOWS\system32\winload.efi
+description             Windows 11
+locale                  en-US
+inherit                 {bootloadersettings}
+recoverysequence        {6edd9110-3a45-11ef-a1ed-fe9f2fd5ab4c}
+displaymessageoverride  Recovery
+recoveryenabled         Yes
+isolatedcontext         Yes
+allowedinmemorysettings 0x15000075
+osdevice                partition=C:
+systemroot              \WINDOWS
+resumeobject            {6edd910d-3a45-11ef-a1ed-fe9f2fd5ab4c}
+nx                      OptIn
+bootmenupolicy          Standard
+
+--- pending reboot flags ---
+CBS RebootPending: True
+WU RebootRequired: True
+PendingFileRenameOperations count: 668
+--- optional features ---
+

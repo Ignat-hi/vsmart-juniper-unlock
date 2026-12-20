@@ -1,0 +1,200 @@
+DISPLAY MANAGER (dumpsys display)
+  mOnlyCode=false
+  mSafeMode=false
+  mPendingTraversal=false
+  mGlobalDisplayState=ON
+  mNextNonDefaultDisplayId=1
+  mViewports=[DisplayViewport{type=INTERNAL, valid=true, displayId=0, uniqueId='local:19260149236169089', physicalPort=-127, orientation=0, logicalFrame=Rect(0, 0 - 1080, 2340), physicalFrame=Rect(0, 0 - 1080, 2340), deviceWidth=1080, deviceHeight=2340}]
+  mDefaultDisplayDefaultColorMode=0
+  mSingleDisplayDemoMode=false
+  mWifiDisplayScanRequestCount=0
+  mStableDisplaySize=Point(1080, 2340)
+  mMinimumBrightnessCurve=[(0.0, 0.0), (2000.0, 50.0), (4000.0, 90.0)]
+
+Display Adapters: size=4
+  LocalDisplayAdapter
+  VirtualDisplayAdapter
+  OverlayDisplayAdapter
+    mCurrentOverlaySetting=
+    mOverlays: size=0
+  WifiDisplayAdapter
+    mCurrentStatus=WifiDisplayStatus{featureState=1, scanState=0, activeDisplayState=0, activeDisplay=null, displays=[], sessionInfo=WifiDisplaySessionInfo:
+        Client/Owner: Client
+        GroupId: 
+        Passphrase: 
+        SessionId: 0
+        IP Address: }
+    mFeatureState=1
+    mScanState=0
+    mActiveDisplayState=0
+    mActiveDisplay=null
+    mDisplays=[]
+    mAvailableDisplays=[]
+    mRememberedDisplays=[]
+    mPendingStatusChangeBroadcast=false
+    mSupportsProtectedBuffers=true
+    mDisplayController:
+      mWifiDisplayOnSetting=false
+      mWifiP2pEnabled=false
+      mWfdEnabled=false
+      mWfdEnabling=false
+      mNetworkInfo=null
+      mScanRequested=false
+      mDiscoverPeersInProgress=false
+      mDesiredDevice=null
+      mConnectingDisplay=null
+      mDisconnectingDisplay=null
+      mCancelingDisplay=null
+      mConnectedDevice=null
+      mConnectionRetriesLeft=0
+      mRemoteDisplay=null
+      mRemoteDisplayInterface=null
+      mRemoteDisplayConnected=false
+      mAdvertisedDisplay=null
+      mAdvertisedDisplaySurface=null
+      mAdvertisedDisplayWidth=0
+      mAdvertisedDisplayHeight=0
+      mAdvertisedDisplayFlags=0
+      mAvailableWifiDisplayPeers: size=0
+
+Display Devices: size=1
+  DisplayDeviceInfo{"Встроенный экран": uniqueId="local:19260149236169089", 1080 x 2340, modeId 1, defaultModeId 1, supportedModes [{id=1, width=1080, height=2340, fps=60.000004}], colorMode 0, supportedColorModes [0], HdrCapabilities android.view.Display$HdrCapabilities@40f16308, density 480, 397.565 x 396.24 dpi, appVsyncOff 1000000, presDeadline 16666666, cutout DisplayCutout{insets=Rect(0, 96 - 0, 0) boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 124, 96), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]}}, touch INTERNAL, rotation 0, type BUILT_IN, address {port=129, model=0x446d00f18af9}, state ON, FLAG_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS}
+    mAdapter=LocalDisplayAdapter
+    mUniqueId=local:19260149236169089
+    mDisplayToken=android.os.BinderProxy@ffe210c
+    mCurrentLayerStack=0
+    mCurrentOrientation=0
+    mCurrentLayerStackRect=Rect(0, 0 - 1080, 2340)
+    mCurrentDisplayRect=Rect(0, 0 - 1080, 2340)
+    mCurrentSurface=null
+    mPhysicalDisplayId=19260149236169089
+    mAllowedPhysIndexes=[0]
+    mAllowedModeIds=[1]
+    mAllowedModeIdsInvalid=false
+    mActivePhysIndex=0
+    mActiveModeId=1
+    mActiveColorMode=0
+    mDefaultModeId=1
+    mState=ON
+    mBrightness=2
+    mBacklight=com.android.server.lights.LightsService$LightImpl@88dea55
+    mDisplayInfos=
+      PhysicalDisplayInfo{1080 x 2340, 60.000004 fps, density 3.0, 397.565 x 396.24 dpi, secure true, appVsyncOffset 1000000, bufferDeadline 16666666}
+    mSupportedModes=
+      DisplayModeRecord{mMode={id=1, width=1080, height=2340, fps=60.000004}}
+    mSupportedColorModes=[0]
+
+Logical Displays: size=1
+  Display 0:
+    mDisplayId=0
+    mLayerStack=0
+    mHasContent=true
+    mAllowedDisplayModes=[1]
+    mRequestedColorMode=0
+    mDisplayOffset=(0, 0)
+    mDisplayScalingDisabled=false
+    mPrimaryDisplayDevice=Встроенный экран
+    mBaseDisplayInfo=DisplayInfo{"Встроенный экран, displayId 0", uniqueId "local:19260149236169089", app 1080 x 2340, real 1080 x 2340, largest app 1080 x 2340, smallest app 1080 x 2340, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004}], colorMode 0, supportedColorModes [0], hdrCapabilities android.view.Display$HdrCapabilities@40f16308, rotation 0, density 480 (397.565 x 396.24) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 16666666, type BUILT_IN, address {port=129, model=0x446d00f18af9}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}
+    mOverrideDisplayInfo=DisplayInfo{"Встроенный экран, displayId 0", uniqueId "local:19260149236169089", app 1080 x 2114, real 1080 x 2340, largest app 2114 x 2105, smallest app 1080 x 1004, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2340, fps=60.000004}], colorMode 0, supportedColorModes [0], hdrCapabilities android.view.Display$HdrCapabilities@40f16308, rotation 0, density 432 (397.565 x 396.24) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 16666666, type BUILT_IN, address {port=129, model=0x446d00f18af9}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}
+
+DisplayModeDirector
+  mSupportedModesByDisplay:
+    0 -> [{id=1, width=1080, height=2340, fps=60.000004}]
+  mDefaultModeByDisplay:
+    0 -> {id=1, width=1080, height=2340, fps=60.000004}
+  mVotesByDisplay:
+    -1:
+      PRIORITY_USER_SETTING_PEAK_REFRESH_RATE -> Vote{width=-1, height=-1, minRefreshRate=0.0, maxRefreshRate=120.0}
+      PRIORITY_USER_SETTING_MIN_REFRESH_RATE -> Vote{width=-1, height=-1, minRefreshRate=0.0, maxRefreshRate=Infinity}
+  SettingsObserver
+    mDefaultPeakRefreshRate: 120.0
+  AppRequestObserver
+    mAppRequestedModeByDisplay:
+  BrightnessObserver
+    mRefreshRateInZone: 0
+
+Callbacks: size=44
+  0: mPid=1337, mWifiDisplayScanRequested=false
+  1: mPid=2295, mWifiDisplayScanRequested=false
+  2: mPid=2376, mWifiDisplayScanRequested=false
+  3: mPid=2418, mWifiDisplayScanRequested=false
+  4: mPid=2469, mWifiDisplayScanRequested=false
+  5: mPid=2483, mWifiDisplayScanRequested=false
+  6: mPid=2512, mWifiDisplayScanRequested=false
+  7: mPid=2529, mWifiDisplayScanRequested=false
+  8: mPid=2556, mWifiDisplayScanRequested=false
+  9: mPid=2653, mWifiDisplayScanRequested=false
+  10: mPid=2683, mWifiDisplayScanRequested=false
+  11: mPid=2770, mWifiDisplayScanRequested=false
+  12: mPid=2787, mWifiDisplayScanRequested=false
+  13: mPid=2916, mWifiDisplayScanRequested=false
+  14: mPid=3242, mWifiDisplayScanRequested=false
+  15: mPid=3304, mWifiDisplayScanRequested=false
+  16: mPid=3348, mWifiDisplayScanRequested=false
+  17: mPid=3372, mWifiDisplayScanRequested=false
+  18: mPid=3390, mWifiDisplayScanRequested=false
+  19: mPid=3422, mWifiDisplayScanRequested=false
+  20: mPid=3442, mWifiDisplayScanRequested=false
+  21: mPid=3462, mWifiDisplayScanRequested=false
+  22: mPid=3480, mWifiDisplayScanRequested=false
+  23: mPid=3504, mWifiDisplayScanRequested=false
+  24: mPid=3519, mWifiDisplayScanRequested=false
+  25: mPid=3812, mWifiDisplayScanRequested=false
+  26: mPid=7056, mWifiDisplayScanRequested=false
+  27: mPid=7731, mWifiDisplayScanRequested=false
+  28: mPid=8838, mWifiDisplayScanRequested=false
+  29: mPid=8953, mWifiDisplayScanRequested=false
+  30: mPid=9462, mWifiDisplayScanRequested=false
+  31: mPid=9849, mWifiDisplayScanRequested=false
+  32: mPid=24803, mWifiDisplayScanRequested=false
+  33: mPid=25472, mWifiDisplayScanRequested=false
+  34: mPid=25567, mWifiDisplayScanRequested=false
+  35: mPid=25638, mWifiDisplayScanRequested=false
+  36: mPid=25656, mWifiDisplayScanRequested=false
+  37: mPid=25675, mWifiDisplayScanRequested=false
+  38: mPid=25796, mWifiDisplayScanRequested=false
+  39: mPid=25960, mWifiDisplayScanRequested=false
+  40: mPid=26050, mWifiDisplayScanRequested=false
+  41: mPid=26348, mWifiDisplayScanRequested=false
+  42: mPid=26376, mWifiDisplayScanRequested=false
+  43: mPid=26398, mWifiDisplayScanRequested=false
+
+Display Power Controller Locked State:
+  mDisplayReadyLocked=true
+  mPendingRequestLocked=policy=BRIGHT, useProximitySensor=false, screenBrightnessOverride=-1, useAutoBrightness=false, screenAutoBrightnessAdjustmentOverride=NaN, screenLowPowerBrightnessFactor=1.0, blockScreenOn=false, lowPowerMode=false, boostScreenBrightness=false, dozeScreenBrightness=-1, dozeScreenState=UNKNOWN
+  mPendingRequestChangedLocked=false
+  mPendingWaitForNegativeProximityLocked=false
+  mPendingUpdatePowerStateLocked=false
+
+Display Power Controller Configuration:
+  mScreenBrightnessDozeConfig=17
+  mScreenBrightnessDimConfig=10
+  mScreenBrightnessRangeMinimum=2
+  mScreenBrightnessRangeMaximum=255
+  mScreenBrightnessDefault=102
+  mScreenBrightnessForVrRangeMinimum=79
+  mScreenBrightnessForVrRangeMaximum=255
+  mScreenBrightnessForVrDefault=86
+  mUseSoftwareAutoBrightnessConfig=true
+  mAllowAutoBrightnessWhileDozingConfig=false
+  mBrightnessRampRateFast=180
+  mBrightnessRampRateSlow=60
+  mSkipScreenOnBrightnessRamp=false
+  mColorFadeFadesConfig=false
+  mColorFadeEnabled=true
+  mDisplayBlanksAfterDozeConfig=true
+  mBrightnessBucketsInDozeConfig=false
+
+Display Power Controller Thread State:
+  mPowerRequest=policy=BRIGHT, useProximitySensor=false, screenBrightnessOverride=-1, useAutoBrightness=false, screenAutoBrightnessAdjustmentOverride=NaN, screenLowPowerBrightnessFactor=1.0, blockScreenOn=false, lowPowerMode=false, boostScreenBrightness=false, dozeScreenBrightness=-1, dozeScreenState=UNKNOWN
+  mUnfinishedBusiness=false
+  mWaitingForNegativeProximity=false
+  mProximitySensor={Sensor name="stk_stk3x3x Proximity Sensor Wakeup", vendor="sensortek", version=317, type=8, maxRange=5.0, resolution=0.0, power=0.1, minDelay=0}
+  mProximitySensorEnabled=false
+  mProximityThreshold=5.0
+  mProximity=Unknown
+  mPendingProximity=Unknown
+  mPendingProximityDebounceTime=-1 (79917321 ms ago)
+  mScreenOffBecauseOfProximity=false
+  mScreenOnEvenThoughProximityPositive=false
+  mScreenTurnedOnWhileProximityPositive=false

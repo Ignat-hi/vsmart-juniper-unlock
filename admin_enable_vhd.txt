@@ -1,0 +1,20 @@
+﻿whoami: desktop-3s2krou\ignat
+time: 2026-12-20T04:51:34.9455708+05:00
+--- device before ---
+Error | SCSIAdapter | Problem=CM_PROB_NEED_RESTART
+sc vhdmp:  SERVICE_NAME: vhdmp TYPE : 1 KERNEL_DRIVER STATE : 1 STOPPED WIN32_EXIT_CODE : 31 (0x1f) SERVICE_EXIT_CODE : 0 (0x0) CHECKPOINT : 0x0 WAIT_HINT : 0x0 
+--- Disable-PnpDevice ---
+disable ok
+--- device after disable ---
+Error | SCSIAdapter | Problem=CM_PROB_DISABLED
+sc vhdmp:  SERVICE_NAME: vhdmp TYPE : 1 KERNEL_DRIVER STATE : 1 STOPPED WIN32_EXIT_CODE : 31 (0x1f) SERVICE_EXIT_CODE : 0 (0x0) CHECKPOINT : 0x0 WAIT_HINT : 0x0 
+--- Enable-PnpDevice ---
+enable ok
+--- device after enable ---
+Error | SCSIAdapter | Problem=CM_PROB_NEED_RESTART
+sc vhdmp:  SERVICE_NAME: vhdmp TYPE : 1 KERNEL_DRIVER STATE : 1 STOPPED WIN32_EXIT_CODE : 31 (0x1f) SERVICE_EXIT_CODE : 0 (0x0) CHECKPOINT : 0x0 WAIT_HINT : 0x0 
+--- virtdisk_test.py ---
+virtdisk_test exit=
+CreateVirtualDisk(v1,max=4G)       rc=-1069940716 (0xc03a0014)
+OpenVirtualDisk(v1,access=0)       rc=2 (0x00000002)
+  no file: [WinError 2] Не удается найти указанный файл: 'E:\\wsl\\vdtest\\t.vhdx'

@@ -1,0 +1,3 @@
+CreateVirtualDisk(v1,max=4G)       rc=-1069940716 (0xc03a0014)
+OpenVirtualDisk(v1,access=0)       rc=2 (0x00000002)
+  no file: [WinError 2] Не удается найти указанный файл: 'E:\\wsl\\vdtest\\t.vhdx'

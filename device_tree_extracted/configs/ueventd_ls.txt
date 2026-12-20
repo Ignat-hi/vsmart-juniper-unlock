@@ -1,0 +1,8 @@
+ls: /odm/ueventd.rc: No such file or directory
+ls: /vendor/etc/ueventd.rc: No such file or directory
+ls: /system/etc/ueventd.rc: No such file or directory
+ls: /vendor/etc/ueventd.qcom.rc: No such file or directory
+ls: /system/etc/ueventd.rc: No such file or directory
+-rw-r--r-- 1 root root  2608 2009-01-01 06:00 /ueventd.rc
+-rw-r--r-- 1 root root 21287 2009-01-01 06:00 /vendor/ueventd.rc
+/vendor/ueventd.rc

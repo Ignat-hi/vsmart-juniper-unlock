@@ -1,0 +1,9 @@
+CreateFile OK handle=0x1b4
+notify(*in=1) ok=1 err=0 (0x00000000) ret=0 t=0.00s
+notify(*in=0) ok=0 err=87 (0x00000057) ret=0 t=0.00s
+query(tiny 8B) ok=0 err=122 (0x0000007a) ret=0 t=0.00s
+query(version=3) ok=0 err=1056 (0x00000420) ret=0 t=0.00s
+query(valid dev=1,ver=2) ok=0 err=1056 (0x00000420) ret=0 t=0.00s data=
+query(valid dev=2,ver=2) ok=0 err=1056 (0x00000420) ret=0 t=0.00s data=
+query(valid dev=3,ver=2) ok=0 err=1056 (0x00000420) ret=0 t=0.00s data=
+query(valid dev=4,ver=2) ok=0 err=1056 (0x00000420) ret=0 t=0.00s data=

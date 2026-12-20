@@ -1,0 +1,27 @@
+# TWRP partition table for Vsmart Joy 4 (juniper) — A-only, no slotselect.
+# Mirrors refs/twrp_build_plan.md §2 verbatim (validated trinket/laurel_sprout
+# twrp-14.1 layout). TWRP reads /etc/twrp.flags (= /system/etc/twrp.flags in
+# the recovery ramdisk) together with /system/etc/recovery.fstab.
+#
+# Open items from the plan (confirm on-device):
+#  - SD node: /dev/block/mmcblk0p1 (assumes sdhci card is the first mmcblk;
+#    stock fstab uses voldmanaged on 4784000.sdhci mmc_host*)
+#  - OTG block letter: UFS uses sda..sdf, so first USB disk is expected to be sdg
+
+/boot          emmc  /dev/block/bootdevice/by-name/boot       flags=display="Boot";backup=1;flashimg=1
+/recovery      emmc  /dev/block/bootdevice/by-name/recovery   flags=display="Recovery";backup=1;flashimg=1
+/dtbo          emmc  /dev/block/bootdevice/by-name/dtbo       flags=display="Dtbo";backup=1;flashimg=1
+/vbmeta        emmc  /dev/block/bootdevice/by-name/vbmeta     flags=display="VBMeta";backup=1;flashimg=1
+/system        ext4  /dev/block/bootdevice/by-name/system     flags=display="System";backup=1;wipeingui;flashimg=1
+/vendor        ext4  /dev/block/bootdevice/by-name/vendor     flags=display="Vendor";backup=1;wipeingui;flashimg=1
+/product       ext4  /dev/block/bootdevice/by-name/product    flags=display="Product";backup=1;wipeingui;flashimg=1
+/csc           ext4  /dev/block/bootdevice/by-name/csc        flags=display="CSC";backup=1;wipeingui;flashimg=1
+/metadata      ext4  /dev/block/bootdevice/by-name/metadata   flags=wrappedkey;wipeingui
+/data          f2fs  /dev/block/bootdevice/by-name/userdata   flags=fileencryption=ice;wrappedkey;display="Data"
+/cache         ext4  /dev/block/bootdevice/by-name/cache      flags=display="Cache";backup=1;wipeingui
+/persist       ext4  /dev/block/bootdevice/by-name/persist    flags=display="Persist";backup=1
+/misc          emmc  /dev/block/bootdevice/by-name/misc
+/modem         emmc  /dev/block/bootdevice/by-name/modem      flags=display="Modem";backup=1;flashimg=1
+/bluetooth     emmc  /dev/block/bootdevice/by-name/bluetooth  flags=display="Bluetooth";backup=1;flashimg=1
+/sdcard1       auto  /dev/block/mmcblk0p1                     flags=display="MicroSD";storage;wipeingui;removable
+/usb-otg       auto  /dev/block/sdg1 /dev/block/sdg           flags=removable;storage;display="USB OTG"

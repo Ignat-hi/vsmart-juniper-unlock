@@ -1,0 +1,208 @@
+04_wsl_state report
+timestamp: 2026-12-20 03:45:25 (local)
+IsAdmin: True
+whoami: DESKTOP-3S2KROU\Ignat
+OS: Microsoft Windows 11 IoT Enterprise | Version 10.0.26200 | Build 26200
+LastBootUpTime: 12/20/2026 02:28:59
+
+=== 1. Windows optional features (Get-WindowsOptionalFeature -Online, one call per feature) ===
+Microsoft-Windows-Subsystem-Linux | State=Enabled | RestartNeeded=False | FeatureName=Microsoft-Windows-Subsystem-Linux
+VirtualMachinePlatform | State=Enabled | RestartNeeded=False | FeatureName=VirtualMachinePlatform
+HypervisorPlatform | State=Disabled | RestartNeeded=False | FeatureName=HypervisorPlatform
+Microsoft-Hyper-V-All | State=Disabled | RestartNeeded=False | FeatureName=Microsoft-Hyper-V-All
+Microsoft-Hyper-V-Hypervisor | State=Disabled | RestartNeeded=False | FeatureName=Microsoft-Hyper-V-Hypervisor
+
+=== 2. Services ===
+WslService | Status=Running | StartType=Automatic
+LxssManager | NOT FOUND
+hns | Status=Running | StartType=Manual
+vmcompute | Status=Stopped | StartType=Manual
+storvsp | Status=Running | StartType=Manual
+vhdmp | Status=Running | StartType=Manual
+vdrvroot | Status=Running | StartType=Manual
+
+--- sc qc WslService ---
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: WslService
+        TYPE               : 10  WIN32_OWN_PROCESS 
+        START_TYPE         : 2   AUTO_START
+        ERROR_CONTROL      : 1   NORMAL
+        BINARY_PATH_NAME   : "C:\Program Files\WSL\wslservice.exe"
+        LOAD_ORDER_GROUP   : 
+        TAG                : 0
+        DISPLAY_NAME       : WSL Service
+        DEPENDENCIES       : 
+        SERVICE_START_NAME : LocalSystem
+
+--- sc query vhdmp ---
+SERVICE_NAME: vhdmp 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+--- sc query vdrvroot ---
+SERVICE_NAME: vdrvroot 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+=== 3. wsl.exe output (cmd /c redirect to raw file, decoded UTF-16LE; falls back to UTF-8/Default if garbled) ===
+PATH wsl.exe resolution (Get-Command -All):
+  Application | C:\WINDOWS\system32\wsl.exe | Version=10.0.26100.9818
+  Application | C:\Program Files\WSL\wsl.exe | Version=5.0.1.1
+  Application | C:\Users\Ignat\AppData\Local\Microsoft\WindowsApps\wsl.exe | Version=0.0.0.0
+where.exe wsl.exe: C:\Windows\System32\wsl.exe ; C:\Program Files\WSL\wsl.exe ; C:\Users\Ignat\AppData\Local\Microsoft\WindowsApps\wsl.exe
+
+--- wsl.exe --version ---
+cmd line: cmd.exe /c wsl.exe --version > "C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_version.bin" 2>&1
+exit: 0 (0x00000000)
+raw file: C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_version.bin | bytes=426 | encoding=UTF-16LE | first16=12 04 35 04 40 04 41 04 38 04 4f 04 20 00 57 00
+decoded:
+Версия WSL: 3.0.5.0
+Версия ядра: 6.18.58.1-1
+Версия WSLg: 1.0.79
+Версия MSRDC: 1.2.7391
+Версия Direct3D: 1.611.1-81528511
+Версия DXCore: 10.0.26100.1-240331-1435.ge-release
+Версия Windows: 10.0.26200.10075
+
+--- wsl.exe --status ---
+cmd line: cmd.exe /c wsl.exe --status > "C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_status.bin" 2>&1
+exit: 0 (0x00000000)
+raw file: C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_status.bin | bytes=122 | encoding=UTF-16LE | first16=14 04 38 04 41 04 42 04 40 04 38 04 31 04 43 04
+decoded:
+Дистрибутив по умолчанию: wsl1probe
+Версия по умолчанию: 2
+
+--- wsl.exe -l -v ---
+cmd line: cmd.exe /c wsl.exe -l -v > "C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_list_before.bin" 2>&1
+exit: 0 (0x00000000)
+raw file: C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_list_before.bin | bytes=148 | encoding=UTF-16LE | first16=20 00 20 00 4e 00 41 00 4d 00 45 00 20 00 20 00
+decoded:
+  NAME         STATE           VERSION
+* wsl1probe    Stopped         1
+
+--- Lxss registry HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss (before import) ---
+root prop: DefaultDistribution={1517359f-8528-4720-97fd-448d4418738e}
+Key={1517359f-8528-4720-97fd-448d4418738e} | DistributionName=wsl1probe | Version=2 | BasePath=E:\wsl\wsl1probe | Flags=7 | DefaultUid=0 | VhdFileName=ext4.vhdx | Modern=1 | Flavor=ubuntu | OsVersion=22.04 | State=1
+
+=== 4. E:\wsl, E:\wsl\rootfs, Get-PSDrive E ===
+
+--- Get-ChildItem -Force "E:\wsl" ---
+d-----     2026-12-18 01:02:02           <DIR> rootfs
+d-----     2026-12-20 03:44:47           <DIR> wsl1probe
+
+--- Get-ChildItem -Force "E:\wsl\rootfs" ---
+-a----     2026-12-18 01:03:10       341130963 ubuntu-jammy-wsl-amd64-ubuntu22.04lts.rootfs.tar.gz
+
+--- Get-PSDrive -Name E ---
+Name=E | Root=E:\ | Used=372655251456 (347.06 GB) | Free=107325165568 (99.95 GB)
+
+=== 5. WSL2 import retry ===
+install dir E:\wsl\Ubuntu2204 exists before: False
+rootfs tarball exists: True
+created install dir
+
+--- wsl.exe --import Ubuntu2204 E:\wsl\Ubuntu2204 E:\wsl\rootfs\ubuntu-jammy-wsl-amd64-ubuntu22.04lts.rootfs.tar.gz --version 2 ---
+cmd line: cmd.exe /c wsl.exe --import Ubuntu2204 E:\wsl\Ubuntu2204 E:\wsl\rootfs\ubuntu-jammy-wsl-amd64-ubuntu22.04lts.rootfs.tar.gz --version 2 > "C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_import.bin" 2>&1
+exit: -1 (0xFFFFFFFF)
+raw file: C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_import.bin | bytes=720 | encoding=UTF-16LE | first16=1d 04 35 04 20 00 43 04 34 04 30 04 3b 04 3e 04
+decoded:
+Не удалось создать диск "E:\wsl\Ubuntu2204\ext4.vhdx": Не найден поставщик поддержки виртуального диска для указанного файла. 
+Код ошибки: Wsl/Service/RegisterDistro/ERROR_VIRTDISK_PROVIDER_NOT_FOUND
+Если эта ошибка была непредвиденной, попробуйте найти существующие проблемы или сообщить о новой проблеме по адресу https://github.com/microsoft/WSL/issues.
+IMPORT_RESULT: timedOut=False exit=-1
+
+--- wsl -l -v after import ---
+
+--- wsl.exe -l -v ---
+cmd line: cmd.exe /c wsl.exe -l -v > "C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_list_after.bin" 2>&1
+exit: 0 (0x00000000)
+raw file: C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\04_raw_list_after.bin | bytes=148 | encoding=UTF-16LE | first16=20 00 20 00 4e 00 41 00 4d 00 45 00 20 00 20 00
+decoded:
+  NAME         STATE           VERSION
+* wsl1probe    Stopped         1
+
+--- Get-ChildItem -Force "E:\wsl\Ubuntu2204" ---
+(missing)
+
+--- Lxss registry HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss (after import) ---
+root prop: DefaultDistribution={1517359f-8528-4720-97fd-448d4418738e}
+Key={1517359f-8528-4720-97fd-448d4418738e} | DistributionName=wsl1probe | Version=2 | BasePath=E:\wsl\wsl1probe | Flags=7 | DefaultUid=0 | VhdFileName=ext4.vhdx | Modern=1 | Flavor=ubuntu | OsVersion=22.04 | State=1
+
+=== 6. .wslconfig, WindowsApps wsl*, Appx package ===
+USERPROFILE=C:\Users\Ignat
+LOCALAPPDATA=C:\Users\Ignat\AppData\Local
+path .wslconfig=C:\Users\Ignat\.wslconfig exists=False
+
+--- WindowsApps wsl* ---
+Name=wsl.exe | Length=0 | LastWriteTime=2026-12-18 00:51:56 | Attributes=Archive, ReparsePoint | LinkType= | Target=
+Name=wslconfig.exe | Length=0 | LastWriteTime=2026-12-18 00:51:56 | Attributes=Archive, ReparsePoint | LinkType= | Target=
+
+--- C:\Windows\System32\wsl.exe ---
+Length=274432 | LastWriteTime=2026-10-29 16:13:00 | FileVersion=10.0.26100.8737 (WinBuild.160101.0800) | ProductVersion=10.0.26100.8737
+
+--- C:\Program Files\WSL (top level) ---
+d-----     2026-12-18 00:51:52        <DIR> da-DK
+d-----     2026-12-18 00:51:52        <DIR> de-DE
+d-----     2026-12-18 00:51:52        <DIR> en-gb
+d-----     2026-12-18 00:51:52        <DIR> en-US
+d-----     2026-12-18 00:51:52        <DIR> es-ES
+d-----     2026-12-18 00:51:52        <DIR> fi-FI
+d-----     2026-12-18 00:51:52        <DIR> fr-FR
+d-----     2026-12-18 00:51:52        <DIR> it-IT
+d-----     2026-12-18 00:51:52        <DIR> ja-JP
+d-----     2026-12-18 00:51:52        <DIR> lib
+d-----     2026-12-18 00:51:52        <DIR> nb-NO
+d-----     2026-12-18 00:51:52        <DIR> nl-NL
+d-----     2026-12-18 00:51:52        <DIR> pl-PL
+d-----     2026-12-18 00:51:52        <DIR> pt-BR
+d-----     2026-12-18 00:51:52        <DIR> ru-RU
+d-----     2026-12-18 00:51:52        <DIR> sv-SE
+d-----     2026-12-18 00:51:53        <DIR> tools
+d-----     2026-12-18 00:51:55        <DIR> wslsettings
+d-----     2026-12-18 00:51:55        <DIR> zh-CN
+d-----     2026-12-18 00:51:55        <DIR> zh-TW
+-a----     2026-10-29 22:30:06      9166152 container.exe
+-a----     2026-10-29 22:30:42      5364040 libwsl.dll
+-a----     2024-11-19 10:41:26      1555504 msal.wsl.proxy.exe
+-a----     2026-09-03 01:15:56      3538232 msrdc.exe
+-a----     2026-10-29 22:12:32       137730 NOTICE.txt
+-a----     2026-09-03 01:15:56     13846880 rdclientax.dll
+-a----     2026-09-03 01:15:56      5808952 rdpnanoTransport.dll
+-a----     2026-09-03 01:15:56       250168 RdpWinStlHelper.dll
+-a----     2026-06-25 17:46:30    758039040 system.vhd
+-a----     2026-10-29 22:30:42      5401928 wsl.exe
+-a----     2026-10-29 22:30:06      9166152 wslc.exe
+-a----     2026-10-29 22:30:18      7831880 wslcsession.exe
+-a----     2026-10-29 22:30:18        71536 wsldeps.dll
+-a----     2026-10-28 05:01:42      1797448 wsldevicehost.dll
+-a----     2026-10-29 22:30:30       124784 wsldevicehostproxystub.dll
+-a----     2026-10-29 22:30:18       225648 WSLDVCPlugin.dll
+-a----     2026-10-29 22:30:18      5401928 wslg.exe
+-a----     2026-06-25 17:45:56          190 wslg.rdp
+-a----     2026-06-25 17:45:56          125 wslg_desktop.rdp
+-a----     2026-10-29 22:30:30      5454152 wslhost.exe
+-a----     2026-10-29 22:30:18      5454664 wslrelay.exe
+-a----     2026-10-29 22:30:42      7578952 wslservice.exe
+-a----     2026-10-29 22:30:18       184648 wslserviceproxystub.dll
+ProgramFiles wsl.exe: Length=5401928 | LastWriteTime=2026-10-29 22:30:42 | FileVersion=3.0.5.0 | ProductVersion=3.0.5.0
+
+--- Get-AppxPackage -Name *WindowsSubsystemForLinux* ---
+Name=MicrosoftCorporationII.WindowsSubsystemForLinux | Version=3.0.5.0 | Status=Ok | Architecture=X64
+  InstallLocation=C:\Program Files\WindowsApps\MicrosoftCorporationII.WindowsSubsystemForLinux_3.0.5.0_x64__8wekyb3d8bbwe
+  Publisher=CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US | PackageFullName=MicrosoftCorporationII.WindowsSubsystemForLinux_3.0.5.0_x64__8wekyb3d8bbwe
+
+--- Get-AppxPackage -AllUsers -Name *WindowsSubsystemForLinux* ---
+Name=MicrosoftCorporationII.WindowsSubsystemForLinux | Version=3.0.5.0 | Status=Ok | InstallLocation=C:\Program Files\WindowsApps\MicrosoftCorporationII.WindowsSubsystemForLinux_3.0.5.0_x64__8wekyb3d8bbwe | users=S-1-5-21-983079686-3406571867-1110736373-1001:Installed
+
+=== DONE 2026-12-20 03:45:32 ===

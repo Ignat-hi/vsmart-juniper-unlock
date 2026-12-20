@@ -1,0 +1,125 @@
+# Vsmart Joy 4 (`juniper`) — temporary root, TWRP device tree & bootloader-unlock research
+
+Independent, own-device research into the **Vsmart Joy 4** (`juniper`, Qualcomm Snapdragon 665 /
+SM6125 "trinket", Android 10 / VOS 3, build `V441E_RUS_U_A5_201208`, A-only, UFS, dynamic
+partitions, FBE). The repository is a snapshot of the working tree: docs, reports, sources,
+scripts, the TWRP 12.1 device tree and reverse-engineering notes.
+
+> Research snapshot — 2026-12-20. Some round-1 files (`NEXT_STEPS.md`,
+> `POST_REBOOT_RUNBOOK.md`, `wsl_*.ps1`, `admin_*.ps1`, `vdrvroot_*.py`, …) are historical
+> notes from a superseded WSL1/vdrvroot detour. Authoritative current state:
+> [`debug_state.md`](debug_state.md) and the round-2 reports in [`agents_out/`](agents_out/)
+> (start with [`agents_out/r2_50_integration_digest.md`](agents_out/r2_50_integration_digest.md)).
+
+## Status (honest)
+
+| Area | State |
+|---|---|
+| **Temporary root v3** | **Works** on the device (verified 2026-12-20, boot_id `df7201fe-…`; re-established later the same day, daemon PID 15323, socket `juniper_rootd`). KGSL UAF → `task_struct` reclaim → PTE alias window → in-place cred patch (keeps the fscrypt session keyring) → forked root daemon; SELinux permissive; `su -c` client. **RAM-only** (lost on phone reboot, safe to re-run). Binaries are not committed. See [`root/exploit/TEMP_ROOT_v3_NOTES.md`](root/exploit/TEMP_ROOT_v3_NOTES.md), [`agents_out/r2_40_phone_reroot.md`](agents_out/r2_40_phone_reroot.md). |
+| **TWRP 12.1 device tree** | **Complete source tree** in [`device_tree_juniper/`](device_tree_juniper/): `verify_device_tree.py` 52/52 PASS offline, 49 files / 13 MB including stock prebuilts and Qualcomm decrypt blobs. Build in WSL2 Debian (`wsl_twrp_build.sh`) was still in progress at snapshot time; no TWRP image has been built and booted yet. Audit notes/fixes: [`agents_out/18_dt_verify.md`](agents_out/18_dt_verify.md), [`agents_out/20_twrp_verify_audit.md`](agents_out/20_twrp_verify_audit.md), [`agents_out/21_twrp_research.md`](agents_out/21_twrp_research.md). |
+| **Bootloader unlock** | **Research only — not solved.** Static RE of ABL shows fastboot has no unauthenticated unlock command, and a real heap overflow: a 16 MiB bulk-OUT into the 1 MiB RX buffer (N = 0x100000 + L; CVE-2021-1931 bug class). Address-free calibration oracles A/B/C are designed, plus a persistence route through `oem off-mode-charge` / charger-screen (`devinfo`). The endgame (writing the unlock byte with magic intact) is **not solved statically**; no live overflow shots or flash writes were run. See [`root/abl_dec/agent_exploit_design.md`](root/abl_dec/agent_exploit_design.md). |
+| **Pre-unlock backups** | 23 partition files captured and SHA256-verified (`refs/backup/`, **not in this repo** — personal partitions with IMEI/serial). |
+| **Kernel / XBL / QSEE RE** | Notes and decompiled excerpts in `root/abl_dec/`, `root/xbl_dec/`, `root/qsee/`, `root/ksrc/`. Kernel dumps and IDA databases are not included; no kernel source tree exists locally (only the running config `config.gz` and header excerpts). |
+
+## Repository map
+
+```
+README.md, LICENSE, .gitignore
+AGENTS.md, debug_state.md          agent session brief + project ledger (done / falsified / open)
+NEXT_STEPS.md, POST_REBOOT_RUNBOOK.md   round-1 planning notes (partly historical)
+device_tree_juniper/               TWRP 3.7.1_12 (twrp-12.1, Android 12.1) device tree
+  BoardConfig.mk, *.mk, recovery.fstab, twrp.flags, recovery/root/ (init rc, fstab, flags, decrypt blobs)
+  prebuilt/Image.gz, dtbo.img, dtb/00..08.dtb   stock prebuilts (see README_BUILD.md for provenance/hashes)
+  verify_device_tree.py            52-check offline verifier;  README_BUILD.md  build instructions
+device_tree_extracted/             live-phone survey: fstabs, init rc, partition table, hardware, build.prop
+root/exploit/                      temp root v3 source (vsmart_kgsl_root_v3.c), notes, cred refcount analysis, reviews
+root/abl_dec/                      ABL RE notes, decompiled excerpts, unlock exploit design + oracles
+root/xbl_dec/                      XBL / boot-path RE notes and disassembly
+root/qsee/                         QSEE / TrustZone research notes and kernel excerpts
+root/ksrc/                         kernel header excerpts used by the exploit (partial; see 22_ksrc.md)
+root/tools/                        tracked scripts only: fastboot_rawusb.py (+ tests), build_overflow_payload.py,
+                                   backup_pre_unlock.sh, README_pre_unlock_backup.md (zig/venv are ignored)
+refs/                              research notes: stock_recovery_notes.md, twrp_build_plan.md, web_research_juniper.md
+agents_out/                        agent reports: round 1 (NN_*.md), round 2 (r2_*.md), verification logs/scripts
+research_edl.md, research_web.md   early EDL and web-research briefs
+verify_twrp_image.py, wsl_twrp_build.sh, wsl_*.ps1/sh   TWRP build/verify scripts (see digest for stale ones)
+```
+
+## Key tools
+
+**Temporary root v3** — source [`root/exploit/vsmart_kgsl_root_v3.c`](root/exploit/vsmart_kgsl_root_v3.c)
+(identical to `vsmart_kgsl_root.c`), aarch64 static build with zig 0.14.1:
+
+```sh
+zig cc -target aarch64-linux-musl -static -O2 -g -Wall -Wextra -o juniper_root_v3 vsmart_kgsl_root.c -lpthread
+adb push juniper_root_v3 /data/local/tmp/juniper_root
+adb shell 'cd /data/local/tmp && ./juniper_root'          # exploit; if "Reclaim incomplete: task=0x0", reboot and retry
+adb shell '/data/local/tmp/juniper_root su -c "id; getenforce"'
+```
+
+`juniper_root su -c 'cmd'`, `su cmd arg …`, `su --hex <hex>`; idempotent re-run prints
+`ROOT_DAEMON_ALREADY_RUNNING`. RAM-only; daemon listens on abstract unix socket `juniper_rootd`.
+
+**TWRP device tree** — verify offline, then build per [`device_tree_juniper/README_BUILD.md`](device_tree_juniper/README_BUILD.md):
+
+```sh
+python -I device_tree_juniper/verify_device_tree.py      # 52 checks -> PASS
+bash wsl_twrp_build.sh                                    # WSL2 Debian build driver (workdir/logs configurable)
+python -I verify_twrp_image.py <recovery.img>             # post-build check — read its audit first (agents_out/20_*.md)
+```
+
+**Raw-USB fastboot research tool** — [`root/tools/fastboot_rawusb.py`](root/tools/fastboot_rawusb.py)
+(903 lines, 76 offline unit tests in `test_fastboot_rawusb.py`; WinUSB/libusbK binding needed).
+Implements the fastboot-over-USB transport and the experimental bulk-OUT overflow shot; the
+`overflow` subcommand is gated behind `--i-understand-risk`. **Use `--fill 0`** and read
+[`agents_out/14_fastboot_tool.md`](agents_out/14_fastboot_tool.md) and
+[`root/abl_dec/agent_exploit_design.md`](root/abl_dec/agent_exploit_design.md) before running
+it. Only for the device you own.
+
+**Pre-unlock backup** — [`root/tools/backup_pre_unlock.sh`](root/tools/backup_pre_unlock.sh)
+(pulls recovery/boot/dtbo/vbmeta/misc/persist/metadata/modemst/fsg/fsc/oeminfo/frp/devinfo and
+writes `SHA256SUMS.txt`; its output is personal and ignored by git).
+
+## What is not in this repository
+
+Ignored via [`.gitignore`](.gitignore): stock firmware images and OTA packages (`root/firmware/`),
+kernel dumps (`root/dump/`), the zig toolchain/venv (`root/tools/zig*`, `rawusb_venv`), phone
+partition dumps and vendor blobs (`root/device/` — includes persist/frp/oeminfo/misc/devinfo/abl),
+pre-unlock partition backups (`refs/backup/`), third-party clones (`refs/Root-My-Galaxy*`,
+`root/OnePlus7P_4.14_Jailbreak`, `root/Pixel4XL_GPU_TempRoot`, `root/CVE-2023-33107`), extracted app
+analysis (`settings_x/`, `apps/`, `scratch_audit/`, `uistates/`), scrape/vdrv scratch
+(`root/lofi/`, `_web_vdrvroot_scratch/`), agent build scratch (`agents_out/{wdf_repo,wdf_src,_ref16_scratch}`),
+IDA databases (`*.i64`, `*.idb`, `*.id0`, `*.id1`, `*.nam`, `*.til`), binary artifacts
+(`*.bin`, `*.img`, `*.raw`, `*.elf`, `*.exe`, `*.zip`, `*.apk`, `juniper_root*`, `qsee_test`, …),
+logs (`*.log`), raw getprop dumps (`device_tree_extracted/props/getprop_*.txt`, which contain a
+per-device secret and factory serials) and personal phone screenshots (`screen*.png`).
+
+The only tracked `.img` is `device_tree_juniper/prebuilt/dtbo.img` (118 KB trimmed dtbo, required
+by the device-tree verifier); its provenance and the hashes of all prebuilts/blobs are documented in
+`device_tree_juniper/README_BUILD.md` and embedded in `verify_device_tree.py`.
+
+## Related third-party projects (cloned locally for study, not redistributed here)
+
+- [HyperRamzey/Root-My-Galaxy](https://github.com/HyperRamzey/Root-My-Galaxy) and
+  [HyperRamzey/Root-My-Galaxy-Payloads](https://github.com/HyperRamzey/Root-My-Galaxy-Payloads) —
+  reviewed for portable reliability ideas (`agents_out/11_rmg_repos.md`, `12_root_review.md`).
+- [Octobersama/OnePlus7P_4.14_Jailbreak](https://github.com/Octobersama/OnePlus7P_4.14_Jailbreak),
+  [TaTrap/Pixel4XL_GPU_TempRoot](https://github.com/TaTrap/Pixel4XL_GPU_TempRoot),
+  [keto0422/CVE-2023-33107](https://github.com/keto0422/CVE-2023-33107) — KGSL UAF / temp-root references.
+- TWRP: `platform_manifest_twrp_aosp` (`twrp-12.1`), `device/qcom/twrp-common`.
+
+## Legal / ethical note
+
+- This is independent interoperability and repair research on a Vsmart Joy 4 owned by the author.
+  It targets no other device or person; do not use the exploit code on hardware you do not own or
+  have permission to test.
+- Everything is provided **as is**, without warranty of any kind. Bootloader/root experiments can
+  brick, wipe or void warranty of a device. Use at your own risk; keep verified backups.
+- **Not included** in this repository: stock firmware images, OTA packages, kernel/partition dumps,
+  device backups (`root/device/`, `refs/backup/`), IDA databases, and raw **decompiled vendor
+  blobs**. The reverse-engineering notes contain decompiled/disassembled C excerpts of the
+  author's own device firmware for study; all vendor code remains the property of its owners.
+- The TWRP device tree ships the minimal stock prebuilts and Qualcomm/VinSmart decrypt libraries
+  needed to build and verify it (provenance in `README_BUILD.md`); they remain the property of
+  their respective owners and are included only for interoperability with the author's device.
+- MIT licensed for the author's own work — see [`LICENSE`](LICENSE).

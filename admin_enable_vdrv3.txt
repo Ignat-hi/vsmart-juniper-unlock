@@ -1,0 +1,119 @@
+﻿--- sc qc vhdmp ---
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: vhdmp
+        TYPE               : 1  KERNEL_DRIVER 
+        START_TYPE         : 3   DEMAND_START
+        ERROR_CONTROL      : 1   NORMAL
+        BINARY_PATH_NAME   : \SystemRoot\System32\drivers\vhdmp.sys
+        LOAD_ORDER_GROUP   : SCSI miniport
+        TAG                : 34
+        DISPLAY_NAME       : vhdmp
+        DEPENDENCIES       : 
+        SERVICE_START_NAME :
+--- sc qc vdrvroot ---
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: vdrvroot
+        TYPE               : 1  KERNEL_DRIVER 
+        START_TYPE         : 3   DEMAND_START
+        ERROR_CONTROL      : 3   CRITICAL
+        BINARY_PATH_NAME   : \SystemRoot\System32\drivers\vdrvroot.sys
+        LOAD_ORDER_GROUP   : Boot Bus Extender
+        TAG                : 4
+        DISPLAY_NAME       : ????????????? ??????????? ?????? (??????????)
+        DEPENDENCIES       : 
+        SERVICE_START_NAME :
+--- vdrvroot device properties ---
+DEVPKEY_Device_Children = 
+DEVPKEY_Device_Service = vdrvroot
+DEVPKEY_Device_DriverVersion = 10.0.26100.1591
+DEVPKEY_Device_DriverInfPath = vdrvroot.inf
+DEVPKEY_Device_ProblemCode = 0
+DEVPKEY_Device_ConfigFlags = 0
+--- VDRVROOT operational log (last 20) ---
+log error: No events were found that match the specified selection criteria.
+--- VHDMP operational log (last 20) ---
+log error: There is not an event log on the localhost computer that matches "Microsoft-Windows-VHDMP/Operational".
+--- class key filters {4d36e97d-e325-11ce-bfc1-08002be10318} ---
+UpperFilters : 
+LowerFilters :
+--- vdrvroot driver key 0048 ---
+
+
+--- class 4d36e97d subkeys ---
+0000, 0001, 0002, 0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016, 0017, 0018, 0019, 0020, 0021, 0022, 0023, 0024, 0025, 0026, 0027, 0028, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038, 0039, 0040, 0041, 0042, 0043, 0044, 0045, 0046, 0047, 0048, 0049, 0050, 0051, 0052, 0053, 0054, 0055, 0056, 0057, 0058, 0059, 0060, 0061, 0062, 0063, 0064, 0065
+--- vdrvroot class key ---
+DriverDesc       : Microsoft Virtual Drive Enumerator
+ProviderName     : Microsoft
+DriverDateData   : {0, 128, 140, 163...}
+DriverDate       : 6-21-2006
+DriverVersion    : 10.0.26100.1591
+InfPath          : vdrvroot.inf
+InfSection       : VDRVROOT
+MatchingDeviceId : ROOT\vdrvroot
+PSPath           : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControl
+                   Set\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0048
+PSParentPath     : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControl
+                   Set\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}
+PSChildName      : 0048
+PSDrive          : HKLM
+PSProvider       : Microsoft.PowerShell.Core\Registry
+--- setupapi.dev.log tail matching vdrvroot/vhd (last 12 lines) ---
+sto: {Unstage Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:47:08.427
+     sto:      {Core Driver Package Delete: vhdmp.inf_amd64_fa1eced90c759b09} 16:47:08.428
+     idb:           {Unregister Driver Package: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09\vhdmp.inf} 16:47:08.428
+     idb:                Unregistered driver package 'vhdmp.inf_amd64_fa1eced90c759b09' from 'vhdmp.inf'.
+     idb:                Deleted driver package object 'vhdmp.inf_amd64_fa1eced90c759b09' from SYSTEM database node.
+     idb:                Driver packages registered to 'vhdmp.inf':
+     idb:                     vhdmp.inf_amd64_b8aaefd6be99c41d
+     cpy:           {Delete Directory: C:\WINDOWS\System32\DriverStore\FileRepository\vhdmp.inf_amd64_fa1eced90c759b09} 16:47:08.429
+     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+     ump: Device 'ROOT\vdrvroot\0000' has problem. Code = 22, Status = 0x00000000.
+=== action: stop vhdmp, restart vdrvroot device, start vhdmp ===
+[SC] ControlService FAILED 1052:
+
+The requested control is not valid for this service.
+Microsoft PnP Utility
+
+Restarting device:         ROOT\vdrvroot\0000
+Device restarted successfully.
+[SC] StartService FAILED 1056:
+
+An instance of the service is already running.
+--- after: PnP VDRVROOT/VHD devices ---
+Status Present Class  FriendlyName                       InstanceId              Problem
+------ ------- -----  ------------                       ----------              -------
+OK        True System Microsoft Virtual Drive Enumerator ROOT\VDRVROOT\0000 CM_PROB_NONE
+--- after: Enum keys ---
+ACPI_HAL, BasicDisplay, BasicRender, CAMERA, CompositeBus, HIDCLASS, hvservice, KDNIC, MEDIA, mssmbios, NdisVirtualBus, NET, PAWNIO, RDPBUS, SPACEDESK_ANDROID_CONTROL, SPACEDESK_VIRTUAL_BUS, spaceport, SteamStreamingMicrophone, SteamStreamingSpeakers, storvsp, SYSTEM, UMBUS, UNNAMED_DEVICE, vdrvroot, VID, VMBus, VMWARE, VMWVMCIHOSTDEV, volmgr, VPCIVSP
+0000
+--- after: vhdmp Enum ---
+no vhdmp Enum key
+--- after: diskpart probe ---
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: DESKTOP-3S2KROU
+
+DISKPART> 
+DiskPart has encountered an error: A virtual disk support provider for the specified file was not found.
+See the System Event Log for more information.
+
+DISKPART> 
+DiskPart has encountered an error: The system cannot find the file specified.
+See the System Event Log for more information.
+
+There is no virtual disk selected.
+
+DISKPART> 
+There is no virtual disk selected.
+Please select a virtual disk and try again.
+
+DISKPART> 
+Leaving DiskPart...
+
+probe exists: False

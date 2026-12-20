@@ -1,0 +1,294 @@
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: V <init>(Landroid/content/Context;,Landroid/app/Activity;,Lcom/android/settings/development/DevelopmentSettingsDashboardFragment;)  (access=0x10001, code_off=0x2e2fc4) =====
+  regs=6 ins=4 outs=3
+  0000: 2070 invoke-direct        {v2, v3}, Lcom/android/settingslib/development/DeveloperOptionsPreferenceController;-><init>(Landroid/content/Context;)V
+  0003: 0063 sget-boolean         v0, Landroid/os/Build;->IS_EMULATOR:Z
+  0005: 0112 const/4              v1, #0
+  0006: 0038 if-eqz               v0, -> L000f
+  0008: 0063 sget-boolean         v0, Landroid/os/Build;->IS_ENG:Z
+  000a: 0038 if-eqz               v0, -> L000f
+  000c: 215b iput-object          v1, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mOemLockManager:Landroid/service/oemlock/OemLockManager;
+  000e: 0b28 goto                 -> L0019
+  000f: 001a const-string         v0, "oem_lock"
+  0011: 206e invoke-virtual       {v3, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+  0014: 000c move-result-object   v0
+  0015: 001f check-cast           v0, Landroid/service/oemlock/OemLockManager;
+  0017: 205b iput-object          v0, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mOemLockManager:Landroid/service/oemlock/OemLockManager;
+  0019: 001a const-string         v0, "user"
+  001b: 206e invoke-virtual       {v3, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+  001e: 000c move-result-object   v0
+  001f: 001f check-cast           v0, Landroid/os/UserManager;
+  0021: 205b iput-object          v0, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mUserManager:Landroid/os/UserManager;
+  0023: 001a const-string         v0, "phone"
+  0025: 206e invoke-virtual       {v3, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+  0028: 030c move-result-object   v3
+  0029: 031f check-cast           v3, Landroid/telephony/TelephonyManager;
+  002b: 235b iput-object          v3, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mTelephonyManager:Landroid/telephony/TelephonyManager;
+  002d: 255b iput-object          v5, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mFragment:Lcom/android/settings/development/DevelopmentSettingsDashboardFragment;
+  002f: 0439 if-nez               v4, -> L0039
+  0031: 2354 iget-object          v3, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mFragment:Lcom/android/settings/development/DevelopmentSettingsDashboardFragment;
+  0033: 0338 if-eqz               v3, -> L0036
+  0035: 0428 goto                 -> L0039
+  0036: 215b iput-object          v1, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mChooseLockSettingsHelper:Lcom/android/settings/password/ChooseLockSettingsHelper;
+  0038: 0a28 goto                 -> L0042
+  0039: 0322 new-instance         v3, Lcom/android/settings/password/ChooseLockSettingsHelper;
+  003b: 2554 iget-object          v5, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mFragment:Lcom/android/settings/development/DevelopmentSettingsDashboardFragment;
+  003d: 3070 invoke-direct        {v3, v4, v5}, Lcom/android/settings/password/ChooseLockSettingsHelper;-><init>(Landroid/app/Activity;Landroidx/fragment/app/Fragment;)V
+  0040: 235b iput-object          v3, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mChooseLockSettingsHelper:Lcom/android/settings/password/ChooseLockSettingsHelper;
+  0042: 000e return-void          
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z enableOemUnlockPreference()  (access=0x2, code_off=0x2e2d60) =====
+  regs=2 ins=1 outs=1
+  0000: 106e invoke-virtual       {v1}, Lcom/android/settings/development/OemUnlockPreferenceController;->isBootloaderUnlocked()Z
+  0003: 000a move-result          v0
+  0004: 0039 if-nez               v0, -> L000e
+  0006: 106e invoke-virtual       {v1}, Lcom/android/settings/development/OemUnlockPreferenceController;->isOemUnlockAllowedByUserAndCarrier()Z
+  0009: 010a move-result          v1
+  000a: 0138 if-eqz               v1, -> L000e
+  000c: 1112 const/4              v1, #1
+  000d: 0228 goto                 -> L000f
+  000e: 0112 const/4              v1, #0
+  000f: 010f return               v1
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: V handleDeveloperOptionsToggled()  (access=0x2, code_off=0x2e30a8) =====
+  regs=3 ins=1 outs=2
+  0000: 2054 iget-object          v0, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0002: 1070 invoke-direct        {v2}, Lcom/android/settings/development/OemUnlockPreferenceController;->enableOemUnlockPreference()Z
+  0005: 010a move-result          v1
+  0006: 206e invoke-virtual       {v0, v1}, Lcom/android/settingslib/RestrictedSwitchPreference;->setEnabled(Z)V
+  0009: 2054 iget-object          v0, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  000b: 106e invoke-virtual       {v0}, Landroidx/preference/Preference;->isEnabled()Z
+  000e: 000a move-result          v0
+  000f: 0038 if-eqz               v0, -> L0018
+  0011: 2254 iget-object          v2, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0013: 001a const-string         v0, "no_factory_reset"
+  0015: 206e invoke-virtual       {v2, v0}, Lcom/android/settingslib/RestrictedSwitchPreference;->checkRestrictionAndSetDisabled(Ljava/lang/String;)V
+  0018: 000e return-void          
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z hasFeature(Ljava/lang/String;)  (access=0x2, code_off=0x2e2d90) =====
+  regs=2 ins=2 outs=2
+  0000: 0054 iget-object          v0, v0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;  [try]
+  0002: 106e invoke-virtual       {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;  [try]
+  0005: 000c move-result-object   v0  [try]
+  0006: 206e invoke-virtual       {v0, v1}, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z  [try]
+  0009: 000a move-result          v0  [try]
+  000a: 000f return               v0
+  000b: 0012 const/4              v0, #0
+  000c: 000f return               v0
+  -- try/catch items --
+    try L0000..L000a handlers=[] catch_all=L000b
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z isSimLockedDevice()  (access=0x2, code_off=0x2e2e98) =====
+  regs=5 ins=1 outs=2
+  0000: 4054 iget-object          v0, v4, Lcom/android/settings/development/OemUnlockPreferenceController;->mTelephonyManager:Landroid/telephony/TelephonyManager;
+  0002: 106e invoke-virtual       {v0}, Landroid/telephony/TelephonyManager;->getPhoneCount()I
+  0005: 000a move-result          v0
+  0006: 0112 const/4              v1, #0
+  0007: 1201 move                 v2, v1
+  0008: 0235 if-ge                v0, v2, -> L001b
+  000a: 4354 iget-object          v3, v4, Lcom/android/settings/development/OemUnlockPreferenceController;->mTelephonyManager:Landroid/telephony/TelephonyManager;
+  000c: 206e invoke-virtual       {v3, v2}, Landroid/telephony/TelephonyManager;->getAllowedCarriers(I)Ljava/util/List;
+  000f: 030c move-result-object   v3
+  0010: 1072 invoke-interface     {v3}, Ljava/util/List;->size()I
+  0013: 030a move-result          v3
+  0014: 033d if-lez               v3, -> L0018
+  0016: 1412 const/4              v4, #1
+  0017: 040f return               v4
+  0018: 02d8 add-int/lit8         v2, v2, #1
+  001a: ee28 goto                 -> L0008
+  001b: 010f return               v1
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: V updateOemUnlockSettingDescription()  (access=0x2, code_off=0x2e3148) =====
+  regs=3 ins=1 outs=2
+  0000: 106e invoke-virtual       {v2}, Lcom/android/settings/development/OemUnlockPreferenceController;->isBootloaderUnlocked()Z
+  0003: 000a move-result          v0
+  0004: 0038 if-eqz               v0, -> L000a
+  0006: 0014 const                v0, #2131889090
+  0009: 1828 goto                 -> L0021
+  000a: 1070 invoke-direct        {v2}, Lcom/android/settings/development/OemUnlockPreferenceController;->isSimLockedDevice()Z
+  000d: 000a move-result          v0
+  000e: 0038 if-eqz               v0, -> L0014
+  0010: 0014 const                v0, #2131889093
+  0013: 0e28 goto                 -> L0021
+  0014: 106e invoke-virtual       {v2}, Lcom/android/settings/development/OemUnlockPreferenceController;->isOemUnlockAllowedByUserAndCarrier()Z
+  0017: 000a move-result          v0
+  0018: 0039 if-nez               v0, -> L001e
+  001a: 0014 const                v0, #2131889092
+  001d: 0428 goto                 -> L0021
+  001e: 0014 const                v0, #2131889094
+  0021: 2154 iget-object          v1, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0023: 2254 iget-object          v2, v2, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+  0025: 106e invoke-virtual       {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+  0028: 020c move-result-object   v2
+  0029: 206e invoke-virtual       {v2, v0}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+  002c: 020c move-result-object   v2
+  002d: 206e invoke-virtual       {v1, v2}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+  0030: 000e return-void          
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: V confirmEnableOemUnlock()  (access=0x0, code_off=0x2e305c) =====
+  regs=1 ins=1 outs=1
+  0000: 0054 iget-object          v0, v0, Lcom/android/settings/development/OemUnlockPreferenceController;->mFragment:Lcom/android/settings/development/DevelopmentSettingsDashboardFragment;
+  0002: 1071 invoke-static        {v0}, Lcom/android/settings/development/EnableOemUnlockSettingWarningDialog;->show(Landroidx/fragment/app/Fragment;)V
+  0005: 000e return-void          
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: V displayPreference(Landroidx/preference/PreferenceScreen;)  (access=0x1, code_off=0x2e3078) =====
+  regs=3 ins=2 outs=2
+  0000: 206f invoke-super         {v1, v2}, Lcom/android/settingslib/development/DeveloperOptionsPreferenceController;->displayPreference(Landroidx/preference/PreferenceScreen;)V
+  0003: 106e invoke-virtual       {v1}, Lcom/android/settings/development/OemUnlockPreferenceController;->getPreferenceKey()Ljava/lang/String;
+  0006: 000c move-result-object   v0
+  0007: 206e invoke-virtual       {v2, v0}, Landroidx/preference/PreferenceGroup;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
+  000a: 020c move-result-object   v2
+  000b: 021f check-cast           v2, Lcom/android/settingslib/RestrictedSwitchPreference;
+  000d: 125b iput-object          v2, v1, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  000f: 000e return-void          
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Ljava/lang/String; getPreferenceKey()  (access=0x1, code_off=0x2e2fac) =====
+  regs=1 ins=1 outs=0
+  0000: 001a const-string         v0, "oem_unlock_enable"
+  0002: 0011 return-object        v0
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z isAvailable()  (access=0x1, code_off=0x2e2dc8) =====
+  regs=3 ins=1 outs=2
+  0000: 0062 sget-object          v0, Landroid/os/Build;->TYPE:Ljava/lang/String;
+  0002: 011a const-string         v1, "user"
+  0004: 2071 invoke-static        {v1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+  0007: 000a move-result          v0
+  0008: 0112 const/4              v1, #0
+  0009: 0038 if-eqz               v0, -> L0014
+  000b: 0062 sget-object          v0, Lcom/android/settings/development/OemUnlockPreferenceController;->FEATURE_VIN_OEM_UNLOCK_SUPPORT:Ljava/lang/String;
+  000d: 2070 invoke-direct        {v2, v0}, Lcom/android/settings/development/OemUnlockPreferenceController;->hasFeature(Ljava/lang/String;)Z
+  0010: 000a move-result          v0
+  0011: 0039 if-nez               v0, -> L0014
+  0013: 010f return               v1
+  0014: 2254 iget-object          v2, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mOemLockManager:Landroid/service/oemlock/OemLockManager;
+  0016: 0238 if-eqz               v2, -> L0019
+  0018: 1112 const/4              v1, #1
+  0019: 010f return               v1
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z isBootloaderUnlocked()  (access=0x0, code_off=0x2e2e0c) =====
+  regs=1 ins=1 outs=1
+  0000: 0054 iget-object          v0, v0, Lcom/android/settings/development/OemUnlockPreferenceController;->mOemLockManager:Landroid/service/oemlock/OemLockManager;
+  0002: 106e invoke-virtual       {v0}, Landroid/service/oemlock/OemLockManager;->isDeviceOemUnlocked()Z
+  0005: 000a move-result          v0
+  0006: 000f return               v0
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z isOemUnlockAllowedByUserAndCarrier()  (access=0x0, code_off=0x2e2e2c) =====
+  regs=3 ins=1 outs=3
+  0000: 0071 invoke-static        {}, Landroid/os/UserHandle;->myUserId()I
+  0003: 000a move-result          v0
+  0004: 1071 invoke-static        {v0}, Landroid/os/UserHandle;->of(I)Landroid/os/UserHandle;
+  0007: 000c move-result-object   v0
+  0008: 2154 iget-object          v1, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mOemLockManager:Landroid/service/oemlock/OemLockManager;
+  000a: 106e invoke-virtual       {v1}, Landroid/service/oemlock/OemLockManager;->isOemUnlockAllowedByCarrier()Z
+  000d: 010a move-result          v1
+  000e: 0138 if-eqz               v1, -> L001c
+  0010: 2254 iget-object          v2, v2, Lcom/android/settings/development/OemUnlockPreferenceController;->mUserManager:Landroid/os/UserManager;
+  0012: 011a const-string         v1, "no_factory_reset"
+  0014: 306e invoke-virtual       {v2, v1, v0}, Landroid/os/UserManager;->hasBaseUserRestriction(Ljava/lang/String;Landroid/os/UserHandle;)Z
+  0017: 020a move-result          v2
+  0018: 0239 if-nez               v2, -> L001c
+  001a: 1212 const/4              v2, #1
+  001b: 0228 goto                 -> L001d
+  001c: 0212 const/4              v2, #0
+  001d: 020f return               v2
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z isOemUnlockedAllowed()  (access=0x0, code_off=0x2e2e78) =====
+  regs=1 ins=1 outs=1
+  0000: 0054 iget-object          v0, v0, Lcom/android/settings/development/OemUnlockPreferenceController;->mOemLockManager:Landroid/service/oemlock/OemLockManager;
+  0002: 106e invoke-virtual       {v0}, Landroid/service/oemlock/OemLockManager;->isOemUnlockAllowed()Z
+  0005: 000a move-result          v0
+  0006: 000f return               v0
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z onActivityResult(I,I,Landroid/content/Intent;)  (access=0x1, code_off=0x2e2ee0) =====
+  regs=4 ins=4 outs=2
+  0000: 0312 const/4              v3, #0
+  0001: 0139 if-nez               v1, -> L0019
+  0003: f112 const/4              v1, #-1
+  0004: 1233 if-ne                v1, v2, -> L0017
+  0006: 0154 iget-object          v1, v0, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0008: 106e invoke-virtual       {v1}, Landroidx/preference/TwoStatePreference;->isChecked()Z
+  000b: 010a move-result          v1
+  000c: 0138 if-eqz               v1, -> L0012
+  000e: 106e invoke-virtual       {v0}, Lcom/android/settings/development/OemUnlockPreferenceController;->confirmEnableOemUnlock()V
+  0011: 0628 goto                 -> L0017
+  0012: 0054 iget-object          v0, v0, Lcom/android/settings/development/OemUnlockPreferenceController;->mOemLockManager:Landroid/service/oemlock/OemLockManager;
+  0014: 206e invoke-virtual       {v0, v3}, Landroid/service/oemlock/OemLockManager;->setOemUnlockAllowedByUser(Z)V
+  0017: 1012 const/4              v0, #1
+  0018: 000f return               v0
+  0019: 030f return               v3
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: V onDeveloperOptionsSwitchEnabled()  (access=0x4, code_off=0x2e30ec) =====
+  regs=1 ins=1 outs=1
+  0000: 1070 invoke-direct        {v0}, Lcom/android/settings/development/OemUnlockPreferenceController;->handleDeveloperOptionsToggled()V
+  0003: 000e return-void          
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: V onOemUnlockConfirmed()  (access=0x1, code_off=0x2e3104) =====
+  regs=2 ins=1 outs=2
+  0000: 1154 iget-object          v1, v1, Lcom/android/settings/development/OemUnlockPreferenceController;->mOemLockManager:Landroid/service/oemlock/OemLockManager;
+  0002: 1012 const/4              v0, #1
+  0003: 206e invoke-virtual       {v1, v0}, Landroid/service/oemlock/OemLockManager;->setOemUnlockAllowedByUser(Z)V
+  0006: 000e return-void          
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: V onOemUnlockDismissed()  (access=0x1, code_off=0x2e3124) =====
+  regs=2 ins=1 outs=2
+  0000: 1054 iget-object          v0, v1, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0002: 0039 if-nez               v0, -> L0005
+  0004: 000e return-void          
+  0005: 206e invoke-virtual       {v1, v0}, Lcom/android/settings/development/OemUnlockPreferenceController;->updateState(Landroidx/preference/Preference;)V
+  0008: 000e return-void          
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z onPreferenceChange(Landroidx/preference/Preference;,Ljava/lang/Object;)  (access=0x1, code_off=0x2e2f24) =====
+  regs=3 ins=3 outs=3
+  0000: 021f check-cast           v2, Ljava/lang/Boolean;
+  0002: 106e invoke-virtual       {v2}, Ljava/lang/Boolean;->booleanValue()Z
+  0005: 010a move-result          v1
+  0006: 0212 const/4              v2, #0
+  0007: 0138 if-eqz               v1, -> L0019
+  0009: 0154 iget-object          v1, v0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+  000b: 106e invoke-virtual       {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+  000e: 010c move-result-object   v1
+  000f: 306e invoke-virtual       {v0, v1, v2}, Lcom/android/settings/development/OemUnlockPreferenceController;->showKeyguardConfirmation(Landroid/content/res/Resources;I)Z
+  0012: 010a move-result          v1
+  0013: 0139 if-nez               v1, -> L0023
+  0015: 106e invoke-virtual       {v0}, Lcom/android/settings/development/OemUnlockPreferenceController;->confirmEnableOemUnlock()V
+  0018: 0b28 goto                 -> L0023
+  0019: 0154 iget-object          v1, v0, Lcom/android/settings/development/OemUnlockPreferenceController;->mOemLockManager:Landroid/service/oemlock/OemLockManager;
+  001b: 206e invoke-virtual       {v1, v2}, Landroid/service/oemlock/OemLockManager;->setOemUnlockAllowedByUser(Z)V
+  001e: 0054 iget-object          v0, v0, Lcom/android/settings/development/OemUnlockPreferenceController;->mFragment:Lcom/android/settings/development/DevelopmentSettingsDashboardFragment;
+  0020: 1071 invoke-static        {v0}, Lcom/android/settings/development/OemLockInfoDialog;->show(Landroidx/fragment/app/Fragment;)V
+  0023: 1012 const/4              v0, #1
+  0024: 000f return               v0
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: Z showKeyguardConfirmation(Landroid/content/res/Resources;,I)  (access=0x0, code_off=0x2e2f80) =====
+  regs=4 ins=3 outs=3
+  0000: 1154 iget-object          v1, v1, Lcom/android/settings/development/OemUnlockPreferenceController;->mChooseLockSettingsHelper:Lcom/android/settings/password/ChooseLockSettingsHelper;
+  0002: 0014 const                v0, #2131889089
+  0005: 206e invoke-virtual       {v2, v0}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+  0008: 020c move-result-object   v2
+  0009: 306e invoke-virtual       {v1, v3, v2}, Lcom/android/settings/password/ChooseLockSettingsHelper;->launchConfirmationActivity(ILjava/lang/CharSequence;)Z
+  000c: 010a move-result          v1
+  000d: 010f return               v1
+
+===== Lcom/android/settings/development/OemUnlockPreferenceController; :: V updateState(Landroidx/preference/Preference;)  (access=0x1, code_off=0x2e31bc) =====
+  regs=3 ins=2 outs=2
+  0000: 206f invoke-super         {v1, v2}, Lcom/android/settingslib/core/AbstractPreferenceController;->updateState(Landroidx/preference/Preference;)V
+  0003: 1254 iget-object          v2, v1, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0005: 106e invoke-virtual       {v1}, Lcom/android/settings/development/OemUnlockPreferenceController;->isOemUnlockedAllowed()Z
+  0008: 000a move-result          v0
+  0009: 206e invoke-virtual       {v2, v0}, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
+  000c: 1070 invoke-direct        {v1}, Lcom/android/settings/development/OemUnlockPreferenceController;->updateOemUnlockSettingDescription()V
+  000f: 1254 iget-object          v2, v1, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0011: 0012 const/4              v0, #0
+  0012: 206e invoke-virtual       {v2, v0}, Lcom/android/settingslib/RestrictedSwitchPreference;->setDisabledByAdmin(Lcom/android/settingslib/RestrictedLockUtils$EnforcedAdmin;)V
+  0015: 1254 iget-object          v2, v1, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0017: 1070 invoke-direct        {v1}, Lcom/android/settings/development/OemUnlockPreferenceController;->enableOemUnlockPreference()Z
+  001a: 000a move-result          v0
+  001b: 206e invoke-virtual       {v2, v0}, Lcom/android/settingslib/RestrictedSwitchPreference;->setEnabled(Z)V
+  001e: 1254 iget-object          v2, v1, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0020: 106e invoke-virtual       {v2}, Landroidx/preference/Preference;->isEnabled()Z
+  0023: 020a move-result          v2
+  0024: 0238 if-eqz               v2, -> L002d
+  0026: 1154 iget-object          v1, v1, Lcom/android/settings/development/OemUnlockPreferenceController;->mPreference:Lcom/android/settingslib/RestrictedSwitchPreference;
+  0028: 021a const-string         v2, "no_factory_reset"
+  002a: 206e invoke-virtual       {v1, v2}, Lcom/android/settingslib/RestrictedSwitchPreference;->checkRestrictionAndSetDisabled(Ljava/lang/String;)V
+  002d: 000e return-void          

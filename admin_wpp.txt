@@ -1,0 +1,34 @@
+﻿whoami: Mandatory Label\High Mandatory Level                          Label            S-1-16-12288
+=== create trace ===
+The command completed successfully.
+=== run probe ===
+CreateFile OK handle=0x1b4
+notify(*in=1) ok=1 err=0 (0x00000000) ret=0 t=0.00s
+notify(*in=0) ok=0 err=87 (0x00000057) ret=0 t=0.00s
+query(tiny 8B) ok=0 err=122 (0x0000007a) ret=0 t=0.00s
+query(version=3) ok=0 err=1056 (0x00000420) ret=0 t=0.00s
+query(valid dev=1,ver=2) ok=0 err=1056 (0x00000420) ret=0 t=0.00s data=
+query(valid dev=2,ver=2) ok=0 err=1056 (0x00000420) ret=0 t=0.00s data=
+query(valid dev=3,ver=2) ok=0 err=1056 (0x00000420) ret=0 t=0.00s data=
+query(valid dev=4,ver=2) ok=0 err=1056 (0x00000420) ret=0 t=0.00s data=
+=== stop trace ===
+The command completed successfully.
+etl size: 8192
+Input
+----------------
+File(s):
+     C:\Users\Ignat\Downloads\Experiment\vsmart\vdrvtrace.etl
+
+0.00%100.00%
+
+Output
+----------------
+DumpFile:           C:\Users\Ignat\Downloads\Experiment\vsmart\vdrvtrace.csv
+
+The command completed successfully.
+=== csv (first 120 lines) ===
+  Event Name,       Type,     Event ID,    Version,    Channel,      Level,     Opcode,       Task,            Keyword,        PID,        TID,     Processor Number,  Instance ID,   Parent Instance ID,                              Activity ID,                      Related Activity ID,           Clock-Time, Kernel(ms),   User(ms), User Data
+  EventTrace,     Header,            0,          2,          0,          0,          0,          0, 0x0000000000000000, 0x00004634, 0x00004894,                    0,             ,                     ,   {00000000-0000-0000-0000-000000000000},                                         ,   134421937650860373,          0,          0,     8192, 83951626,    26200,       20, 134421937661471163,   156250,       64, 0x0,        1,        1,        8,        0,     2112, 0xA, 0x7, 134421893395000000,         10000000, 134421937650860373, 0x1,        0, "vdrvtrace", "C:\Users\Ignat\Downloads\Experiment\vsmart\vdrvtrace.etl"
+  EventTrace, PartitionInfoExtensionV2,            0,          2,          0,          0,         80,          0, 0x0000000000000000, 0x00004634, 0x00004894,                    0,             ,                     ,   {00000000-0000-0000-0000-000000000000},                                         ,   134421937650860373,          0,          0,      0,      0,        0,                0, "", "",  0x00000000000000000000000000000000000000000000000000000000
+=== Get-WinEvent from etl ===
+ID=0 Prov= Time=03:42:45.086 Msg=

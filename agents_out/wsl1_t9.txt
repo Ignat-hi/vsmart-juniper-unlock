@@ -1,0 +1,13 @@
+total 0
+drwxr-xr-x 1 root root 4096 Dec 20 03:34 .
+drwxr-xr-x 1 root root 4096 Dec 20 03:34 ..
+drwxrwxrwx 1 root root  512 Dec 19 21:53 c
+drwxrwxrwx 1 root root 4096 Dec 18 01:02 e
+--/mnt/e/wsl--
+rootfs
+wsl1probe
+--binfmt--
+enabled
+WSLInterop
+register
+status

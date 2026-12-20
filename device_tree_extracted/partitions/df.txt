@@ -1,0 +1,23 @@
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/block/dm-4  1.6G  1.6G  5.4M 100% /
+tmpfs            1.7G  0.9M  1.7G   1% /dev
+tmpfs            1.7G     0  1.7G   0% /mnt
+tmpfs            1.7G     0  1.7G   0% /apex
+/dev/block/sda16  11M   72K   11M   1% /metadata
+/dev/block/dm-5  887M  884M  2.8M 100% /product
+/dev/block/dm-6  581M  579M  2.0M 100% /vendor
+/dev/block/dm-2  350M  349M  1.0M 100% /csc
+/dev/block/sda12 488M  1.8M  486M   1% /cache
+/dev/block/sde4  200M  107M   93M  54% /vendor/firmware_mnt
+/dev/block/sde9   27M   13M   14M  48% /vendor/dsp
+/dev/block/sda2   27M  1.2M   26M   5% /mnt/vendor/persist
+/dev/block/sde5   64M  704K   63M   2% /vendor/bt_firmware
+/dev/block/sda17  53G   18G   35G  34% /data
+/dev/block/dm-7  772K  744K   28K  97% /apex/com.android.tzdata@299302000
+/dev/block/loop3 5.2M  5.2M   32K 100% /apex/com.android.media@292000301
+/dev/block/loop4 1.6M  1.6M   28K  99% /apex/com.android.resolv@290000000
+/dev/block/loop5 5.0M  5.0M   32K 100% /apex/com.android.conscrypt@290000000
+/dev/block/loop6  96M   96M   36K 100% /apex/com.android.runtime@1
+/dev/block/loop7 232K   36K  196K  16% /apex/com.android.apex.cts.shim@1
+/dev/block/loop8  21M   21M   32K 100% /apex/com.android.media.swcodec@292200001
+/data/media       53G   18G   35G  34% /mnt/runtime/default/emulated

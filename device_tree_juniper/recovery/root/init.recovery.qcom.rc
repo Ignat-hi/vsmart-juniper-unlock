@@ -1,0 +1,22 @@
+# TWRP recovery init for Vsmart Joy 4 (juniper, SM6125 / trinket)
+#
+# Mirrors refs/twrp_build_plan.md §2 verbatim.
+# sys.usb.controller is hard-set because ro.boot.usbcontroller is empty on this
+# ABL cmdline; the UDC is /sys/class/udc/4e00000.dwc3.
+#
+# NOTE: the configfs gadget itself (functions/strings/configs/UDC binding) is
+# built by init.recovery.usb.rc in this directory, because BoardConfig sets
+# TW_EXCLUDE_DEFAULT_USB_INIT := true and TWRP's built-in USB rc is skipped.
+
+import /init.recovery.qcom_decrypt.rc
+
+on init
+    write /sys/class/backlight/panel0-backlight/brightness 200
+
+on fs
+    wait /dev/block/platform/soc/${ro.boot.bootdevice}
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+on boot
+    setprop sys.usb.controller 4e00000.dwc3
+    setprop sys.usb.config adb

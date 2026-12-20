@@ -1,0 +1,5 @@
+CreateFile OK handle=0x1ac
+DeviceIoControl(0x2D592C, devid=1) ok=0 err=1056 (0x00000420) returned=0 elapsed=0.00s data=
+DeviceIoControl(0x2D592C, devid=2) ok=0 err=1056 (0x00000420) returned=0 elapsed=0.00s data=
+DeviceIoControl(0x2D592C, devid=3) ok=0 err=1056 (0x00000420) returned=0 elapsed=0.00s data=
+DeviceIoControl(0x2D592C, devid=4) ok=0 err=1056 (0x00000420) returned=0 elapsed=0.00s data=

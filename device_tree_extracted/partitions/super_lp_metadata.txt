@@ -1,0 +1,37 @@
+LpMetadataGeometry @0x1000: magic=0x616c4467 struct_size=52 metadata_max_size=65536 metadata_slot_count=2 logical_block_size=4096
+LpMetadataHeader @0x3000: magic=0x414c5030 version=10.0 header_size=128 tables_size=512 tables_base=0x3080
+  desc partitions: offset=0x0 num_entries=4 entry_size=52
+  desc extents: offset=0xd0 num_entries=6 entry_size=24
+  desc groups: offset=0x160 num_entries=2 entry_size=48
+  desc block_devices: offset=0x1c0 num_entries=1 entry_size=64
+
+Groups:
+  [0] default flags=0x0 max_size=0 (unlimited)
+  [1] qti_dynamic_partitions flags=0x0 max_size=4827643904 B (4.496 GiB)
+
+Block devices:
+  [0] super first_logical_sector=2048 alignment=524288 alignment_offset=425984 size_bytes=4831838208 (4.50 GiB) flags=0x0
+
+Partitions:
+  [0] system: attrs=0x1 group=qti_dynamic_partitions num_extents=3 total_sectors=3586616 total_bytes=1836347392 (1.710 GiB / 1751.3 MiB)
+       [extent 0: sectors=3561472 (1823473664 B) type=LINEAR start_sector=2048 (byte 0x100000) source=0]
+       [extent 1: sectors=192 (98304 B) type=LINEAR start_sector=5410624 (byte 0xa51e8000) source=0]
+       [extent 2: sectors=24952 (12775424 B) type=LINEAR start_sector=6128448 (byte 0xbb068000) source=0]
+  [1] product: attrs=0x1 group=qti_dynamic_partitions num_extents=1 total_sectors=1846904 total_bytes=945614848 (0.881 GiB / 901.8 MiB)
+       [extent 3: sectors=1846904 (945614848 B) type=LINEAR start_sector=3563520 (byte 0x6cc00000) source=0]
+  [2] csc: attrs=0x1 group=qti_dynamic_partitions num_extents=1 total_sectors=717480 total_bytes=367349760 (0.342 GiB / 350.3 MiB)
+       [extent 4: sectors=717480 (367349760 B) type=LINEAR start_sector=5410816 (byte 0xa5200000) source=0]
+  [3] vendor: attrs=0x1 group=qti_dynamic_partitions num_extents=1 total_sectors=1211376 total_bytes=620224512 (0.578 GiB / 591.5 MiB)
+       [extent 5: sectors=1211376 (620224512 B) type=LINEAR start_sector=6160384 (byte 0xbc000000) source=0]
+
+Extent table order:
+  [0] sectors=3561472 type=0 start_sector=2048 byte_offset=0x100000 source=0
+  [1] sectors=192 type=0 start_sector=5410624 byte_offset=0xa51e8000 source=0
+  [2] sectors=24952 type=0 start_sector=6128448 byte_offset=0xbb068000 source=0
+  [3] sectors=1846904 type=0 start_sector=3563520 byte_offset=0x6cc00000 source=0
+  [4] sectors=717480 type=0 start_sector=5410816 byte_offset=0xa5200000 source=0
+  [5] sectors=1211376 type=0 start_sector=6160384 byte_offset=0xbc000000 source=0
+
+Sum of partition sectors: 7362376 (3769536512 B)
+Super partition size: 9437184 sectors = 4831838208 B = 4.50 GiB
+Used extents end (max start+len sector): 7371760 sectors = 3774341120 B

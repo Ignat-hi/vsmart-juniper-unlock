@@ -1,0 +1,1 @@
+Linux version 4.14.117-perf+ (vsmart@vsm-build-svr09-pp) (clang version 8.0.12 for Android NDK) #1 SMP PREEMPT Tue Dec 8 18:34:52 +07 2020

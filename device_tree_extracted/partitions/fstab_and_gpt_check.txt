@@ -1,0 +1,108 @@
+ls: /system/etc/init/hw: No such file or directory
+-rw-r--r-- 1 root root 1629 2009-01-01 06:00 /system/etc/vold.fstab
+-rw-r--r-- 1 root root  652 2009-01-01 06:00 /vendor/etc/charger_fstab.qti
+-rw-r--r-- 1 root root 5493 2009-01-01 06:00 /vendor/etc/fstab.qcom
+-rw-r--r-- 1 root root 5493 2009-01-01 06:00 /vendor/etc/fstab.qcom
+====
+lrwxrwxrwx 1 root root 16 1970-01-11 19:04 /dev/block/by-name/boot -> /dev/block/sde19
+lrwxrwxrwx 1 root root 16 1970-01-11 19:04 /dev/block/by-name/cache -> /dev/block/sda12
+lrwxrwxrwx 1 root root 16 1970-01-11 19:04 /dev/block/by-name/dtbo -> /dev/block/sde16
+lrwxrwxrwx 1 root root 16 1970-01-11 19:04 /dev/block/by-name/metadata -> /dev/block/sda16
+lrwxrwxrwx 1 root root 15 1970-01-11 19:04 /dev/block/by-name/misc -> /dev/block/sda3
+lrwxrwxrwx 1 root root 16 1970-01-11 19:04 /dev/block/by-name/recovery -> /dev/block/sda11
+lrwxrwxrwx 1 root root 16 1970-01-11 19:04 /dev/block/by-name/super -> /dev/block/sda14
+lrwxrwxrwx 1 root root 16 1970-01-11 19:04 /dev/block/by-name/userdata -> /dev/block/sda17
+lrwxrwxrwx 1 root root 16 1970-01-11 19:04 /dev/block/by-name/vbmeta -> /dev/block/sde15
+lrwxrwxrwx 1 root root 16 1970-01-11 19:04 /dev/block/by-name/vbmeta_system -> /dev/block/sda13
+====
+   8        0   61386752 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6      65536 sda6
+   8        7      65536 sda7
+   8        8      16384 sda8
+   8        9       4096 sda9
+   8       10       1024 sda10
+   8       11      98304 sda11
+   8       12     524288 sda12
+   8       13         64 sda13
+   8       14    4718592 sda14
+   8       15         64 sda15
+ 259        0      16384 sda16
+ 259        1   55841612 sda17
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       48       8192 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       1024 sdd3
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+   8       64    1048576 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67        512 sde3
+   8       68     204800 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      32768 sde9
+   8       74        512 sde10
+   8       75        512 sde11
+   8       76        512 sde12
+   8       77        128 sde13
+   8       78         64 sde14
+   8       79         64 sde15
+ 259        2      24576 sde16
+ 259        3       2048 sde17
+ 259        4       2048 sde18
+ 259        5      65536 sde19
+ 259        6        512 sde20
+ 259        7       4096 sde21
+ 259        8        512 sde22
+ 259        9     204800 sde23
+ 259       10       1024 sde24
+ 259       11       4096 sde25
+ 259       12      32768 sde26
+ 259       13       1024 sde27
+ 259       14      32768 sde28
+ 259       15        512 sde29
+ 259       16        512 sde30
+ 259       17        512 sde31
+ 259       18        128 sde32
+ 259       19         64 sde33
+ 259       20         64 sde34
+ 259       21      24576 sde35
+ 259       22       2048 sde36
+ 259       23       2048 sde37
+ 259       24      65536 sde38
+ 259       25          4 sde39
+ 259       26       1024 sde40
+ 259       27        256 sde41
+ 259       28       8192 sde42
+ 259       29      33424 sde43
+ 259       30          4 sde44
+ 259       31       1024 sde45
+ 259       32       8192 sde46
+ 259       33       2048 sde47
+ 259       34        128 sde48
+ 259       35         32 sde49
+ 259       36         32 sde50
+ 259       37        512 sde51
+ 259       38         28 sde52
+ 259       39        512 sde53
+ 259       40       1024 sde54
+ 259       41     131072 sde55
+ 259       42      65536 sde56
+   8       80      20480 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84        128 sdf4
+   8       85      10240 sdf5

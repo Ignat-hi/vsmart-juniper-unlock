@@ -1,0 +1,48 @@
+﻿whoami: Mandatory Label\High Mandatory Level                          Label            S-1-16-12288
+4624 02:28:11.275 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:28:35.052 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:28:35.117 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.109 type=0 user=NT AUTHORITY\SYSTEM proc= ip=- auth=- logonid=0x3e7
+4624 02:29:07.302 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.303 type=5 user=NT AUTHORITY\LOCAL SERVICE proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e5
+4624 02:29:07.361 type=5 user=NT AUTHORITY\NETWORK SERVICE proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e4
+4624 02:29:07.499 type=2 user=Font Driver Host\UMFD-0 proc=C:\Windows\System32\wininit.exe ip=- auth=Negotiate logonid=0x10cf3
+4624 02:29:07.500 type=2 user=Font Driver Host\UMFD-1 proc=C:\Windows\System32\winlogon.exe ip=- auth=Negotiate logonid=0x10d2e
+4624 02:29:07.513 type=2 user=Window Manager\DWM-1 proc=C:\Windows\System32\winlogon.exe ip=- auth=Negotiate logonid=0x1c03e
+4624 02:29:07.513 type=2 user=Window Manager\DWM-1 proc=C:\Windows\System32\winlogon.exe ip=- auth=Negotiate logonid=0x1c31a
+4624 02:29:07.518 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.552 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.564 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.641 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.641 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.641 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.641 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.659 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.786 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.829 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:07.850 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:08.548 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:08.548 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:13.257 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:19.542 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:19.790 type=2 user=DESKTOP-3S2KROU\Ignat proc=C:\Windows\System32\svchost.exe ip=127.0.0.1 auth=Negotiate logonid=0x11a47d
+4624 02:29:19.790 type=2 user=DESKTOP-3S2KROU\Ignat proc=C:\Windows\System32\svchost.exe ip=127.0.0.1 auth=Negotiate logonid=0x11b2e6
+4624 02:29:20.075 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:20.820 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:23.308 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:24.748 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:37.959 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:52.296 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:29:56.207 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:31:08.672 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:31:09.144 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+4624 02:31:09.228 type=5 user=NT AUTHORITY\SYSTEM proc=C:\Windows\System32\services.exe ip=- auth=Negotiate logonid=0x3e7
+=== Winlogon keys ===
+AutoAdminLogon    : 0
+DefaultUserName   : Ignat
+DefaultDomainName : 
+AutoLogonCount    :
+=== quser ===
+USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+>ignat                 console             1  Active      none   20.12.2026 2:29
+AutoAdminLogon disabled

@@ -1,0 +1,24 @@
+ls: /odm/etc/vintf/manifest: No such file or directory
+/odm/etc/vintf:
+total 12
+drwxr-xr-x 2 root shell 4096 2009-01-01 06:00 .
+drwxr-xr-x 4 root shell 4096 2009-01-01 06:00 ..
+-rw-r--r-- 1 root root   311 2009-01-01 06:00 manifest_nfc.xml
+
+/vendor/etc/vintf:
+total 56
+drwxr-xr-x  3 root shell  4096 2009-01-01 06:00 .
+drwxr-xr-x 19 root shell  8192 2009-01-01 06:00 ..
+-rw-r--r--  1 root root   2275 2009-01-01 06:00 compatibility_matrix.xml
+drwxr-xr-x  2 root shell  4096 2009-01-01 06:00 manifest
+-rw-r--r--  1 root root  33153 2009-01-01 06:00 manifest.xml
+
+/vendor/etc/vintf/manifest:
+total 28
+drwxr-xr-x 2 root shell 4096 2009-01-01 06:00 .
+drwxr-xr-x 3 root shell 4096 2009-01-01 06:00 ..
+-rw-r--r-- 1 root root   323 2009-01-01 06:00 android.hardware.atrace@1.0-service.xml
+-rw-r--r-- 1 root root   323 2009-01-01 06:00 android.hardware.cas@1.1-service.xml
+-rw-r--r-- 1 root root  1828 2009-01-01 06:00 android.hardware.gnss@2.0-service-qti.xml
+-rw-r--r-- 1 root root   945 2009-01-01 06:00 manifest_android.hardware.drm@1.2-service.widevine.xml
+-rw-r--r-- 1 root root   634 2009-01-01 06:00 vendor.qti.gnss@3.0-service.xml

@@ -1,0 +1,3 @@
+Linux DESKTOP-3S2KROU 4.4.0-26100-Microsoft #9974-Microsoft Fri Jan 01 08:00:00 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
+4.4.0-26100-Microsoft
+Linux version 4.4.0-26100-Microsoft (Microsoft@Microsoft.com) (gcc version 5.4.0 (GCC) ) #9974-Microsoft Fri Jan 01 08:00:00 PST 2016

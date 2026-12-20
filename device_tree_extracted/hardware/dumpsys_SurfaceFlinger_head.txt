@@ -1,0 +1,100 @@
+Build configuration: [sf PRESENT_TIME_OFFSET=0 FORCE_HWC_FOR_RBG_TO_YUV=1 MAX_VIRT_DISPLAY_DIM=4096 RUNNING_WITHOUT_SYNC_FRAMEWORK=0 NUM_FRAMEBUFFER_SURFACE_BUFFERS=3] [libui] [libgui]
+
+Display identification data:
+Display 19260149236169089 (HWC display 0): port=129 pnpId=QCM displayName="td4320_fdp_vi"
+
+Wide-Color information:
+Device has wide color built-in display: 0
+Device uses color management: 0
+DisplayColorSetting: Managed
+Display 19260149236169089 color modes:
+    ColorMode::NATIVE (0)
+    Current color mode: ColorMode::NATIVE (0)
+
+Sync configuration: [using: EGL_ANDROID_native_fence_sync EGL_KHR_wait_sync]
+
+VSYNC configuration:
+         app phase:   1000000 ns	         SF phase:   1000000 ns
+   early app phase:   1000000 ns	   early SF phase:   1000000 ns
+GL early app phase:   1000000 ns	GL early SF phase:   1000000 ns
+    present offset:         0 ns	     VSYNC period:  16666666 ns
+
+Scheduler enabled.+  Smart 90 for video detection: off
+
+Allowed Display Configs: 60Hz, (config override by backdoor: no)
+
+app: state=Idle VSyncState={displayId=19260149236169089, count=1201631}
+  pending events (count=0):
+  connections (count=52):
+    Connection{0x703b61e640, VSyncRequest::None}
+    Connection{0x7039c391e0, VSyncRequest::None}
+    Connection{0x7039c39280, VSyncRequest::None}
+    Connection{0x7039c39320, VSyncRequest::None}
+    Connection{0x702e234c20, VSyncRequest::None}
+    Connection{0x702e234cc0, VSyncRequest::None}
+    Connection{0x702f802640, VSyncRequest::None}
+    Connection{0x7039c39460, VSyncRequest::None}
+    Connection{0x7039c39500, VSyncRequest::None}
+    Connection{0x702e235080, VSyncRequest::None}
+    Connection{0x702e235120, VSyncRequest::None}
+    Connection{0x7039c39780, VSyncRequest::None}
+    Connection{0x702e235300, VSyncRequest::None}
+    Connection{0x702e2353a0, VSyncRequest::None}
+    Connection{0x702e234f40, VSyncRequest::None}
+    Connection{0x7039c39dc0, VSyncRequest::None}
+    Connection{0x7039c39c80, VSyncRequest::None}
+    Connection{0x702e2356c0, VSyncRequest::None}
+    Connection{0x7039c39d20, VSyncRequest::None}
+    Connection{0x702e235440, VSyncRequest::None}
+    Connection{0x702e235ee0, VSyncRequest::None}
+    Connection{0x702e235da0, VSyncRequest::None}
+    Connection{0x7039c39a00, VSyncRequest::None}
+    Connection{0x702e235620, VSyncRequest::None}
+    Connection{0x7039c3a540, VSyncRequest::None}
+    Connection{0x7039c3a5e0, VSyncRequest::None}
+    Connection{0x702e2354e0, VSyncRequest::None}
+    Connection{0x702e2362a0, VSyncRequest::None}
+    Connection{0x702e236160, VSyncRequest::None}
+    Connection{0x702e236520, VSyncRequest::None}
+    Connection{0x7039c39640, VSyncRequest::None}
+    Connection{0x7039c39be0, VSyncRequest::None}
+    Connection{0x7039c39b40, VSyncRequest::None}
+    Connection{0x7039c3a7c0, VSyncRequest::None}
+    Connection{0x7039c39fa0, VSyncRequest::None}
+    Connection{0x702e236980, VSyncRequest::None}
+    Connection{0x7039c3a9a0, VSyncRequest::None}
+    Connection{0x702e236de0, VSyncRequest::None}
+    Connection{0x703b622ba0, VSyncRequest::None}
+    Connection{0x702e2365c0, VSyncRequest::None}
+    Connection{0x7039c39aa0, VSyncRequest::None}
+    Connection{0x7039c3b1c0, VSyncRequest::None}
+    Connection{0x702e236ac0, VSyncRequest::None}
+    Connection{0x702e236f20, VSyncRequest::None}
+    Connection{0x7039c3b6c0, VSyncRequest::None}
+    Connection{0x7039c3b760, VSyncRequest::None}
+    Connection{0x702e2363e0, VSyncRequest::None}
+    Connection{0x702e2371a0, VSyncRequest::None}
+    Connection{0x702e236700, VSyncRequest::None}
+    Connection{0x702e236840, VSyncRequest::None}
+    Connection{0x702e2360c0, VSyncRequest::None}
+    Connection{0x702e2367a0, VSyncRequest::None}
+
+Static screen stats:
+  < 1 frames: 258.758 s (0.3%)
+  < 2 frames: 3833.203 s (4.8%)
+  < 3 frames: 3416.307 s (4.3%)
+  < 4 frames: 42351.750 s (53.5%)
+  < 5 frames: 29046.629 s (36.7%)
+  < 6 frames: 160.181 s (0.2%)
+  < 7 frames: 4.997 s (0.0%)
+  7+ frames: 22.860 s (0.0%)
+
+Total missed frame count: 150516
+HWC missed frame count: 4269
+GPU missed frame count: 150038
+
+Buffering stats:
+  [Layer name] <Active time> <Two buffer> <Double buffered> <Triple buffered>
+  [com.breel.wallpapers20a.gradient.wallpaper.GradientWallpaper#0] 73334.25 0.855 1.000 0.000
+  [com.teslacoilsw.launcher/com.teslacoilsw.launcher.NovaLauncher#0] 24.64 0.139 0.314 0.686
+  [StatusBar#0] 24.51 0.209 0.542 0.458

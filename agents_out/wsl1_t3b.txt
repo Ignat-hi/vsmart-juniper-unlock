@@ -1,0 +1,3 @@
+sh: 1: cc: not found
+CC_FAIL
+which cc: MISSING gcc: MISSING

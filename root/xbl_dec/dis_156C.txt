@@ -1,0 +1,401 @@
+156c: SUB             SP, SP, #0x110
+1570: STR             X28, [SP,#0x100+var_40]
+1574: STP             X24, X23, [SP,#0x100+var_30]
+1578: STP             X22, X21, [SP,#0x100+var_20]
+157c: STP             X20, X19, [SP,#0x100+var_10]
+1580: STP             X29, X30, [SP,#0x100+var_s0]
+1584: ADD             X29, SP, #0x100
+1588: ADRP            X8, #qword_E000@PAGE
+158c: MOV             X21, #2
+1590: MOV             W22, W3
+1594: LDR             X8, [X8,#qword_E000@PAGEOFF]
+1598: MOV             X20, X2
+159c: MOV             W19, W1
+15a0: MOV             W11, #4
+15a4: MOVK            X21, #0x8000,LSL#48
+15a8: STUR            X8, [X29,#var_48]
+15ac: STRB            WZR, [SP,#0x100+var_AC]
+15b0: STRB            WZR, [SP,#0x100+var_B0]
+15b4: STR             WZR, [SP,#0x100+var_B4]
+15b8: STR             X11, [SP,#0x100+var_C0]
+15bc: CBZ             X20, loc_15EC
+15c0: CBZ             W22, loc_15EC
+15c4: ADD             X0, SP, #0x100+var_B0
+15c8: BL              sub_391C
+15cc: MOV             X23, X0
+15d0: CBZ             X23, loc_1630
+15d4: ADRL            X1, aVbRwdevicestat; "VB: RWDeviceState: Cannot read security"...
+15dc: MOV             W0, #0x80000000
+15e0: BL              sub_5214
+15e4: MOV             X21, X23
+15e8: B               loc_15FC
+15ec: ADRL            X1, aVbRwdevicestat_0; "VB: RWDeviceState: Invalid parameters!"...
+15f4: MOV             W0, #0x80000000
+15f8: BL              sub_5214
+15fc: ADRP            X16, #qword_E000@PAGE
+1600: LDUR            X4, [X29,#var_48]
+1604: LDR             X16, [X16,#qword_E000@PAGEOFF]
+1608: SUB             X5, X16, X4
+160c: CBNZ            X5, loc_1A7C
+1610: MOV             X0, X21
+1614: LDR             X28, [SP,#0x100+var_40]
+1618: LDP             X29, X30, [SP,#0x100+var_s0]
+161c: LDP             X20, X19, [SP,#0x100+var_10]
+1620: LDP             X22, X21, [SP,#0x100+var_20]
+1624: LDP             X24, X23, [SP,#0x100+var_30]
+1628: ADD             SP, SP, #0x110
+162c: RET
+1630: ADRL            X23, aDevinfo; "devinfo"
+1638: MOV             X0, X23
+163c: BL              sub_4E9C
+1640: MOV             X2, X0
+1644: SUB             X0, X29, #-var_68
+1648: MOV             X1, X23
+164c: BL              sub_4F18
+1650: MOV             X0, X23
+1654: BL              sub_4E9C
+1658: MOV             X3, X0
+165c: SUB             X0, X29, #-var_68
+1660: ADD             X1, SP, #0x100+var_A8
+1664: MOV             X2, X3
+1668: BL              sub_2834
+166c: CBNZ            X0, loc_15FC
+1670: LDRB            W9, [SP,#0x100+var_B0]
+1674: CBZ             W9, loc_1730
+1678: ADRP            X9, #off_E2D0@PAGE
+167c: ADRL            X24, byte_E1F0
+1684: LDR             X10, [X9,#off_E2D0@PAGEOFF]
+1688: ADRP            X0, #unk_E0E8@PAGE
+168c: ADD             X2, X24, #(off_E208 - 0xE1F0)
+1690: ADD             X0, X0, #unk_E0E8@PAGEOFF
+1694: MOV             X1, XZR
+1698: LDR             X12, [X10,#0x140]
+169c: BLR             X12
+16a0: MOV             X23, X0
+16a4: CBZ             X23, loc_16B4
+16a8: ADRL            X1, aVbRwdevicestat_1; "VB: RWDeviceState: Cannot locate gQcomQ"...
+16b0: B               loc_15DC
+16b4: LDR             W10, [X24,#(dword_E1F4 - 0xE1F0)]
+16b8: CBNZ            W10, loc_1730
+16bc: ADRP            X11, #qword_E2F8@PAGE
+16c0: ADRP            X0, #aKeymaster_0@PAGE; "keymaster"
+16c4: ADRP            X1, #unk_E038@PAGE
+16c8: LDR             X12, [X11,#qword_E2F8@PAGEOFF]
+16cc: ADD             X0, X0, #aKeymaster_0@PAGEOFF; "keymaster"
+16d0: ADD             X1, X1, #unk_E038@PAGEOFF
+16d4: ADD             X3, SP, #0x100+var_C0
+16d8: ADD             X4, SP, #0x100+var_B4
+16dc: LDR             X13, [X12,#0x48]
+16e0: MOV             X2, XZR
+16e4: BLR             X13
+16e8: CBZ             X0, loc_1728
+16ec: LDR             X0, [X24,#(off_E208 - 0xE1F0)]
+16f0: ADRL            X1, aKeymaster; "keymaster"
+16f8: ADD             X2, SP, #0x100+var_B4
+16fc: LDR             X14, [X0,#8]
+1700: BLR             X14
+1704: MOV             X23, X0
+1708: CBZ             X23, loc_1728
+170c: ADRL            X1, aVbRwdevicestat_2; "VB: RWDeviceState: Failed in QseecomSta"...
+1714: MOV             W0, #0x80000000
+1718: MOV             X2, X23
+171c: BL              sub_5214
+1720: MOV             X21, X23
+1724: B               loc_15FC
+1728: LDR             W11, [SP,#0x100+var_B4]
+172c: STR             W11, [X24,#(dword_E1F4 - 0xE1F0)]
+1730: CBZ             W19, loc_17F0
+1734: CMP             W19, #1
+1738: B.NE            loc_1890
+173c: LDRB            W12, [SP,#0x100+var_B0]
+1740: CBZ             W12, loc_18A8
+1744: ADRP            X13, #dword_A058@PAGE
+1748: STR             WZR, [SP,#0x100+var_C8]
+174c: ADD             X13, X13, #dword_A058@PAGEOFF
+1750: STR             XZR, [SP,#0x100+var_D0]
+1754: MOV             W0, #1
+1758: STR             WZR, [SP,#0x100+var_E8]
+175c: STR             XZR, [SP,#0x100+var_F0]
+1760: LDR             W15, [X13]
+1764: LDP             W13, W14, [X13,#(dword_A05C - 0xA058)]
+1768: STR             W15, [SP,#0x100+var_E0]
+176c: STP             W13, W14, [SP,#0x100+var_DC]
+1770: STP             W13, W14, [SP,#0x100+var_FC]
+1774: STR             W15, [SP,#0x100+var_100]
+1778: BL              sub_6CA4
+177c: MOV             X19, X0
+1780: CBZ             X19, loc_18FC
+1784: ADRL            X24, byte_E1F0
+178c: MOV             W16, #0x202
+1790: MOV             W17, #0x1000
+1794: LDR             X0, [X24,#(off_E208 - 0xE1F0)]
+1798: ADD             X2, SP, #0x100+var_D0
+179c: LDR             W1, [X24,#(dword_E1F4 - 0xE1F0)]
+17a0: MOV             W3, #0xC
+17a4: ADD             X4, SP, #0x100+var_E0
+17a8: MOV             W5, #0xC
+17ac: LDR             X15, [X0,#0x18]
+17b0: STP             W16, W19, [SP,#0x100+var_D0]
+17b4: STR             W17, [SP,#0x100+var_C8]
+17b8: BLR             X15
+17bc: CBNZ            X0, loc_17C8
+17c0: LDR             W0, [SP,#0x100+var_D8]
+17c4: CBZ             W0, loc_198C
+17c8: ADD             X0, SP, #0x100+var_AC
+17cc: BL              sub_38C0
+17d0: MOV             X21, X0
+17d4: CBNZ            X21, loc_187C
+17d8: LDRB            W2, [SP,#0x100+var_AC]
+17dc: CBZ             W2, loc_1A10
+17e0: LDR             W3, [SP,#0x100+var_D8]
+17e4: ADRL            X1, aVbRwdevicestat_3; "VB: RWDeviceState: wread_req err ! stat"...
+17ec: B               loc_1934
+17f0: LDRB            W5, [SP,#0x100+var_B0]
+17f4: CBZ             W5, loc_18CC
+17f8: ADRP            X14, #dword_A058@PAGE
+17fc: STR             WZR, [SP,#0x100+var_C8]
+1800: ADD             X14, X14, #dword_A058@PAGEOFF
+1804: STR             XZR, [SP,#0x100+var_D0]
+1808: MOV             W0, #1
+180c: LDP             W1, W6, [X14,#(dword_A05C - 0xA058)]
+1810: LDR             W7, [X14]
+1814: STP             W1, W6, [SP,#0x100+var_DC]
+1818: STR             W7, [SP,#0x100+var_E0]
+181c: BL              sub_6CA4
+1820: MOV             X19, X0
+1824: CBZ             X19, loc_1908
+1828: ADRL            X15, byte_E1F0
+1830: MOV             W3, #0x202
+1834: MOV             W8, #0x1000
+1838: LDR             X0, [X15,#(off_E208 - 0xE1F0)]
+183c: ADD             X2, SP, #0x100+var_D0
+1840: LDR             W1, [X15,#(dword_E1F4 - 0xE1F0)]
+1844: ADD             X4, SP, #0x100+var_E0
+1848: MOV             W5, #0xC
+184c: LDR             X17, [X0,#0x18]
+1850: STP             W3, W19, [SP,#0x100+var_D0]
+1854: MOV             W3, #0xC
+1858: STR             W8, [SP,#0x100+var_C8]
+185c: BLR             X17
+1860: CBNZ            X0, loc_186C
+1864: LDR             W9, [SP,#0x100+var_D8]
+1868: CBZ             W9, loc_19F4
+186c: ADD             X0, SP, #0x100+var_AC
+1870: BL              sub_38C0
+1874: MOV             X21, X0
+1878: CBZ             X21, loc_1920
+187c: ADRL            X1, aVbRwdevicestat_4; "VB: RWDeviceState: Cannot read security"...
+1884: MOV             W0, #0x80000000
+1888: BL              sub_5214
+188c: B               loc_1944
+1890: ADRL            X1, aVbRwdevicestat_5; "VB: RWDeviceState: invalid operation op"...
+1898: MOV             W0, #0x80000000
+189c: MOV             W2, W19
+18a0: BL              sub_5214
+18a4: B               loc_15FC
+18a8: MOV             W2, W22
+18ac: ADD             X0, SP, #0x100+var_A8
+18b0: MOV             X1, X20
+18b4: BL              sub_2A28
+18b8: MOV             X21, X0
+18bc: CBZ             X21, loc_1968
+18c0: ADRL            X1, aVbRwdevicestat_6; " VB: RWDeviceState: write_partition err"...
+18c8: B               loc_18EC
+18cc: MOV             W2, W22
+18d0: ADD             X0, SP, #0x100+var_A8
+18d4: MOV             X1, X20
+18d8: BL              sub_288C
+18dc: MOV             X21, X0
+18e0: CBZ             X21, loc_1968
+18e4: ADRL            X1, aVbRwdevicestat_7; " VB: RWDeviceState: read_partition err!"...
+18ec: MOV             W0, #0x80000000
+18f0: MOV             X2, X21
+18f4: BL              sub_5214
+18f8: B               loc_15FC
+18fc: ADRL            X1, aVbRwdevicestat_8; "VB: RWDeviceState: mem allocation for w"...
+1904: B               loc_1910
+1908: ADRL            X1, aVbRwdevicestat_9; "VB: RWDeviceState: mem allocation for r"...
+1910: MOV             W0, #0x80000000
+1914: BL              sub_5214
+1918: MOV             X21, XZR
+191c: B               loc_1944
+1920: LDRB            W10, [SP,#0x100+var_AC]
+1924: CBZ             W10, loc_1A40
+1928: LDR             W3, [SP,#0x100+var_D8]
+192c: ADRL            X1, aVbRwdevicestat_10; "VB: RWDeviceState: read_req err ! statu"...
+1934: MOV             W0, #0x80000000
+1938: MOV             X2, XZR
+193c: BL              sub_5214
+1940: MOV             W21, #0x50 ; 'P'
+1944: MOV             W22, WZR
+1948: MOV             W8, WZR
+194c: CBZ             X19, loc_1960
+1950: MOV             W1, #1
+1954: MOV             X0, X19
+1958: BL              sub_6CB4
+195c: MOV             W8, W22
+1960: CBNZ            X21, loc_15FC
+1964: CBZ             W8, loc_1974
+1968: ADRL            X1, aVbRwdevicestat_11; "VB: RWDeviceState: Succeed using devinf"...
+1970: B               loc_197C
+1974: ADRL            X1, aVbRwdevicestat_12; "VB: RWDeviceState: Succeed using rpmb!"...
+197c: MOV             W0, #0x80000000
+1980: BL              sub_5214
+1984: MOV             X21, XZR
+1988: B               loc_15FC
+198c: MOV             W3, W22
+1990: MOV             W1, #0x1000
+1994: MOV             X0, X19
+1998: MOV             X2, X20
+199c: MOV             W20, #0x1000
+19a0: BL              sub_4BA8
+19a4: LDR             X0, [X24,#(off_E208 - 0xE1F0)]
+19a8: MOV             W4, #0x203
+19ac: LDR             W1, [X24,#(dword_E1F4 - 0xE1F0)]
+19b0: ADD             X2, SP, #0x100+var_F0
+19b4: MOV             W3, #0xC
+19b8: MOV             W5, #0xC
+19bc: LDR             X16, [X0,#0x18]
+19c0: STP             W4, W19, [SP,#0x100+var_F0]
+19c4: MOV             X4, SP
+19c8: STR             W20, [SP,#0x100+var_E8]
+19cc: BLR             X16
+19d0: LDR             W3, [SP,#0x100+var_F8]
+19d4: MOV             X8, X0
+19d8: CBNZ            X8, loc_19E0
+19dc: CBZ             W3, loc_1A08
+19e0: ADRL            X1, aVbRwdevicestat_13; "VB: RWDeviceState: write_req err! staus"...
+19e8: MOV             W0, #0x80000000
+19ec: MOV             X2, X8
+19f0: B               loc_193C
+19f4: MOV             W1, W22
+19f8: MOV             W3, #0x1000
+19fc: MOV             X0, X20
+1a00: MOV             X2, X19
+1a04: BL              sub_4BA8
+1a08: MOV             W22, WZR
+1a0c: B               loc_1A74
+1a10: MOV             W2, W22
+1a14: ADD             X0, SP, #0x100+var_A8
+1a18: MOV             X1, X20
+1a1c: BL              sub_2A28
+1a20: MOV             X10, X0
+1a24: CBZ             X10, loc_1A70
+1a28: ADRL            X1, aVbRwdevicestat_6; " VB: RWDeviceState: write_partition err"...
+1a30: MOV             W0, #0x80000000
+1a34: MOV             X2, X10
+1a38: BL              sub_5214
+1a3c: B               loc_1940
+1a40: MOV             W2, W22
+1a44: ADD             X0, SP, #0x100+var_A8
+1a48: MOV             X1, X20
+1a4c: BL              sub_288C
+1a50: MOV             X9, X0
+1a54: CBZ             X9, loc_1A70
+1a58: ADRL            X1, aVbRwdevicestat_14; " VB: RWDeviceState: read_partition err!"...
+1a60: MOV             W0, #0x80000000
+1a64: MOV             X2, X9
+1a68: BL              sub_5214
+1a6c: B               loc_1940
+1a70: MOV             W22, #1
+1a74: MOV             X21, XZR
+1a78: B               loc_1950
+1a7c: BL              sub_10D8
+1a80: SUB             SP, SP, #0x40 ; '@'
+1a84: STP             X20, X19, [SP,#0x140+var_120]
+1a88: STP             X29, X30, [SP,#0x140+var_110]
+1a8c: ADD             X29, SP, #0x30 ; '0'
+1a90: ADRP            X8, #off_E2D0@PAGE
+1a94: ADRL            X20, byte_E1F0
+1a9c: LDR             X9, [X8,#off_E2D0@PAGEOFF]
+1aa0: ADRP            X0, #unk_E0E8@PAGE
+1aa4: MOV             W10, #4
+1aa8: ADD             X2, X20, #(off_E210 - 0xE1F0)
+1aac: ADD             X0, X0, #unk_E0E8@PAGEOFF
+1ab0: LDR             X9, [X9,#0x140]
+1ab4: MOV             X1, XZR
+1ab8: STUR            WZR, [X29,#var_14]
+1abc: STR             X10, [SP,#0x140+var_130]
+1ac0: STR             WZR, [SP,#0x140+var_134]
+1ac4: BLR             X9
+1ac8: MOV             X19, X0
+1acc: CBZ             X19, loc_1AF4
+1ad0: ADRL            X1, aVbSendMileston; "VB: Send_Milestone: Cannot locate gQcom"...
+1ad8: MOV             W0, #0x80000000
+1adc: BL              sub_5214
+1ae0: MOV             X0, X19
+1ae4: LDP             X29, X30, [SP,#0x140+var_110]
+1ae8: LDP             X20, X19, [SP,#0x140+var_120]
+1aec: ADD             SP, SP, #0x40 ; '@'
+1af0: RET
+1af4: LDR             W1, [X20,#(dword_E1F4 - 0xE1F0)]
+1af8: CBNZ            W1, loc_1B6C
+1afc: ADRP            X10, #qword_E2F8@PAGE
+1b00: ADRP            X0, #aKeymaster_0@PAGE; "keymaster"
+1b04: ADRP            X1, #unk_E038@PAGE
+1b08: LDR             X11, [X10,#qword_E2F8@PAGEOFF]
+1b0c: ADD             X0, X0, #aKeymaster_0@PAGEOFF; "keymaster"
+1b10: ADD             X1, X1, #unk_E038@PAGEOFF
+1b14: ADD             X3, SP, #0x140+var_130
+1b18: SUB             X4, X29, #-var_14
+1b1c: LDR             X11, [X11,#0x48]
+1b20: MOV             X2, XZR
+1b24: BLR             X11
+1b28: CBZ             X0, loc_1B64
+1b2c: LDR             X0, [X20,#(off_E210 - 0xE1F0)]
+1b30: ADRL            X1, aKeymaster; "keymaster"
+1b38: SUB             X2, X29, #-var_14
+1b3c: LDR             X12, [X0,#8]
+1b40: BLR             X12
+1b44: MOV             X19, X0
+1b48: CBZ             X19, loc_1B64
+1b4c: ADRL            X1, aVbSendMileston_0; "VB: Send_Milestone: QseecomStartApp fai"...
+1b54: MOV             W0, #0x80000000
+1b58: MOV             X2, X19
+1b5c: BL              sub_5214
+1b60: B               loc_1AE0
+1b64: LDUR            W1, [X29,#var_14]
+1b68: STR             W1, [X20,#(dword_E1F4 - 0xE1F0)]
+1b6c: LDR             X0, [X20,#(off_E210 - 0xE1F0)]
+1b70: MOV             W8, #0x204
+1b74: ADD             X2, SP, #0x140+var_138
+1b78: MOV             W3, #4
+1b7c: MOV             X4, SP
+1b80: LDR             X13, [X0,#0x18]
+1b84: MOV             W5, #4
+1b88: STR             W8, [SP,#0x140+var_138]
+1b8c: BLR             X13
+1b90: LDR             W3, [SP,#0x140+var_140]
+1b94: MOV             X8, X0
+1b98: CBNZ            X8, loc_1BE0
+1b9c: CBNZ            W3, loc_1BE0
+1ba0: MOV             W0, #0xA
+1ba4: ADD             X1, SP, #0x140+var_134
+1ba8: BL              sub_3A6C
+1bac: MOV             X19, X0
+1bb0: CBNZ            X19, loc_1AE0
+1bb4: LDR             W0, [SP,#0x140+var_134]
+1bb8: BL              sub_3A38
+1bbc: AND             W8, W0, #0xFF
+1bc0: CBZ             W8, loc_1BFC
+1bc4: MOV             W0, #0x16
+1bc8: BL              sub_3978
+1bcc: MOV             X19, X0
+1bd0: CBZ             X19, loc_1AE0
+1bd4: ADRL            X1, aQcomVbSendMile; "QCOM_VB_Send_Milestone: set_fuse (TZ_HL"...
+1bdc: B               loc_1AD8
+1be0: ADRL            X1, aVbSendMileston_1; "VB: Send_Milestone: QseecomSendCmd fail"...
+1be8: MOV             W0, #0x80000000
+1bec: MOV             X2, X8
+1bf0: BL              sub_5214
+1bf4: MOV             W19, #0x50 ; 'P'
+1bf8: B               loc_1AE0
+1bfc: LDR             W9, [SP,#0x140+var_134]
+1c00: ADRL            X1, aQcomVbSendMile_0; "QCOM_VB_Send_Milestone: TZ didn't suppo"...
+1c08: MOV             W0, #0x80000000
+1c0c: AND             W4, W9, #0x3FF
+1c10: LSR             W2, W9, #0x16
+1c14: UBFX            W3, W9, #0xC, #0xA
+1c18: BL              sub_5214
+1c1c: MOV             X19, XZR
+1c20: B               loc_1AE0

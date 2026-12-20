@@ -1,0 +1,4 @@
+CreateFileW(GENERIC_RW) handle = 0x1b0 err = 0
+IOCTL 0x2D592C (2971948) -> ok = False err = 1056 (0x00000420) bytesReturned = 0 elapsed_ms = 0
+out = 
+done

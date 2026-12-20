@@ -1,0 +1,51 @@
+﻿whoami: desktop-3s2krou\ignat
+=== run vdrvroot_trigger.py (elevated) ===
+python exit=0
+CreateFile OK handle=0x1b0
+DeviceIoControl(0x2D592C, devid=1) ok=0 err=1056 (0x00000420) returned=0 elapsed=0.00s data=
+DeviceIoControl(0x2D592C, devid=2) ok=0 err=1056 (0x00000420) returned=0 elapsed=0.00s data=
+DeviceIoControl(0x2D592C, devid=3) ok=0 err=1056 (0x00000420) returned=0 elapsed=0.00s data=
+DeviceIoControl(0x2D592C, devid=4) ok=0 err=1056 (0x00000420) returned=0 elapsed=0.00s data=
+
+=== PnP devices after trigger ===
+Status Present Class  FriendlyName                       InstanceId              Problem
+------ ------- -----  ------------                       ----------              -------
+OK        True System Microsoft Virtual Drive Enumerator ROOT\VDRVROOT\0000 CM_PROB_NONE
+=== registry: Enum\ROOT\VDRVROOT children ===
+0000
+=== registry: Services\vhdmp\Enum ===
+no vhdmp Enum key
+=== services ===
+SERVICE_NAME: vhdmp 
+        TYPE               : 1  KERNEL_DRIVER  
+        STATE              : 4  RUNNING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+=== diskpart vhdx probe on E: ===
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: DESKTOP-3S2KROU
+
+DISKPART> 
+DiskPart has encountered an error: A virtual disk support provider for the specified file was not found.
+See the System Event Log for more information.
+
+DISKPART> 
+DiskPart has encountered an error: The system cannot find the file specified.
+See the System Event Log for more information.
+
+There is no virtual disk selected.
+
+DISKPART> 
+There is no virtual disk selected.
+Please select a virtual disk and try again.
+
+DISKPART> 
+Leaving DiskPart...
+
+probe exists: False

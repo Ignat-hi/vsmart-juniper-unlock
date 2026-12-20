@@ -1,0 +1,2 @@
+CreateFile OK
+query(dev=2,slot=1) ok=0 err=50 (0x00000032) ret=0 t=0.00s data=

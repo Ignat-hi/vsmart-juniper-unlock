@@ -1,0 +1,11 @@
+--loop mount--
+mount: /tmp/mnttest: mount failed: Operation not permitted.
+rc=1
+--tmpfs--
+rc=0
+tmpfs /tmp/mnttest tmpfs rw,relatime 0 0
+tmpfs_write_ok
+--bind--
+rc=0
+--unshare--
+rc=0

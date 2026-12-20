@@ -1,0 +1,111 @@
+# vsmart — Vsmart Joy 4 (juniper) workspace
+# Only docs, sources, scripts, reports and the TWRP device tree are tracked.
+# Firmware, toolchains, dumps, device partitions/backups, third-party clones,
+# extracted app/data scratch and large binary/log artifacts stay local.
+
+# --- Firmware, toolchain, kernel dumps (multi-GB / proprietary) ---
+/root/firmware/
+/root/dump/
+/root/vdrvroot_ana/
+# root/tools: keep the small scripts (raw-USB fastboot tool, backup script),
+# exclude the zig toolchain, zig.zip, rawusb venv and index files.
+/root/tools/*
+!/root/tools/*.py
+!/root/tools/*.sh
+!/root/tools/*.md
+
+# --- Personal screenshots (lock screen shows account e-mail/avatar) ---
+/screen*.png
+
+# --- Raw getprop dumps (per-device stable_secret + factory serials) ---
+/device_tree_extracted/props/getprop_*.txt
+
+# --- Phone partitions, personal device data, vendor blobs ---
+# root/device: persist/frp/oeminfo/misc/devinfo/keymaster/abl + vendor jars (IMEI/serial).
+# refs/backup: pre-unlock partition backups (modemst/fsg/persist/oeminfo/frp/...).
+/root/device/
+/refs/backup/
+/refs/_dtb.bin
+/refs/_dtb_split/
+/refs/_ramdisk/
+/refs/_ramdisk.cpio
+/refs/_stock_recovery*
+/refs/_dtbo.img
+/refs/_vbmeta*.img
+
+# --- Third-party reference clones (kept as pointers in README) ---
+/refs/Root-My-Galaxy/
+/refs/Root-My-Galaxy-Payloads/
+/root/OnePlus7P_4.14_Jailbreak/
+/root/Pixel4XL_GPU_TempRoot/
+/root/CVE-2023-33107/
+
+# --- Extracted apps / app scratch / UI dumps / scraped pages ---
+/settings_x/
+/apps/
+/scratch_audit/
+/uistates/
+/_web_vdrvroot_scratch/
+/root/lofi/
+/root/*.html
+/Settings.apk
+
+# --- Agent scratch clones and build trees ---
+/agents_out/wdf_repo/
+/agents_out/wdf_src/
+/agents_out/_ref16_scratch/
+/agents_out/10_rootfs_list.txt
+/root/qsee/tree.txt
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+
+# --- IDA databases / decompiler outputs ---
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# --- Binaries, images, archives, VM/trace artifacts ---
+*.bin
+*.img
+# exception: 118 KB dtbo build input required by device_tree_juniper/verify_device_tree.py
+!device_tree_juniper/prebuilt/dtbo.img
+*.raw
+*.elf
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar
+*.tar
+*.cpio
+*.apk
+*.vhdx
+*.vmdk
+*.etl
+*.pcap
+*.o
+*.a
+/root/exploit/juniper_root*
+/root/qsee/qsee_test
+/root/qsee/pa_trace_test
+
+# --- Logs (large run/dmesg logs; the two tiny v3 evidence logs are kept) ---
+*.log
+!root/exploit/v3_run.log
+!root/exploit/v3_diag_sentinel.log
+
+# --- Secrets / local environment ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks

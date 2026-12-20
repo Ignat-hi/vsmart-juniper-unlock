@@ -1,0 +1,54 @@
+﻿whoami: Mandatory Label\High Mandatory Level                          Label            S-1-16-12288
+=== fltmc filters ===
+Filter Name                     Num Instances    Altitude    Frame
+------------------------------  -------------  ------------  -----
+bindflt                                 1       409800         0
+UCPD                                    6       385250.5       0
+storqosflt                              0       244000         0
+wcifs                                   0       189900         0
+CldFlt                                  0       180451         0
+bfs                                     8       150000         0
+FileCrypt                               0       141100         0
+UnionFS                                 0       130850         0
+npsvctrig                               1        46000         0
+Wof                                     3        40700         0
+FileInfo                                6        40500         0
+WinSetupMon                             1        40300         0
+=== fltmc load FsDepends ===
+Load failed with error: 0x80070420
+An instance of the service is already running.
+last exit: 1
+=== fltmc filters after load ===
+Filter Name                     Num Instances    Altitude    Frame
+------------------------------  -------------  ------------  -----
+bindflt                                 1       409800         0
+UCPD                                    6       385250.5       0
+storqosflt                              0       244000         0
+wcifs                                   0       189900         0
+CldFlt                                  0       180451         0
+bfs                                     8       150000         0
+FileCrypt                               0       141100         0
+UnionFS                                 0       130850         0
+npsvctrig                               1        46000         0
+Wof                                     3        40700         0
+FileInfo                                6        40500         0
+WinSetupMon                             1        40300         0
+=== sc query FsDepends ===
+SERVICE_NAME: FsDepends 
+        TYPE               : 2  FILE_SYSTEM_DRIVER  
+        STATE              : 1  STOPPED 
+        WIN32_EXIT_CODE    : 1077  (0x435)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+=== sc start FsDepends ===
+[SC] StartService FAILED 1056:
+
+An instance of the service is already running.
+=== groovy: check loaded modules ===
+Module Name Display Name                                  Description                          
+----------- ------------                                  -----------                          
+FltMgr      ????????? ????????                            ????????? ????????                   
+FsDepends   File System Dependency Minifilter             File System Dependency Minifilter    
+vdrvroot    ????????????? ??????????? ?????? (??????????) ????????????? ??????????? ?????? (...
+vhdmp       vhdmp                                         vhdmp
