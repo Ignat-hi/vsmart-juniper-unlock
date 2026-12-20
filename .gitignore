@@ -54,6 +54,8 @@
 /agents_out/wdf_repo/
 /agents_out/wdf_src/
 /agents_out/_ref16_scratch/
+/agents_out/_*/
+/refs/cve_2021_1931_repos/
 /agents_out/10_rootfs_list.txt
 /root/qsee/tree.txt
 

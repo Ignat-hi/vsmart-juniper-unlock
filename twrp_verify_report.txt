@@ -1,0 +1,65 @@
+TWRP recovery image verification report
+time: 2026-12-20T18:57:40
+image: E:\wsl\twrp-3.7.1_12-juniper.img
+image size: 36098048
+verify_twrp_image.py exit code: 0
+
+=== TWRP recovery image offline verification ===
+image: E:\wsl\twrp-3.7.1_12-juniper.img
+
+[INFO] input image: E:\wsl\twrp-3.7.1_12-juniper.img (36098048 bytes, sha256 f87282a54aec373c3a054551cc73813f68d372eed68bfcf2afc6f909b478171a)
+[INFO] BoardConfig expectations: base=0x0 page=4096 kernel_addr=0x8000 ramdisk_addr=0x1000000 second_addr=0xf00000 tags_addr=0x100 dtb_addr=0x1f00000 header_version=2 rec_partition=100663296
+[INFO] prebuilt dtb inputs: 9 blobs (00.dtb .. 08.dtb), concat 512494 bytes, sha256 1fd9acf560d9fcee2ec79fdd9f7c747b92d473e8a9fe65afffe61cb3d3eeacc8
+[PASS] prebuilt/dtb/*.dtb concat == refs/_dtb.bin: prebuilt sha256 1fd9acf560d9fcee2ec79fdd9f7c747b92d473e8a9fe65afffe61cb3d3eeacc8, refs sha256 1fd9acf560d9fcee2ec79fdd9f7c747b92d473e8a9fe65afffe61cb3d3eeacc8
+[PASS] prebuilt/dtbo.img == refs/_dtbo_trimmed.img: prebuilt sha256 79b1fa6a6b89c9d962a331894612312fedc73d71130e4489997fbac28a8b4498, refs sha256 79b1fa6a6b89c9d962a331894612312fedc73d71130e4489997fbac28a8b4498
+[INFO] stock recovery header: C:\Users\Ignat\Downloads\Experiment\vsmart\refs\_stock_recovery_head.bin (os_version=0x1400014c header_size=0x67c cmdline=322 chars)
+[PASS] boot image header parses: magic=b'ANDROID!' header_version=2 page_size=4096 header_size=0x67c
+[INFO] header fields: kernel=11394799@0x8000 ramdisk=24062891@0x1000000 second=0@0xf00000 tags=0x100 os_version=0x1400014c recovery_dtbo=117968@0x21d2000 dtb=512494@0x1f00000
+[PASS] magic == ANDROID!
+[PASS] header_version == BoardConfig: image=2 expected=2
+[PASS] page_size == BoardConfig (power of two): image=4096 expected=4096
+[PASS] header_size == stock v2 header size: image=0x67c expected=0x67c
+[PASS] os_version == stock (10.0.0 / 2020-12): image=0x1400014c expected=0x1400014c
+[PASS] kernel_addr == base + BOARD_KERNEL_OFFSET: image=0x8000 expected=0x8000
+[PASS] ramdisk_addr == base + BOARD_RAMDISK_OFFSET: image=0x1000000 expected=0x1000000
+[PASS] second_addr == base + second_offset: image=0xf00000 expected=0xf00000
+[PASS] tags_addr == base + BOARD_KERNEL_TAGS_OFFSET: image=0x100 expected=0x100
+[PASS] dtb_addr == base + BOARD_DTB_OFFSET: image=0x1f00000 expected=0x1f00000
+[PASS] board name field empty: ''
+[PASS] extra_cmdline field empty: ''
+[PASS] cmdline == BoardConfig BOARD_KERNEL_CMDLINE: 322 chars
+[PASS] cmdline == stock recovery cmdline: 322 chars
+[PASS] second_size == 0: 0
+[PASS] kernel_size == prebuilt/Image.gz size: image=11394799 expected=11394799
+[PASS] ramdisk_size > 0: 24062891
+[PASS] recovery_dtbo_size == refs/_dtbo_trimmed.img size: image=117968 expected=117968
+[PASS] recovery_dtbo_size == stock (117968): 117968
+[PASS] dtb_size == refs/_dtb.bin size: image=512494 expected=512494
+[PASS] dtb_size == stock (512494): 512494
+[INFO] computed file layout: kernel@0x1000 ramdisk@0xadf000 second@0x21d2000 recovery_dtbo@0x21d2000 dtb@0x21ef000 end=0x226d000 (36098048)
+[PASS] kernel/ramdisk/dtbo/dtb offsets page-aligned: page=4096 offsets=0x1000, 0xadf000, 0x21d2000, 0x21d2000, 0x21ef000
+[PASS] recovery_dtbo_offset == page-aligned position after ramdisk: header=0x21d2000 computed=0x21d2000
+[PASS] image not truncated (size >= computed end): size=36098048 end=36098048
+[PASS] image size < recovery partition size: size=36098048 limit=100663296 (64565248 bytes headroom)
+[PASS] computed image end < recovery partition size: end=36098048 limit=100663296
+[PASS] kernel starts with gzip magic (1f 8b 08): 1f8b0800
+[PASS] kernel sha256 == prebuilt/Image.gz sha256: d5c73d254f0236f21d81117724fe5533738f1c1d76d4c881621b10c018ca8767
+[PASS] kernel gzip stream decompresses: 32981504 bytes
+[PASS] ramdisk starts with gzip magic (1f 8b 08): 1f8b0800
+[PASS] ramdisk is not LZ4-compressed: first4=1f8b0800
+[PASS] ramdisk gzip decompresses to newc cpio: 62892288 bytes decompressed, 3617 entries
+[PASS] ramdisk contains init
+[PASS] ramdisk contains system/bin/recovery
+[PASS] ramdisk contains system/etc/twrp.flags
+[PASS] ramdisk contains init.recovery.qcom.rc
+[PASS] ramdisk contains qcom decrypt entries: 25 matches: init.recovery.qcom_decrypt.fbe.rc, init.recovery.qcom_decrypt.rc, system/bin/android.hardware.gatekeeper@1.0-service-qti, system/bin/android.hardware.keymaster@4.0-service-qti, system/bin/qcom_decrypt-timestamp, system/bin/qcom_decrypt_fbe-timestamp
+[PASS] appended recovery_dtbo == refs/_dtbo_trimmed.img: image sha256 79b1fa6a6b89c9d962a331894612312fedc73d71130e4489997fbac28a8b4498, refs sha256 79b1fa6a6b89c9d962a331894612312fedc73d71130e4489997fbac28a8b4498
+[PASS] recovery_dtbo region length == 117968: 117968
+[PASS] dtb region == refs/_dtb.bin: image sha256 1fd9acf560d9fcee2ec79fdd9f7c747b92d473e8a9fe65afffe61cb3d3eeacc8, refs sha256 1fd9acf560d9fcee2ec79fdd9f7c747b92d473e8a9fe65afffe61cb3d3eeacc8
+[PASS] dtb region length == 512494: 512494
+[PASS] dtb region == prebuilt/dtb/*.dtb concat
+
+RESULT: PASS (45 passed, 0 failed)
+
+FINAL: PASS
+verdict line: TWRP_VERIFY_PASS

@@ -328,6 +328,17 @@ mkdir -p device/vsmart || die "cannot mkdir device/vsmart"
 rm -rf device/vsmart/juniper || die "cannot remove old device/vsmart/juniper"
 cp -a "$DEVICE_TREE_SRC" device/vsmart/juniper || die "cp device tree failed"
 [ -f device/vsmart/juniper/BoardConfig.mk ] || die "copied device tree has no BoardConfig.mk"
+# build-compat patch for the copied tree only (the source device_tree_juniper stays untouched,
+# verify_device_tree.py keeps validating it with csc): build/make/core/config.mk:907 only accepts
+# "system vendor product system_ext odm vendor_dlkm odm_dlkm" in BOARD_*_PARTITION_LIST, but the
+# stock phone has an extra "csc" logical partition in super. recoveryimage does not build super,
+# so drop csc from the build-time partition list (fstab/twrp.flags keep csc).
+if grep -q '^BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST' device/vsmart/juniper/BoardConfig.mk; then
+  sed -i 's/^BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST :=.*/BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor product/' device/vsmart/juniper/BoardConfig.mk
+  grep -q '^BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor product$' device/vsmart/juniper/BoardConfig.mk \
+    || die "BoardConfig csc build-compat patch failed"
+  log "build-compat: BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor product (csc dropped; config.mk rejects unknown partition names)"
+fi
 chmod 755 device/vsmart/juniper/recovery/root/system/bin/* 2>/dev/null || true
 log "device tree copied: $(find device/vsmart/juniper -type f | wc -l) files, prebuilt: $(ls device/vsmart/juniper/prebuilt 2>/dev/null | tr '\n' ' ')"
 
@@ -345,15 +356,22 @@ CURRENT_STEP="lunch"
 source_logged() {
   local f="$1" tmp rc
   tmp=$(mktemp)
+  set +u
   source "$f" >"$tmp" 2>&1
   rc=$?
+  set -u
   cat "$tmp" | tee -a "$BUILD_LOG"
   rm -f "$tmp"
   return $rc
 }
+# build/envsetup.sh and its functions (print_lunch_menu, lunch, mka) reference optional
+# variables (TOP, ZSH_VERSION, TARGET_*) without defaulting; under `set -u` they abort
+# the whole script with "unbound variable" and no message. Disable nounset around them.
 source_logged build/envsetup.sh || die "source build/envsetup.sh failed"
 
+set +u
 menu_raw=$(print_lunch_menu 2>/dev/null || true)
+set -u
 menu_targets=$(printf '%s\n' "$menu_raw" | grep -oE 'twrp_juniper-[A-Za-z0-9._-]+' | sort -u || true)
 log "lunch menu twrp_juniper entries: $(printf '%s' "${menu_targets:-<none>}" | tr '\n' ' ')"
 
@@ -376,8 +394,10 @@ TARGET_PRODUCT=""
 for t in $candidates; do
   log "lunch $t"
   tmp=$(mktemp)
+  set +u
   lunch "$t" >"$tmp" 2>&1
   lrc=$?
+  set -u
   cat "$tmp" | tee -a "$BUILD_LOG"
   rm -f "$tmp"
   if [ "$lrc" -eq 0 ] && [ -n "${TARGET_PRODUCT:-}" ]; then
@@ -399,8 +419,10 @@ if [ -z "$JOBS" ]; then
 fi
 export ALLOW_MISSING_DEPENDENCIES=true
 log "starting: mka -j$JOBS recoveryimage (log: $BUILD_LOG)"
+set +u
 mka -j"$JOBS" recoveryimage 2>&1 | tee -a "$BUILD_LOG"
 mkrc=${PIPESTATUS[0]}
+set -u
 [ "$mkrc" -eq 0 ] || die "mka recoveryimage failed rc=$mkrc"
 
 OUT_DIR="$WORKDIR/out/target/product/juniper"
@@ -457,6 +479,28 @@ else
     --dtb "$DTB_IMG" --dtb_offset 0x01f00000 \
     --recovery_dtbo device/vsmart/juniper/prebuilt/dtbo.img \
     --output "$REPACKED" || die "mkbootimg.py repack failed"
+  # Stock-header parity: the stock recovery header (refs/_stock_recovery_head.bin) has
+  # second_size=0 AND second_addr=0x00f00000 (Android 10's C mkbootimg wrote base+second_offset
+  # unconditionally). AOSP 12.1 mkbootimg.py writes second_load_address=0 when --second is absent
+  # (system/tools/mkbootimg/mkbootimg.py: second_load_address = (base + second_offset)
+  # if filesize(second) > 0 else 0), so the gate's "second_addr == base + second_offset" check
+  # fails. Patch the 32-bit LE second_addr field at header offset 28 to the stock value; it is a
+  # load-address field only (not part of the header id hash) and second_size stays 0, so the
+  # bootloader does not load a second stage.
+  python3 -c '
+import struct, sys
+p = sys.argv[1]
+b = bytearray(open(p, "rb").read(4096))
+assert bytes(b[:8]) == b"ANDROID!", bytes(b[:8])
+second_size, second_addr = struct.unpack_from("<II", b, 24)
+if second_size == 0 and second_addr == 0:
+    struct.pack_into("<I", b, 28, 0x00F00000)
+    with open(p, "r+b") as f:
+        f.write(b)
+    print("second_addr: patched 0x0 -> 0xf00000 (stock parity)")
+else:
+    print("second_addr: left unchanged 0x%x (second_size=%d)" % (second_addr, second_size))
+' "$REPACKED" | tee -a "$BUILD_LOG" || die "second_addr stock-parity patch failed"
   verify_image "$REPACKED" || die "repacked image also failed the offline verification gate"
   FINAL_IMAGE_LOCAL="$REPACKED"
   log "repacked image passes the offline verification gate"

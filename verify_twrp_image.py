@@ -48,9 +48,14 @@ STOCK_CMDLINE = (
     "loop.max_part=7 cgroup.memory=nokmem,nosocket buildvariant=user"
 )
 
+# Recovery binary path: the stock juniper recovery ramdisk (refs/_stock_recovery.cpio) and
+# TWRP 12.1 both install it as system/bin/recovery -- bootable/recovery/Android.mk sets
+# LOCAL_MODULE_PATH := $(TARGET_RECOVERY_ROOT_OUT)/system/bin and etc/init.recovery.service22.rc
+# runs "service recovery /system/bin/recovery". There is no sbin/recovery in either ramdisk
+# (sbin only holds the sh/bash symlinks created by bootable/recovery/prebuilt/Android.mk).
 REQUIRED_RAMDISK_ENTRIES = (
     "init",
-    "sbin/recovery",
+    "system/bin/recovery",
     "system/etc/twrp.flags",
     "init.recovery.qcom.rc",
 )

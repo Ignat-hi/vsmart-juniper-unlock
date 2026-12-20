@@ -1,0 +1,112 @@
+# fastboot_live log 2026-12-20 19:08:34
+[19:08:34] opened fastboot device vid=18d1 pid=d00d serial='1387a80d0013' bus=1 addr=15
+[19:08:34] getvar:all -> 190 vars, final b'OKAY' b''
+[19:08:34] saved C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\fastboot_live\getvar_all_live.txt
+[19:08:34]   [PASS] var count == 190 (got '190')
+[19:08:34]   [PASS] serialno == 1387a80d0013 (got '1387a80d0013')
+[19:08:34]   [PASS] unlocked == no (got 'no')
+[19:08:34]   [PASS] max-download-size == 804263936 (got '804263936')
+[19:08:34]   [PASS] model-name == juniper (got 'juniper')
+[19:08:34]   [PASS] battery-soc-ok == yes (got 'yes')
+[19:08:34] getvar:unlocked -> 'no'
+[19:08:34] oem device-info -> b'OKAY' b''
+[19:08:34] dump oem get_bk_log failed: OSError: device FAIL: kernel addr not correct. (raw log: C:\Users\Ignat\Downloads\Experiment\vsmart\agents_out\fastboot_live\bklog_raw.log)
+[19:08:34]   -> inspect bklog_raw.log; verify the device still answers with `fastboot_live.py cmd getvar:serialno`; power-cycle if it does not
+[19:08:34] preflight done rc=1
+# fastboot_live log 2026-12-20 19:11:16
+[19:11:16] opened fastboot device vid=18d1 pid=d00d serial='1387a80d0013' bus=1 addr=15
+[19:11:16] cmd 'getvar:serialno'
+[19:11:16] cmd reply -> b'OKAY' b'1387a80d0013'
+# fastboot_live log 2026-12-20 19:11:16
+[19:11:16] opened fastboot device vid=18d1 pid=d00d serial='1387a80d0013' bus=1 addr=15
+[19:11:16] arm getvar:max-download-size -> b'OKAY' b'804263936'
+[19:11:16] phase1: shot N=0x100010 (RX='getvar:max-download-size', window=16 zero bytes)
+[19:11:16] phase1: reply -> b'OKAY' b'804263936'
+[19:11:16] phase1: PASS - 'getvar:max-download-size' dispatched through the >1 MiB bulk-OUT, reply matches arm
+# fastboot_live log 2026-12-20 19:13:01
+[19:13:01] opened fastboot device vid=18d1 pid=d00d serial='1387a80d0013' bus=1 addr=15
+[19:13:01] arm getvar:max-download-size -> b'OKAY' b'804263936'
+[19:13:01] oracle-a: start i=0 C=0x100018 cap=0x200000 (step 0x80)
+[19:13:02] oracle-a: i=0 C=0x100018 -> FAIL unknown command (continuing)
+[19:13:10] oracle-a: i=100 C=0x103218 -> FAIL unknown command (continuing)
+[19:13:23] oracle-a: i=200 C=0x106418 -> FAIL unknown command (continuing)
+[19:13:29] oracle-a: i=300 C=0x109618 -> FAIL unknown command (continuing)
+[19:13:34] oracle-a: i=400 C=0x10c818 -> FAIL unknown command (continuing)
+[19:13:44] oracle-a: i=500 C=0x10fa18 -> FAIL unknown command (continuing)
+[19:13:52] oracle-a: i=600 C=0x112c18 -> FAIL unknown command (continuing)
+[19:14:04] oracle-a: i=700 C=0x115e18 -> FAIL unknown command (continuing)
+[19:14:14] oracle-a: i=800 C=0x119018 -> FAIL unknown command (continuing)
+[19:14:23] oracle-a: i=900 C=0x11c218 -> FAIL unknown command (continuing)
+[19:14:31] oracle-a: i=1000 C=0x11f418 -> FAIL unknown command (continuing)
+[19:14:43] oracle-a: i=1100 C=0x122618 -> FAIL unknown command (continuing)
+[19:14:56] oracle-a: i=1200 C=0x125818 -> FAIL unknown command (continuing)
+[19:15:01] oracle-a: i=1300 C=0x128a18 -> FAIL unknown command (continuing)
+[19:15:11] oracle-a: i=1400 C=0x12bc18 -> FAIL unknown command (continuing)
+[19:15:19] oracle-a: i=1500 C=0x12ee18 -> FAIL unknown command (continuing)
+[19:15:28] oracle-a: i=1600 C=0x132018 -> FAIL unknown command (continuing)
+[19:15:38] oracle-a: i=1700 C=0x135218 -> FAIL unknown command (continuing)
+[19:15:47] oracle-a: i=1800 C=0x138418 -> FAIL unknown command (continuing)
+[19:15:57] oracle-a: i=1900 C=0x13b618 -> FAIL unknown command (continuing)
+[19:16:07] oracle-a: i=2000 C=0x13e818 -> FAIL unknown command (continuing)
+[19:16:14] oracle-a: i=2100 C=0x141a18 -> FAIL unknown command (continuing)
+[19:16:25] oracle-a: i=2200 C=0x144c18 -> FAIL unknown command (continuing)
+[19:16:36] oracle-a: i=2300 C=0x147e18 -> FAIL unknown command (continuing)
+[19:16:42] oracle-a: i=2400 C=0x14b018 -> FAIL unknown command (continuing)
+[19:16:49] oracle-a: i=2500 C=0x14e218 -> FAIL unknown command (continuing)
+[19:17:00] oracle-a: i=2600 C=0x151418 -> FAIL unknown command (continuing)
+[19:17:13] oracle-a: i=2700 C=0x154618 -> FAIL unknown command (continuing)
+[19:17:21] oracle-a: i=2800 C=0x157818 -> FAIL unknown command (continuing)
+[19:17:27] oracle-a: i=2900 C=0x15aa18 -> FAIL unknown command (continuing)
+[19:17:33] oracle-a: i=3000 C=0x15dc18 -> FAIL unknown command (continuing)
+[19:17:39] oracle-a: i=3100 C=0x160e18 -> FAIL unknown command (continuing)
+[19:17:45] oracle-a: i=3200 C=0x164018 -> FAIL unknown command (continuing)
+[19:17:51] oracle-a: i=3300 C=0x167218 -> FAIL unknown command (continuing)
+[19:17:57] oracle-a: i=3400 C=0x16a418 -> FAIL unknown command (continuing)
+[19:18:03] oracle-a: i=3500 C=0x16d618 -> FAIL unknown command (continuing)
+[19:18:09] oracle-a: i=3600 C=0x170818 -> FAIL unknown command (continuing)
+[19:18:16] oracle-a: i=3700 C=0x173a18 -> FAIL unknown command (continuing)
+[19:18:22] oracle-a: i=3800 C=0x176c18 -> FAIL unknown command (continuing)
+[19:18:28] oracle-a: i=3900 C=0x179e18 -> FAIL unknown command (continuing)
+[19:18:34] oracle-a: i=4000 C=0x17d018 -> FAIL unknown command (continuing)
+[19:18:41] oracle-a: i=4100 C=0x180218 -> FAIL unknown command (continuing)
+[19:18:47] oracle-a: i=4200 C=0x183418 -> FAIL unknown command (continuing)
+[19:18:53] oracle-a: i=4300 C=0x186618 -> FAIL unknown command (continuing)
+[19:19:00] oracle-a: i=4400 C=0x189818 -> FAIL unknown command (continuing)
+[19:19:06] oracle-a: i=4500 C=0x18ca18 -> FAIL unknown command (continuing)
+[19:19:12] oracle-a: i=4600 C=0x18fc18 -> FAIL unknown command (continuing)
+[19:19:19] oracle-a: i=4700 C=0x192e18 -> FAIL unknown command (continuing)
+[19:19:25] oracle-a: i=4800 C=0x196018 -> FAIL unknown command (continuing)
+[19:19:32] oracle-a: i=4900 C=0x199218 -> FAIL unknown command (continuing)
+[19:19:39] oracle-a: i=5000 C=0x19c418 -> FAIL unknown command (continuing)
+[19:19:45] oracle-a: i=5100 C=0x19f618 -> FAIL unknown command (continuing)
+[19:19:52] oracle-a: i=5200 C=0x1a2818 -> FAIL unknown command (continuing)
+[19:19:58] oracle-a: i=5300 C=0x1a5a18 -> FAIL unknown command (continuing)
+[19:20:05] oracle-a: i=5400 C=0x1a8c18 -> FAIL unknown command (continuing)
+[19:20:12] oracle-a: i=5500 C=0x1abe18 -> FAIL unknown command (continuing)
+[19:20:19] oracle-a: i=5600 C=0x1af018 -> FAIL unknown command (continuing)
+[19:20:25] oracle-a: i=5700 C=0x1b2218 -> FAIL unknown command (continuing)
+[19:20:32] oracle-a: i=5800 C=0x1b5418 -> FAIL unknown command (continuing)
+[19:20:39] oracle-a: i=5900 C=0x1b8618 -> FAIL unknown command (continuing)
+[19:20:46] oracle-a: i=6000 C=0x1bb818 -> FAIL unknown command (continuing)
+[19:20:53] oracle-a: i=6100 C=0x1bea18 -> FAIL unknown command (continuing)
+[19:21:00] oracle-a: i=6200 C=0x1c1c18 -> FAIL unknown command (continuing)
+[19:21:07] oracle-a: i=6300 C=0x1c4e18 -> FAIL unknown command (continuing)
+[19:21:14] oracle-a: i=6400 C=0x1c8018 -> FAIL unknown command (continuing)
+[19:21:21] oracle-a: i=6500 C=0x1cb218 -> FAIL unknown command (continuing)
+[19:21:28] oracle-a: i=6600 C=0x1ce418 -> FAIL unknown command (continuing)
+[19:21:35] oracle-a: i=6700 C=0x1d1618 -> FAIL unknown command (continuing)
+[19:21:42] oracle-a: i=6800 C=0x1d4818 -> FAIL unknown command (continuing)
+[19:21:49] oracle-a: i=6900 C=0x1d7a18 -> FAIL unknown command (continuing)
+[19:21:56] oracle-a: i=7000 C=0x1dac18 -> FAIL unknown command (continuing)
+[19:22:04] oracle-a: i=7100 C=0x1dde18 -> FAIL unknown command (continuing)
+[19:22:11] oracle-a: i=7200 C=0x1e1018 -> FAIL unknown command (continuing)
+[19:22:18] oracle-a: i=7300 C=0x1e4218 -> FAIL unknown command (continuing)
+[19:22:25] oracle-a: i=7400 C=0x1e7418 -> FAIL unknown command (continuing)
+[19:22:33] oracle-a: i=7500 C=0x1ea618 -> FAIL unknown command (continuing)
+[19:22:40] oracle-a: i=7600 C=0x1ed818 -> FAIL unknown command (continuing)
+[19:22:47] oracle-a: i=7700 C=0x1f0a18 -> FAIL unknown command (continuing)
+[19:22:55] oracle-a: i=7800 C=0x1f3c18 -> FAIL unknown command (continuing)
+[19:23:02] oracle-a: i=7900 C=0x1f6e18 -> FAIL unknown command (continuing)
+[19:23:10] oracle-a: i=8000 C=0x1fa018 -> FAIL unknown command (continuing)
+[19:23:17] oracle-a: i=8100 C=0x1fd218 -> FAIL unknown command (continuing)
+[19:23:24] oracle-a: CAP reached C=0x200018 with no hit - the pool is not in the window (case A) or the lattice missed; stop
