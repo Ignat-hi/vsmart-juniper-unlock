@@ -63,6 +63,7 @@ if [ ! -x "$JAVA_HOME/bin/java" ]; then
   URL="https://api.adoptium.net/v3/binary/latest/11/ga/linux/x64/jdk/hotspot/normal/eclipse"
   if curl -fsSL --retry 5 --retry-delay 5 -o /opt/temurin11.tar.gz "$URL"; then
     tar -xzf /opt/temurin11.tar.gz -C /opt/temurin11 --strip-components=1 && rm -f /opt/temurin11.tar.gz
+    mkdir -p /usr/lib/jvm
     ln -sfn /opt/temurin11 "$JAVA_HOME"
     log "Temurin JDK 11 installed: $("$JAVA_HOME/bin/java" -version 2>&1 | head -n1)"
   else
