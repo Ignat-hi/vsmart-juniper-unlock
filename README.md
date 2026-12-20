@@ -5,7 +5,7 @@ SM6125 "trinket", Android 10 / VOS 3, build `V441E_RUS_U_A5_201208`, A-only, UFS
 partitions, FBE). The repository is a snapshot of the working tree: docs, reports, sources,
 scripts, the TWRP 12.1 device tree and reverse-engineering notes.
 
-> Research snapshot — 2026-12-20. Some round-1 files (`NEXT_STEPS.md`,
+> Research snapshot — 2026-12-21. Some round-1 files (`NEXT_STEPS.md`,
 > `POST_REBOOT_RUNBOOK.md`, `wsl_*.ps1`, `admin_*.ps1`, `vdrvroot_*.py`, …) are historical
 > notes from a superseded WSL1/vdrvroot detour. Authoritative current state:
 > [`debug_state.md`](debug_state.md) and the round-2 reports in [`agents_out/`](agents_out/)
@@ -15,10 +15,11 @@ scripts, the TWRP 12.1 device tree and reverse-engineering notes.
 
 | Area | State |
 |---|---|
-| **Temporary root v4** | **Works** on the device (verified 2026-12-20 21:15, boot_id `4524ef1a-…`, daemon PID 21883 + standby 21888; earlier 16:20–17:12 runs on boot_ids `df7201fe-…` / `e208bca1-…`). KGSL UAF → `task_struct` reclaim → PTE alias window → in-place cred patch (keeps the fscrypt session keyring) → forked root daemon with standby failover; SELinux permissive; protocol-3 `su -c` client. **RAM-only** (lost on phone reboot, safe to re-run). After repeated runs in one boot the reclaim stops landing (`Reclaim incomplete task=0x0`) → reboot first. v3 source/notes kept. Binaries are not committed. See [`root/exploit/vsmart_kgsl_root_v4.c`](root/exploit/vsmart_kgsl_root_v4.c), [`root/exploit/TEMP_ROOT_v3_NOTES.md`](root/exploit/TEMP_ROOT_v3_NOTES.md), [`agents_out/r2_12_temp_root_improve.md`](agents_out/r2_12_temp_root_improve.md). |
-| **Semi-permanent root (research)** | Research only, not built yet ([`r2_60`](agents_out/r2_60_semiperm_root_auto.md), [`r2_61`](agents_out/r2_61_kernelsu_like_controller.md), [`r2_62`](agents_out/r2_62_web_semiperm_root.md)). KernelSU-family kernels need a rebuilt `boot.img` on Linux 4.14; recommended design: auto re-root at boot (BOOT_COMPLETED / LOCKED_BOOT_COMPLETED receiver, or loopback ADB `127.0.0.1:5555` via `persist.adb.tcp.port` + `adb_keys`) re-running the v4 exploit after each reboot, plus a userspace `su` manager. |
-| **TWRP 12.1** | **Device tree complete** in [`device_tree_juniper/`](device_tree_juniper/) (`verify_device_tree.py` 52/52 PASS). **Image built** in WSL2 Debian forky with `wsl_twrp_build_debian.sh` (`twrp-3.7.1_12-juniper.img`, 36,098,048 B, sha256 `f87282a5…`; kept locally, not committed) and **verified** by `verify_twrp_image.py` → `RESULT: PASS (45 passed, 0 failed)` ([`twrp_verify_report.txt`](twrp_verify_report.txt), [`agents_out/r2_01_wsl2_twrp_build.md`](agents_out/r2_01_wsl2_twrp_build.md)). Not flashed/booted yet (bootloader still locked). |
-| **Bootloader unlock** | **Not solved — blocker named.** Static RE of ABL shows fastboot has no unauthenticated unlock command, and a real heap overflow: a 16 MiB bulk-OUT into the 1 MiB RX buffer (CVE-2021-1931 class). **Live-tested** via raw USB (`agents_out/fastboot_live/`): phase-1 overflow PASS; the address-free Oracle A sweep (8192 probes covering window offsets `0x100000..0x200000`) missed, and `getvar:all` (190 vars) stayed intact → under DxeCore pool-allocator modelling the ABL var/command nodes live outside the 16 MiB window (above 4 GiB, or old DXE pool pages near `0xFFD59000`); the window holds only inert buffers (16 KiB control buffer, leaked superblock temps, download buffer). The `devinfo` partition path in `vb_dxe` is unreachable on this `secureboot=yes` unit (keymaster RPMB only). The public CVE-2021-1931 record was mined — write-ups in [`r2_71`](agents_out/r2_71_cve1931_writeups.md) and 10 exploit repos in [`r2_70`](agents_out/r2_70_cve1931_repos.md): all published endgames need a live object in the overflow window (a copy of the ABL PE at a fixed offset, or an adjacent-heap pointer object); none works on an inert window, no public SM6125 layout/attempt exists, and Qualcomm reported an SD665 replication "was not effective". See [`root/abl_dec/agent_exploit_design.md`](root/abl_dec/agent_exploit_design.md) and [`debug_state.md`](debug_state.md). |
+| **Temporary root v4** | **Works** on the device (verified 2026-12-20 21:15, boot_id `4524ef1a-…`, daemon PID 21883 + standby 21888; again 2026-12-21 01:45, boot_id `41a99c36-…`, daemon 20290; earlier 16:20–17:12 runs on boot_ids `df7201fe-…` / `e208bca1-…`). KGSL UAF → `task_struct` reclaim → PTE alias window → in-place cred patch (keeps the fscrypt session keyring) → forked root daemon with standby failover; SELinux permissive; protocol-3 `su -c` client. **RAM-only** (lost on phone reboot, safe to re-run). After repeated runs in one boot the reclaim stops landing (`Reclaim incomplete task=0x0`) → reboot first. v3 source/notes kept. Binaries are not committed. See [`root/exploit/vsmart_kgsl_root_v4.c`](root/exploit/vsmart_kgsl_root_v4.c), [`root/exploit/TEMP_ROOT_v3_NOTES.md`](root/exploit/TEMP_ROOT_v3_NOTES.md), [`agents_out/r2_12_temp_root_improve.md`](agents_out/r2_12_temp_root_improve.md). |
+| **Semi-permanent root (research)** | Research only, not built yet ([`r2_60`](agents_out/r2_60_semiperm_root_auto.md), [`r2_61`](agents_out/r2_61_kernelsu_like_controller.md), [`r2_62`](agents_out/r2_62_web_semiperm_root.md)). KernelSU-family kernels need a rebuilt `boot.img` on Linux 4.14; recommended design: auto re-root at boot (BOOT_COMPLETED / LOCKED_BOOT_COMPLETED receiver, or loopback ADB `127.0.0.1:5555` via `persist.adb.tcp.port` + `adb_keys`) re-running the v4 exploit after each reboot, plus a userspace `su` manager. The deployed boot wrapper (pre-policy first-stage `/init` hook, see AVB row) is now a ready foothold if this is pursued. |
+| **TWRP 12.1** | **Device tree complete** in [`device_tree_juniper/`](device_tree_juniper/) (`verify_device_tree.py` 52/52 PASS). **Image built** in WSL2 Debian forky with `wsl_twrp_build_debian.sh` (`twrp-3.7.1_12-juniper.img`, 36,098,048 B, sha256 `f87282a5…`; kept locally, not committed) and **verified** by `verify_twrp_image.py` → `RESULT: PASS (45 passed, 0 failed)` ([`twrp_verify_report.txt`](twrp_verify_report.txt), [`agents_out/r2_01_wsl2_twrp_build.md`](agents_out/r2_01_wsl2_twrp_build.md)). **Flashed and booted live on the locked phone** as `recovery_twrp.img` (testkey-signed footer, sha256 `ad055154…`): TWRP 3.7.1_12-1 starts, `adb` in recovery works, verified boot stays `green`/locked. Persists across Android boots thanks to the boot wrapper (next row). See [`root/avb_unlock/README.md`](root/avb_unlock/README.md). |
+| **AVB testkey bypass (custom boot + persistent TWRP)** | **Works on the locked bootloader.** The stock top-level `vbmeta` is signed with the **AOSP test key** (RSA-4096) and ABL's `ValidateVbmetaPublicKey()` trusts that public-key blob regardless of lock state → (1) a recovery image with a testkey-signed embedded vbmeta boots (TWRP live, two full Android→TWRP→Android cycles, `ro.boot.vbmeta.digest=ae9556ac…`); (2) the top vbmeta can be re-signed with the test key for a modified boot image. The modified boot carries a first-stage `/init` wrapper that issues `BLKROSET(1)` on the recovery block device at ~1.5 s uptime, blocking Android's `install-recovery.sh` (`applypatch` EPERM) from restoring the stock recovery. Lock flag itself is **not** flipped (fastboot flashing still blocked); `vbmeta_system` (Vsmart RSA-2048) untouched. Sources, build steps, hashes and rollback: [`root/avb_unlock/`](root/avb_unlock/). |
+| **Bootloader unlock** | **Lock flag not changed — blocker named.** Static RE of ABL shows fastboot has no unauthenticated unlock command, and a real heap overflow: a 16 MiB bulk-OUT into the 1 MiB RX buffer (CVE-2021-1931 class). **Live-tested** via raw USB (`agents_out/fastboot_live/`): phase-1 overflow PASS; the address-free Oracle A sweep (8192 probes covering window offsets `0x100000..0x200000`) missed, and `getvar:all` (190 vars) stayed intact → under DxeCore pool-allocator modelling the ABL var/command nodes live outside the 16 MiB window (above 4 GiB, or old DXE pool pages near `0xFFD59000`); the window holds only inert buffers (16 KiB control buffer, leaked superblock temps, download buffer). The `devinfo` partition path in `vb_dxe` is unreachable on this `secureboot=yes` unit (keymaster RPMB only). The public CVE-2021-1931 record was mined — write-ups in [`r2_71`](agents_out/r2_71_cve1931_writeups.md) and 10 exploit repos in [`r2_70`](agents_out/r2_70_cve1931_repos.md): all published endgames need a live object in the overflow window (a copy of the ABL PE at a fixed offset, or an adjacent-heap pointer object); none works on an inert window, no public SM6125 layout/attempt exists, and Qualcomm reported an SD665 replication "was not effective". **Practical effect obtained instead:** the AVB testkey bypass row above runs custom signed boot/recovery on the locked device. See [`root/abl_dec/agent_exploit_design.md`](root/abl_dec/agent_exploit_design.md) and [`debug_state.md`](debug_state.md). |
 | **Pre-unlock backups** | 23 partition files captured and SHA256-verified (`refs/backup/`, **not in this repo** — personal partitions with IMEI/serial). |
 | **Kernel / XBL / QSEE RE** | Notes and decompiled excerpts in `root/abl_dec/`, `root/xbl_dec/`, `root/qsee/`, `root/ksrc/`. Kernel dumps and IDA databases are not included; no kernel source tree exists locally (only the running config `config.gz` and header excerpts). |
 
@@ -33,7 +34,8 @@ device_tree_juniper/               TWRP 3.7.1_12 (twrp-12.1, Android 12.1) devic
   prebuilt/Image.gz, dtbo.img, dtb/00..08.dtb   stock prebuilts (see README_BUILD.md for provenance/hashes)
   verify_device_tree.py            52-check offline verifier;  README_BUILD.md  build instructions
 device_tree_extracted/             live-phone survey: fstabs, init rc, partition table, hardware, build.prop
-root/exploit/                      temp root v3 source (vsmart_kgsl_root_v3.c), notes, cred refcount analysis, reviews
+root/exploit/                      temp root v3/v4 source (vsmart_kgsl_root_v3.c, vsmart_kgsl_root_v4.c), notes, reviews
+root/avb_unlock/                   AVB testkey bypass: builder, init wrapper, blkroset, testkey (AOSP public), README
 root/abl_dec/                      ABL RE notes, decompiled excerpts, unlock exploit design + oracles
 root/xbl_dec/                      XBL / boot-path RE notes and disassembly
 root/qsee/                         QSEE / TrustZone research notes and kernel excerpts
@@ -69,6 +71,18 @@ bash wsl_twrp_build.sh                                    # WSL2 Debian build dr
 python -I verify_twrp_image.py <recovery.img>             # post-build check — read its audit first (agents_out/20_*.md)
 ```
 
+**AVB testkey bypass (custom boot + persistent TWRP)** — [`root/avb_unlock/README.md`](root/avb_unlock/README.md).
+The stock top-level vbmeta is signed with the AOSP test key; re-signing the `HASH "boot"` descriptor
+and a testkey footer on TWRP lets both run on the locked bootloader. Build:
+
+```sh
+zig cc -target aarch64-linux-musl -static -Os -s -Wall -Wextra -o init_wrapper root/avb_unlock/boot_init_wrapper.c
+zig cc -target aarch64-linux-musl -static -Os -s -Wall -Wextra -o blkroset root/avb_unlock/blkroset.c
+python -I -X utf8 root/avb_unlock/build_boot_vbmeta.py --boot-stock boot_stock.img \
+    --vbmeta-stock refs/backup/vbmeta.img --wrapper init_wrapper \
+    --key root/avb_unlock/testkey_rsa4096.pem --out-dir out
+```
+
 **Raw-USB fastboot research tool** — [`root/tools/fastboot_rawusb.py`](root/tools/fastboot_rawusb.py)
 (903 lines, 76 offline unit tests in `test_fastboot_rawusb.py`; WinUSB/libusbK binding needed).
 Implements the fastboot-over-USB transport and the experimental bulk-OUT overflow shot; the
@@ -102,6 +116,11 @@ per-device secret and factory serials) and personal phone screenshots (`screen*.
 The only tracked `.img` is `device_tree_juniper/prebuilt/dtbo.img` (118 KB trimmed dtbo, required
 by the device-tree verifier); its provenance and the hashes of all prebuilts/blobs are documented in
 `device_tree_juniper/README_BUILD.md` and embedded in `verify_device_tree.py`.
+
+The only tracked `.pem` is `root/avb_unlock/testkey_rsa4096.pem` — the **public AOSP test key**
+shipped in AOSP and accepted by this device's ABL (`*.pem` is ignored with an explicit exception).
+Built binaries (`init_wrapper`, `blkroset`, `juniper_root_v4`) are not committed; they are rebuilt
+from source with zig as shown above.
 
 ## Related third-party projects (cloned locally for study, not redistributed here)
 

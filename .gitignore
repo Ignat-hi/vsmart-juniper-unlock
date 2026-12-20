@@ -106,6 +106,8 @@ __pycache__/
 .env
 .env.*
 *.pem
+# exception: AOSP public test private key used by the AVB testkey bypass (public AOSP material, not a secret)
+!root/avb_unlock/testkey_rsa4096.pem
 *.key
 *.p12
 *.pfx
