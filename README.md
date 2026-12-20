@@ -15,9 +15,9 @@ scripts, the TWRP 12.1 device tree and reverse-engineering notes.
 
 | Area | State |
 |---|---|
-| **Temporary root v3** | **Works** on the device (verified 2026-12-20, boot_id `df7201fe-…`; re-established later the same day, daemon PID 15323, socket `juniper_rootd`). KGSL UAF → `task_struct` reclaim → PTE alias window → in-place cred patch (keeps the fscrypt session keyring) → forked root daemon; SELinux permissive; `su -c` client. **RAM-only** (lost on phone reboot, safe to re-run). Binaries are not committed. See [`root/exploit/TEMP_ROOT_v3_NOTES.md`](root/exploit/TEMP_ROOT_v3_NOTES.md), [`agents_out/r2_40_phone_reroot.md`](agents_out/r2_40_phone_reroot.md). |
-| **TWRP 12.1 device tree** | **Complete source tree** in [`device_tree_juniper/`](device_tree_juniper/): `verify_device_tree.py` 52/52 PASS offline, 49 files / 13 MB including stock prebuilts and Qualcomm decrypt blobs. Build in WSL2 Debian (`wsl_twrp_build.sh`) was still in progress at snapshot time; no TWRP image has been built and booted yet. Audit notes/fixes: [`agents_out/18_dt_verify.md`](agents_out/18_dt_verify.md), [`agents_out/20_twrp_verify_audit.md`](agents_out/20_twrp_verify_audit.md), [`agents_out/21_twrp_research.md`](agents_out/21_twrp_research.md). |
-| **Bootloader unlock** | **Research only — not solved.** Static RE of ABL shows fastboot has no unauthenticated unlock command, and a real heap overflow: a 16 MiB bulk-OUT into the 1 MiB RX buffer (N = 0x100000 + L; CVE-2021-1931 bug class). Address-free calibration oracles A/B/C are designed, plus a persistence route through `oem off-mode-charge` / charger-screen (`devinfo`). The endgame (writing the unlock byte with magic intact) is **not solved statically**; no live overflow shots or flash writes were run. See [`root/abl_dec/agent_exploit_design.md`](root/abl_dec/agent_exploit_design.md). |
+| **Temporary root v4** | **Works** on the device (verified 2026-12-20 21:15, boot_id `4524ef1a-…`, daemon PID 21883 + standby 21888; earlier 16:20–17:12 runs on boot_ids `df7201fe-…` / `e208bca1-…`). KGSL UAF → `task_struct` reclaim → PTE alias window → in-place cred patch (keeps the fscrypt session keyring) → forked root daemon with standby failover; SELinux permissive; protocol-3 `su -c` client. **RAM-only** (lost on phone reboot, safe to re-run). After repeated runs in one boot the reclaim stops landing (`Reclaim incomplete task=0x0`) → reboot first. v3 source/notes kept. Binaries are not committed. See [`root/exploit/vsmart_kgsl_root_v4.c`](root/exploit/vsmart_kgsl_root_v4.c), [`root/exploit/TEMP_ROOT_v3_NOTES.md`](root/exploit/TEMP_ROOT_v3_NOTES.md), [`agents_out/r2_12_temp_root_improve.md`](agents_out/r2_12_temp_root_improve.md). |
+| **TWRP 12.1** | **Device tree complete** in [`device_tree_juniper/`](device_tree_juniper/) (`verify_device_tree.py` 52/52 PASS). **Image built** in WSL2 Debian forky with `wsl_twrp_build_debian.sh` (`twrp-3.7.1_12-juniper.img`, 36,098,048 B, sha256 `f87282a5…`; kept locally, not committed) and **verified** by `verify_twrp_image.py` → `RESULT: PASS (45 passed, 0 failed)` ([`twrp_verify_report.txt`](twrp_verify_report.txt), [`agents_out/r2_01_wsl2_twrp_build.md`](agents_out/r2_01_wsl2_twrp_build.md)). Not flashed/booted yet (bootloader still locked). |
+| **Bootloader unlock** | **Not solved — blocker named.** Static RE of ABL shows fastboot has no unauthenticated unlock command, and a real heap overflow: a 16 MiB bulk-OUT into the 1 MiB RX buffer (CVE-2021-1931 class). **Live-tested** via raw USB (`agents_out/fastboot_live/`): phase-1 overflow PASS; the address-free Oracle A sweep (8192 probes covering window offsets `0x100000..0x200000`) missed, and `getvar:all` (190 vars) stayed intact → under DxeCore pool-allocator modelling the ABL var/command nodes live outside the 16 MiB window (above 4 GiB, or old DXE pool pages near `0xFFD59000`); the window holds only inert buffers (16 KiB control buffer, leaked superblock temps, download buffer). The `devinfo` partition path in `vb_dxe` is unreachable on this `secureboot=yes` unit (keymaster RPMB only). Public CVE-2021-1931 exploit mining is in progress (`r2_70`, `r2_71`). See [`root/abl_dec/agent_exploit_design.md`](root/abl_dec/agent_exploit_design.md) and [`debug_state.md`](debug_state.md). |
 | **Pre-unlock backups** | 23 partition files captured and SHA256-verified (`refs/backup/`, **not in this repo** — personal partitions with IMEI/serial). |
 | **Kernel / XBL / QSEE RE** | Notes and decompiled excerpts in `root/abl_dec/`, `root/xbl_dec/`, `root/qsee/`, `root/ksrc/`. Kernel dumps and IDA databases are not included; no kernel source tree exists locally (only the running config `config.gz` and header excerpts). |
 
@@ -47,12 +47,12 @@ verify_twrp_image.py, wsl_twrp_build.sh, wsl_*.ps1/sh   TWRP build/verify script
 
 ## Key tools
 
-**Temporary root v3** — source [`root/exploit/vsmart_kgsl_root_v3.c`](root/exploit/vsmart_kgsl_root_v3.c)
-(identical to `vsmart_kgsl_root.c`), aarch64 static build with zig 0.14.1:
+**Temporary root v4** — source [`root/exploit/vsmart_kgsl_root_v4.c`](root/exploit/vsmart_kgsl_root_v4.c)
+(v3: `vsmart_kgsl_root_v3.c`), aarch64 static build with zig 0.14.1:
 
 ```sh
-zig cc -target aarch64-linux-musl -static -O2 -g -Wall -Wextra -o juniper_root_v3 vsmart_kgsl_root.c -lpthread
-adb push juniper_root_v3 /data/local/tmp/juniper_root
+zig cc -target aarch64-linux-musl -static -O2 -g -Wall -Wextra -o juniper_root_v4 vsmart_kgsl_root_v4.c -lpthread
+adb push juniper_root_v4 /data/local/tmp/juniper_root
 adb shell 'cd /data/local/tmp && ./juniper_root'          # exploit; if "Reclaim incomplete: task=0x0", reboot and retry
 adb shell '/data/local/tmp/juniper_root su -c "id; getenforce"'
 ```
@@ -74,7 +74,10 @@ Implements the fastboot-over-USB transport and the experimental bulk-OUT overflo
 `overflow` subcommand is gated behind `--i-understand-risk`. **Use `--fill 0`** and read
 [`agents_out/14_fastboot_tool.md`](agents_out/14_fastboot_tool.md) and
 [`root/abl_dec/agent_exploit_design.md`](root/abl_dec/agent_exploit_design.md) before running
-it. Only for the device you own.
+it. Only for the device you own. The live-session driver used for the 2026-12-20 run is
+[`root/tools/fastboot_live.py`](root/tools/fastboot_live.py) (fixed fastboot VID:PID `18d1:d00d`;
+`preflight` / `phase1` / `oracle-a` / `oracle-b` / `oracle-c` / `endgame` / `cmd`; 121 offline tests
+in `test_fastboot_live.py`).
 
 **Pre-unlock backup** — [`root/tools/backup_pre_unlock.sh`](root/tools/backup_pre_unlock.sh)
 (pulls recovery/boot/dtbo/vbmeta/misc/persist/metadata/modemst/fsg/fsc/oeminfo/frp/devinfo and
@@ -86,9 +89,10 @@ Ignored via [`.gitignore`](.gitignore): stock firmware images and OTA packages (
 kernel dumps (`root/dump/`), the zig toolchain/venv (`root/tools/zig*`, `rawusb_venv`), phone
 partition dumps and vendor blobs (`root/device/` — includes persist/frp/oeminfo/misc/devinfo/abl),
 pre-unlock partition backups (`refs/backup/`), third-party clones (`refs/Root-My-Galaxy*`,
-`root/OnePlus7P_4.14_Jailbreak`, `root/Pixel4XL_GPU_TempRoot`, `root/CVE-2023-33107`), extracted app
+`refs/cve_2021_1931_repos/`, `root/OnePlus7P_4.14_Jailbreak`, `root/Pixel4XL_GPU_TempRoot`,
+`root/CVE-2023-33107`), extracted app
 analysis (`settings_x/`, `apps/`, `scratch_audit/`, `uistates/`), scrape/vdrv scratch
-(`root/lofi/`, `_web_vdrvroot_scratch/`), agent build scratch (`agents_out/{wdf_repo,wdf_src,_ref16_scratch}`),
+(`root/lofi/`, `_web_vdrvroot_scratch/`), agent build scratch (`agents_out/{wdf_repo,wdf_src,_ref16_scratch,_*}`),
 IDA databases (`*.i64`, `*.idb`, `*.id0`, `*.id1`, `*.nam`, `*.til`), binary artifacts
 (`*.bin`, `*.img`, `*.raw`, `*.elf`, `*.exe`, `*.zip`, `*.apk`, `juniper_root*`, `qsee_test`, …),
 logs (`*.log`), raw getprop dumps (`device_tree_extracted/props/getprop_*.txt`, which contain a
