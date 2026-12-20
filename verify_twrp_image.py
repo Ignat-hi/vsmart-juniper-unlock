@@ -58,6 +58,16 @@ REQUIRED_RAMDISK_ENTRIES = (
     "system/bin/recovery",
     "system/etc/twrp.flags",
     "init.recovery.qcom.rc",
+    # Boot-hang fix (TWRP splash froze in AServiceManager_waitForService(keystore2)):
+    #  - libion.so is DT_NEEDED of libQSEEComAPI.so; without it qseecomd cannot link and
+    #    exits, so listener registration/property never happens and keymaster never starts.
+    #  - vendor/etc/vintf/manifest.xml declares keymaster@4.0 + gatekeeper@1.0 (HIDL VINTF
+    #    enforcement rejects their registration without it).
+    #  - system/etc/vintf/manifest.xml (AOSP framework manifest) declares
+    #    android.hidl.manager@1.2 IServiceManager/default, which keystore2's km_compat needs.
+    "system/lib64/libion.so",
+    "vendor/etc/vintf/manifest.xml",
+    "system/etc/vintf/manifest.xml",
 )
 DECRYPT_ENTRY_RE = re.compile(r"qcom_decrypt|qseecomd|keymaster|gatekeeper", re.IGNORECASE)
 
@@ -338,7 +348,6 @@ def run_checks(image_path: Path, refs_dir: Path, dt_dir: Path, report: Report) -
         return
 
     # ---------------------------------------------------------------- board expectations
-    board_errors = []
     try:
         exp_base = parse_make_int(bc.get("BOARD_KERNEL_BASE", "0x00000000"), "BOARD_KERNEL_BASE")
         exp_page_size = parse_make_int(bc["BOARD_KERNEL_PAGESIZE"], "BOARD_KERNEL_PAGESIZE")

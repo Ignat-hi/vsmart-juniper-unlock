@@ -25,7 +25,7 @@ Read `debug_state.md` for the goal ledger (what is done / falsified / open).
 - `root\dump\` — phone kernel dumps: `vmlinux.elf` (Linux 4.14.117-perf+, .symtab/.strtab present), `kernel.raw`, `kernel.bin`.
 - `root\firmware\` — `boot.img`, `abl_unpacked2\abl_pe.efi` (+ id0/id1/til), `xbl.elf`, `xbl_unpack\`, OTA zips (5.2 GB — never add to git).
 - `root\tools\` — `fastboot_rawusb.py` (+ `rawusb_venv`), zig toolchain (390 MB — never add to git).
-- `device_tree_juniper\` — TWRP 12.1 device tree (`verify_device_tree.py` 52/52 PASS, `README_BUILD.md`).
+- `device_tree_juniper\` — TWRP 12.1 device tree (`verify_device_tree.py` 54/54 PASS, `README_BUILD.md`; includes the libion + VINTF manifest boot-hang fix).
 - `refs\` — pre-unlock backups (`refs\backup` = personal device partitions — never push), `Root-My-Galaxy` + `Root-My-Galaxy-Payloads` git clones, research notes.
 - `agents_out\` — agent reports (round 1: `NN_*.md`; round 2: `r2_*.md`).
 - `wsl_twrp_build.sh`, `verify_twrp_image.py`, `wsl_after_reboot.ps1`, `wsl_setup.ps1` — build/verify scripts (written for the old Ubuntu WSL1/2 attempt; adapt for Debian).

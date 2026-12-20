@@ -26,6 +26,17 @@ PRODUCT_PACKAGES_ENG += \
     qcom_decrypt \
     qcom_decrypt_fbe
 
+# libion.so: DT_NEEDED of the vendor decrypt blobs (libQSEEComAPI.so, libsecureui.so,
+# libkeymasterdeviceutils.so). Without it qseecomd fails to link ("library libion.so not
+# found") and exits at once, so listeners never register, keymaster@4.0 never starts and
+# TWRP's vold blocks forever in AServiceManager_waitForService(keystore2) on the splash.
+# Soong installs the recovery variant as a separate prebuilt module `libion.recovery`
+# (recovery/root/system/lib64/libion.so); plain `libion` only installs the /system variant,
+# and nothing in the recovery link graph pulls libion.recovery in, so it must be named here.
+PRODUCT_PACKAGES += \
+    libion \
+    libion.recovery
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)

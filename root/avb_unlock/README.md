@@ -143,8 +143,8 @@ It needs Python `cryptography`.
 ### TWRP recovery with testkey footer
 
 `recovery_twrp.img` is the TWRP 3.7.1_12 image (`twrp-3.7.1_12-juniper.img`,
-36,098,048 B, sha256 `f87282a5…`) padded to the 100,663,296-byte recovery
-partition with an `avbtool` hash footer:
+36,106,240 B, sha256 `5cf4c2e855b3ce6e0a570d6ece76a80f5db40f940647f45bb235dcc15686526a`)
+padded to the 100,663,296-byte recovery partition with an `avbtool` hash footer:
 
 ```sh
 avbtool add_hash_footer \
@@ -159,10 +159,28 @@ avbtool add_hash_footer \
 On Windows Python `avbtool verify_image` failed opening the temp file with
 Git's OpenSSL — verification was run inside WSL2 Debian; `verify_image` also
 expects `<partition_name>.img` next to the image.) Resulting
-`recovery_twrp.img` sha256 `ad055154b563c33419e4dce987b857106201802b3cf0e7ba3a00b83569807c4d`,
-vbmeta at offset 36,098,048 (rollback_index 1, flags 0, HASH `recovery`
-image_size 36,098,048, digest `5b369d49…`), AVBf footer in the last 64 bytes.
+`recovery_twrp.img` sha256 `bb96ba684063dfba017096c69c793fb336116cc16615cdde966b1df825ff40d7`,
+vbmeta at offset 36,106,240 (rollback_index 1, flags 0, HASH `recovery`
+image_size 36,106,240, digest `7ed2ea1c…`), AVBf footer in the last 64 bytes.
 Re-running the command above reproduces the file byte-for-byte.
+
+History: the first testkey-signed TWRP image (sha256 `ad055154…`, built from
+the 36,098,048 B `f87282a5…` image) booted on the locked phone, but the TWRP
+UI hung on the splash screen. Root cause: the recovery ramdisk lacked
+`libion.so` and the two VINTF manifests, so `qseecomd`, keymaster@4.0,
+gatekeeper@1.0 and keystore2 never registered and `Decrypt_DE` blocked forever
+in `AServiceManager_waitForService(keystore2)`. The rebuilt image above
+contains `system/lib64/libion.so` (installed via
+`PRODUCT_PACKAGES += libion.recovery`), `vendor/etc/vintf/manifest.xml` and
+`system/etc/vintf/manifest.xml`; see
+[`device_tree_juniper/README_BUILD.md`](../../device_tree_juniper/README_BUILD.md)
+("Boot-hang fix") and `verify_twrp_image.py` (48/48 PASS; the old image fails
+exactly the three new checks). It was flashed **from TWRP itself** (TWRP has a
+root adb shell): `adb push recovery_twrp.img /tmp/recovery_twrp_new.img`,
+`dd if=/tmp/recovery_twrp_new.img of=/dev/block/by-name/recovery bs=1048576; sync`
+(readback sha256 `bb96ba68…`), zero the first 4096 B of `misc`, then
+`adb reboot recovery`. Cold boot: new TWRP reached `I:Set page: 'main2'` in
+`/tmp/recovery.log`, keystore2 running, `ro.boot.verifiedbootstate=green`.
 
 ## Flash (device, locked bootloader, temp root v4 running)
 
@@ -218,6 +236,13 @@ Two full cycles of "Android → TWRP → Android" with the new boot/vbmeta:
 | boot partition prefix (3113 × 4096 B) sha256 | `8c596295…358d` | `8c596295…358d` |
 | vbmeta sha256 | `d4f0e03a…9731` | `d4f0e03a…9731` |
 | `misc` first 16 bytes | — | all `00` |
+
+Note: the table covers the earlier `ad055154…` image. After the rebuilt
+boot-hang-fixed image (`bb96ba68…`) was flashed from TWRP in-place at
+~04:10 local on 2026-12-21, the recovery partition holds `bb96ba68…`, a cold
+`adb reboot recovery` reaches the TWRP main menu (`I:Set page: 'main2'`), and
+`adb` + USB gadget (`mtp,adb`, UDC `4e00000.dwc3`, `ffs.adb`, `mtp.gs0`) were
+re-verified on that boot.
 
 TWRP live check in the second cycle: `adb devices` → `1387a80d0013 recovery`;
 `ro.twrp.version=3.7.1_12-1`, `ro.build.version.release=16.1.0`,

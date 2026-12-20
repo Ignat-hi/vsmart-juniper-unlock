@@ -1,0 +1,31 @@
+<manifest version="1.0" type="device">
+    <!--
+        Minimal device VINTF manifest for the TWRP recovery ramdisk.
+        The stock device manifest lives on the vendor partition, which is not mounted in
+        recovery; without /vendor/etc/vintf/manifest.xml libvintf ignores the fragment
+        directory and hwservicemanager reports Transport::EMPTY for everything, so
+        libhidlbase refuses to register the HIDL keymaster/gatekeeper services:
+          "Service android.hardware.keymaster@4.0::IKeymasterDevice/default must be in
+           VINTF manifest in order to register/get."
+        Fragments in /vendor/etc/vintf/manifest/*.xml (e.g. the health@2.1 fragment
+        installed by the TWRP build) are merged on top of this file.
+    -->
+    <hal format="hidl">
+        <name>android.hardware.keymaster</name>
+        <transport>hwbinder</transport>
+        <version>4.0</version>
+        <interface>
+            <name>IKeymasterDevice</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.gatekeeper</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IGatekeeper</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</manifest>

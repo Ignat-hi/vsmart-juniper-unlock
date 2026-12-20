@@ -17,7 +17,7 @@ device_tree_juniper/
   Android.mk                 include sub-makefiles for TARGET_DEVICE=juniper
   AndroidProducts.mk         PRODUCT_MAKEFILES + COMMON_LUNCH_CHOICES (twrp_juniper-eng)
   BoardConfig.mk             board, kernel, partition, TWRP flags (see hashes below)
-  device.mk                  API 29, dynamic partitions, qcom_decrypt(_fbe) packages
+  device.mk                  API 29, dynamic partitions, qcom_decrypt(_fbe), libion + libion.recovery packages
   twrp_juniper.mk            product definition (inherits base, core_64_bit, vendor/twrp, device.mk)
   prebuilt/
     Image.gz                 copy of root/firmware/boot_kernel.bin (stock boot.img kernel)
@@ -30,13 +30,15 @@ device_tree_juniper/
       system/
         etc/recovery.fstab       fstab v2 (canonical, TARGET_RECOVERY_FSTAB)
         etc/twrp.flags           TWRP flags (canonical, read from /etc/twrp.flags)
+        etc/vintf/manifest.xml   AOSP framework VINTF manifest (boot-hang fix; keystore2 needs it)
         bin/                     qseecomd, keymaster@4.0, gatekeeper@1.0, qseecom@1.0 services
         (blobs are under root/system/bin and root/vendor/lib64 - see "Decrypt blobs")
       vendor/
+        etc/vintf/manifest.xml   device VINTF manifest: keymaster@4.0 + gatekeeper@1.0 (boot-hang fix)
         lib64/                   20 vendor decrypt libs + lib64/hw/ gatekeeper impl
   recovery.fstab             mirror of recovery/root/system/etc/recovery.fstab
   twrp.flags                 mirror of recovery/root/system/etc/twrp.flags
-  verify_device_tree.py      offline validation script (52 checks, PASS/FAIL table)
+  verify_device_tree.py      offline validation script (54 checks, PASS/FAIL table)
   README_BUILD.md            this file
 ```
 
@@ -140,10 +142,57 @@ access):
   `android.hidl.allocator@1.0.so`, `android.hidl.memory@1.0.so`, `libbase`,
   `libbinder`, `libc`, `libc++`, `libcrypto`, `libcutils`, `libdl`,
   `libhardware`, `libhidlbase`, `libhidlmemory`, `libhidltransport`,
-  `libhwbinder`, `libion`, `liblog`, `libm`, `libutils`, `libxml2`.
+  `libhwbinder`, `liblog`, `libm`, `libutils`, `libxml2`.
+* `libion.so` is **not** provided by the TWRP tree (its recovery ramdisk has no
+  `system/lib64/libion.so`): `device.mk` adds `libion` + `libion.recovery` so the
+  build compiles `system/memory/libion` and installs the recovery variant to
+  `recovery/root/system/lib64/libion.so` (10,656 B, sha256 `21295cc3…`). See
+  "Boot-hang fix" below for why this is mandatory.
 * Exact sizes and sha256 of all 25 blobs are embedded in
   `verify_device_tree.py` (`BLOBS`); the script also parses ELF `DT_NEEDED`
   headers to check the dependency closure.
+
+## Boot-hang fix — libion.so + VINTF manifests
+
+Symptom: TWRP stayed on its splash screen. The recovery main thread was blocked in
+`Decrypt_DE → fscrypt_initialize_systemwide_keys → … → vold::Keymaster::Keymaster() →
+AServiceManager_waitForService("android.system.keystore2.IKeystoreService/default")`
+because keystore2 never registered. Three independent causes, each fixed in this tree:
+
+1. **`libion.so` missing from the recovery ramdisk.**
+   `CANNOT LINK EXECUTABLE "/system/bin/qseecomd": library "libion.so" not found: needed by
+   /vendor/lib64/libQSEEComAPI.so`. `qseecomd` is a oneshot service: it died before setting
+   `vendor.sys.listeners.registered=true`, so `keymaster-4-0-qti` and `gatekeeper-1-0-qti`
+   (started by `on property:vendor.sys.listeners.registered=true`) never ran.
+   Fix: `device.mk` → `PRODUCT_PACKAGES += libion libion.recovery`. Plain `libion` only
+   installs the core `/system/lib64` variant; the ramdisk copy is the separate Soong
+   prebuilt module `libion.recovery` (`recovery/root/system/lib64/libion.so`). No recovery
+   binary links `libion.recovery`, so it is not pulled in automatically — with only
+   `libion` in `PRODUCT_PACKAGES` the ninja install rule exists but never runs.
+2. **No device VINTF manifest.** With `qseecomd` up, keymaster/gatekeeper refused to
+   register (`Could not register service for Keymaster 4.0 (-2147483648)`); libhidlbase
+   logged `Service android.hardware.keymaster@4.0::IKeymasterDevice/default must be in
+   VINTF manifest in order to register/get.` (and the same for gatekeeper@1.0). The
+   ramdisk had no `/vendor/etc/vintf/manifest.xml` (only the health@2.1 fragment).
+   Fix: `recovery/root/vendor/etc/vintf/manifest.xml` (1,321 B): device manifest declaring
+   keymaster@4.0 `IKeymasterDevice/default` and gatekeeper@1.0 `IGatekeeper/default`.
+3. **No framework VINTF manifest.** keystore2 then died with
+   `Check failed: serviceManager.get() Failed to get ServiceManager (at km_compat.cpp:1354)`:
+   its `libkm_compat_service.so` asks hwservicemanager for
+   `android.hidl.manager@1.2::IServiceManager/default`, which is declared only in the
+   framework manifest. The ramdisk had no `/system/etc/vintf/manifest.xml`.
+   Fix: `recovery/root/system/etc/vintf/manifest.xml` (2,992 B, sha256 `1ca6a12d…`),
+   a verbatim copy of AOSP `system/libhidl/vintfdata/manifest.xml`; it also enables loading
+   the `/system/etc/vintf/manifest/android.system.keystore2-service.xml` fragment.
+
+With all three in the ramdisk, a cold boot reaches the main menu
+(`/tmp/recovery.log`: `I:Set page: 'main2'`), keystore2 is running, and
+`vendor.sys.listeners.registered=true`. `verify_device_tree.py` checks the declarations in
+both manifests and `libion.recovery` in `device.mk`; `verify_twrp_image.py` checks the three
+ramdisk entries (`system/lib64/libion.so`, `vendor/etc/vintf/manifest.xml`,
+`system/etc/vintf/manifest.xml`). Rebuilt image: `twrp-3.7.1_12-juniper.img` 36,106,240 B
+sha256 `5cf4c2e8…`, testkey-signed `recovery_twrp.img` sha256 `bb96ba68…` (see
+`root/avb_unlock/README.md`).
 
 ## Deviations from `refs/twrp_build_plan.md`
 
@@ -227,9 +276,11 @@ access):
   but has no GUI display/backup entry.
 * **Exec bits** are lost when copying from NTFS to WSL; run the `chmod` in the
   copy step.
-* **Not validated**: no build or device test was performed (no adb, no phone
-  access). Blob hashes prove only what was extracted locally, not that a build
-  links/loads on the device.
+* **Validated on device (2026-12-21)**: the tree was built in WSL2 Debian
+  (`wsl_twrp_build_debian.sh`, 48/48 verifier checks) and booted on the locked
+  phone as a testkey-signed image (`bb96ba68…`); cold boot reaches the TWRP
+  main menu. Earlier items above that were open at design time (SD/OTG nodes,
+  firmware mount, system.prop) remain as noted unless listed in `debug_state.md`.
 * `PLATFORM_VERSION := 16.1.0` / `PLATFORM_SECURITY_PATCH := 2099-12-31` are
   copied ginkgo idioms; their effect on the 12.1 tree was not build-tested.
 
@@ -240,13 +291,14 @@ cd device_tree_juniper
 python -I verify_device_tree.py
 ```
 
-Checks 52 items: file inventory, prebuilt sizes/sha256 vs embedded values and
+Checks 54 items: file inventory, prebuilt sizes/sha256 vs embedded values and
 vs the workspace source artifacts (`../root/firmware/boot_kernel.bin`,
 `../refs/_dtb_split/`, `../refs/_dtbo_trimmed.img`, `../refs/_dtb.bin`), dtb
 count/order/FDT magic, BoardConfig values and referenced paths, makefile
-cross-references, both fstab files and their agreement with
-`../device_tree_extracted/partitions/by_name_sizes.txt`, init script
-directives, blob sha256 manifest, aarch64 ELF + `DT_NEEDED` closure, and the
-root mirrors. Prints a PASS/FAIL table; exit 0 only if all pass. If the
-workspace sources are absent it falls back to the embedded hashes for the
-prebuilts.
+cross-references (`libion` + `libion.recovery`), both fstab files and their
+agreement with `../device_tree_extracted/partitions/by_name_sizes.txt`, init
+script directives, blob sha256 manifest, aarch64 ELF + `DT_NEEDED` closure,
+the two VINTF manifests (device type with keymaster@4.0 + gatekeeper@1.0
+default; framework type with android.hidl.manager@1.2 default), and the root
+mirrors. Prints a PASS/FAIL table; exit 0 only if all pass. If the workspace
+sources are absent it falls back to the embedded hashes for the prebuilts.

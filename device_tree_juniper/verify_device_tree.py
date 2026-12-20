@@ -299,6 +299,8 @@ REQUIRED_FILES = [
     "recovery/root/init.recovery.usb.rc",
     "recovery/root/system/etc/twrp.flags",
     "recovery/root/system/etc/recovery.fstab",
+    "recovery/root/system/etc/vintf/manifest.xml",
+    "recovery/root/vendor/etc/vintf/manifest.xml",
     "recovery.fstab",
     "twrp.flags",
     "README_BUILD.md",
@@ -668,9 +670,13 @@ def check_makefiles(tree):
         bad.append("PRODUCT_USE_DYNAMIC_PARTITIONS")
     if "qcom_decrypt" not in dmk or "qcom_decrypt_fbe" not in dmk:
         bad.append("qcom_decrypt packages")
+    if not re.search(r"(?m)^\s*libion(?:\s*\\)?\s*$", dmk):
+        bad.append("libion package (qseecomd DT_NEEDED)")
+    if not re.search(r"(?m)^\s*libion\.recovery(?:\s*\\)?\s*$", dmk):
+        bad.append("libion.recovery package (recovery ramdisk variant)")
     if "PRODUCT_RETROFIT_DYNAMIC_PARTITIONS" in dmk:
         bad.append("retrofit set (forbidden)")
-    add("makefiles", "device.mk: API 29, dynamic partitions, qcom_decrypt(_fbe)", not bad,
+    add("makefiles", "device.mk: API 29, dynamic partitions, qcom_decrypt(_fbe), libion(.recovery)", not bad,
         "ok" if not bad else "; ".join(bad))
     amk = text_of(tree / "Android.mk")
     ok = "all-makefiles-under" in amk and "TARGET_DEVICE),juniper" in amk
@@ -820,7 +826,7 @@ def check_blobs(tree, ws):
     def verify_group(paths, label):
         bad, missing = [], []
         for rel in paths:
-            size, digest, _src = BLOBS[rel]
+            size, digest, _ = BLOBS[rel]
             p = tree / "recovery/root" / rel
             if not p.is_file():
                 missing.append(rel)
@@ -840,7 +846,7 @@ def check_blobs(tree, ws):
 
     # root/device cross check where a copy exists
     bad, checked = [], 0
-    for rel, (_size, digest, srcname) in BLOBS.items():
+    for rel, (_, digest, srcname) in BLOBS.items():
         if not srcname:
             continue
         src = ws / "root/device" / srcname
@@ -881,6 +887,52 @@ def check_blobs(tree, ws):
         not missing_needed, "ok" if not missing_needed else "unresolved: " + ", ".join(sorted(missing_needed)))
 
 
+def _vintf_hals(path):
+    """Parse a VINTF manifest/fragment; return (type, {(hal, version, interface, instance)})."""
+    import xml.etree.ElementTree as ET
+    root = ET.parse(str(path)).getroot()
+    hals = set()
+    for hal in root.findall("hal"):
+        name = (hal.findtext("name") or "").strip()
+        version = (hal.findtext("version") or "").strip()
+        for it in hal.findall("interface"):
+            iname = (it.findtext("name") or "").strip()
+            for inst in it.findall("instance"):
+                hals.add((name, version, iname, (inst.text or "").strip()))
+        for fq in hal.findall("fqname"):
+            t = (fq.text or "").strip()
+            if t.startswith("@") and "::" in t and "/" in t:
+                v, rest = t[1:].split("::", 1)
+                iname, inst = rest.split("/", 1)
+                hals.add((name, v, iname, inst))
+    return root.get("type"), hals
+
+
+def check_vintf(tree):
+    """Ramdisk VINTF manifests needed for HIDL registration + IServiceManager::getService()."""
+    vm = tree / "recovery/root/vendor/etc/vintf/manifest.xml"
+    try:
+        vtype, vhals = _vintf_hals(vm)
+        need = {("android.hardware.keymaster", "4.0", "IKeymasterDevice", "default"),
+                ("android.hardware.gatekeeper", "1.0", "IGatekeeper", "default")}
+        vok = vtype == "device" and need <= vhals
+        add("vintf", "vendor manifest: device type, keymaster@4.0 + gatekeeper@1.0 default", vok,
+            "ok" if vok else "type=%s missing=%s" % (vtype, sorted(need - vhals)))
+    except Exception as e:  # noqa: BLE001 - report parse errors as failed checks
+        add("vintf", "vendor manifest: device type, keymaster@4.0 + gatekeeper@1.0 default", False,
+            "parse error: %s" % e)
+    sm = tree / "recovery/root/system/etc/vintf/manifest.xml"
+    try:
+        stype, shals = _vintf_hals(sm)
+        need = {("android.hidl.manager", "1.2", "IServiceManager", "default")}
+        sok = stype == "framework" and need <= shals
+        add("vintf", "framework manifest: framework type, android.hidl.manager@1.2 default", sok,
+            "ok" if sok else "type=%s missing=%s" % (stype, sorted(need - shals)))
+    except Exception as e:  # noqa: BLE001 - report parse errors as failed checks
+        add("vintf", "framework manifest: framework type, android.hidl.manager@1.2 default", False,
+            "parse error: %s" % e)
+
+
 def check_plan_version_guard(tree):
     """README must document the A5 correction and twrp-common caveat."""
     readme = tree / "README_BUILD.md"
@@ -911,6 +963,7 @@ def main():
     bc = read_mk(tree / "BoardConfig.mk") if (tree / "BoardConfig.mk").is_file() else {}
     check_init(tree, bc)
     check_blobs(tree, ws)
+    check_vintf(tree)
     check_plan_version_guard(tree)
 
     # Print PASS/FAIL table
