@@ -1,0 +1,20 @@
+R3-103 boot-test pair — built 2026-12-21 15:53 local (NOT FLASHED; do not flash before R3-95 diagnosis)
+====================================================================================================
+Builder : agents_out/_r3_boottest/build_boot_k37test.py (runbook Step C), rc=0, "ALL CHECKS PASSED"
+Kernel  : agents_out/_r3_103/Image.gz                       11,035,191 B  sha256 94e9d8dfaed9b9f8d6729048a55bae77c44c25ced33db33d8e068e6ee21f69da
+Boot    : agents_out/_r3_boottest/out_r3_103/boot_r3_103.img 12,394,496 B  sha256 5268e2510980eedd78897123d83f1ad0f6942b34b865253a84c15917efeb75bc
+          (12,394,496 = 3,026 x 4096; image_size=12394496; header kernel_size=11,035,191, ramdisk 833,898, dtb 512,494)
+Vbmeta  : agents_out/_r3_boottest/out_r3_103/vbmeta_r3_103.img 65,536 B   sha256 57eb253c146cfbed729b06e16efe8e026bc0e716288b0199a952279efea6e9f1
+          top blob 4800 B sha256 4475b5d6ecb3860607cb570748b19eeb165ea2301355f00c55099c60c9710d9d
+          HASH boot: image_size=12,394,496 salt dc82a720... digest 721a927706817661eb20fc76ff7da82aa7b82e51864bc3d1b0fe4943ad80a982
+          Structurally identical to vbmeta_new.img except HASH boot image_size/digest + auth hash + RRSIG (575 bytes).
+          Independent descriptor check: agents_out/_keycheck/parse_vbmeta.py -> AVB0 v1.0 alg 2, 11 descriptors
+          (CHAIN recovery, CHAIN vbmeta_system, 6 PROPERTY, HASH boot, HASH dtbo, HASHTREE vendor), stored hash MATCH,
+          pk blob 7728e30f... (testkey), rollback 0, flags 0.
+Expected ro.boot.vbmeta.digest (top 4800 || recovery blob 387292e4... from TWRP ed3580d5... || vbmeta_system blob 9789ef9a...):
+          a130260128a89ac22561957696fb4195aeb32d64990534d28d3e373e06cbcdc8
+          (formula sanity: with vbmeta_new top blob -> 31487b68... = the digest observed on the phone after rollback)
+Flash (runbook Step D, from TWRP, S=1387a80d0013): push to /tmp, verify sha256 on device, dd bs=4096 img->boot then
+          vbmeta->/dev/block/by-name/vbmeta, readback hash count=3026 blocks + 16 blocks, zero misc first 4096 B
+          (misc sha256 30e14955...), adb reboot. Pre-flash state must be boot_new 8c596295... + vbmeta_new d4f0e03a...
+Rollback assets on phone /data/local/tmp (verified after recovery): boot_new.img 8c596295..., vbmeta_new.img d4f0e03a...
