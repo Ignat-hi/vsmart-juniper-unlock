@@ -98,8 +98,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.vibrator.service
 
-# WiFi (AIDL wpa_supplicant/hostapd + wifi-service; stock vendor WCNSS_qcom_cfg.ini
-# must be kept — see README gap: currently not in proprietary-files.txt, add it)
+# WiFi (AIDL wpa_supplicant/hostapd + wifi-service — R3-14 §4.1; same package list as
+# LineageOS 23.2 sm6125-common common.mk L271-279).
+# The stock vendor wifi configs are already in proprietary-files.txt (active):
+#   vendor/etc/wifi/WCNSS_qcom_cfg.ini;SYMLINK=vendor/firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini
+#   vendor/etc/wifi/grippower.info;SYMLINK=vendor/firmware/wlan/qca_cld/grippower.info
+#   wpa_supplicant.conf / wpa_supplicant_overlay.conf / p2p_supplicant_overlay.conf
+# and are installed by juniper-vendor.mk (the two ;SYMLINK= entries become the generated
+# modules vendor_firmware_wlan_qca_cld_{WCNSS_qcom_cfg_ini,grippower_info}, already in
+# juniper-vendor.mk PRODUCT_PACKAGES).
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     hostapd \
@@ -108,8 +115,11 @@ PRODUCT_PACKAGES += \
     wpa_supplicant \
     wpa_supplicant.conf
 
+# Only the persist MAC symlink is device-side (target outside /vendor cannot be written
+# as ;SYMLINK=): defined in device/vsmart/juniper/Android.bp. Do NOT add
+# firmware_WCNSS_qcom_cfg.ini_symlink here — that name is undefined and the same
+# installed_location is already provided by vendor_firmware_wlan_qca_cld_WCNSS_qcom_cfg_ini.
 PRODUCT_PACKAGES += \
-    firmware_WCNSS_qcom_cfg.ini_symlink \
     firmware_wlan_mac.bin_symlink
 
 # Mount points for the stock vendor fstab entries

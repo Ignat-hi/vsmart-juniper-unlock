@@ -278,6 +278,95 @@ for fn in ("AndroidProducts.mk", "crdroid_juniper.mk", "lineage_juniper.mk", "Bo
 check("no active xiaomi/ginkgo/willow references in build files", not bad, "; ".join(bad[:4]))
 
 # ---------------------------------------------------------------------------
+# 7. Kernel prebuilt wiring, device Soong namespace, WLAN symlinks (R3-109)
+# ---------------------------------------------------------------------------
+# 7a. device/vsmart/juniper/Android.bp — vendor Android.bp imports this namespace
+#     (Soong errors when an imported namespace does not exist).
+dbp_path = os.path.join(DEV, "Android.bp")
+check("device/vsmart/juniper/Android.bp exists (soong_namespace imported by vendor Android.bp)",
+      os.path.isfile(dbp_path) and re.search(r"^\s*soong_namespace\s*\{", read(dbp_path), re.M) is not None)
+dbp = active(read(dbp_path)) if os.path.isfile(dbp_path) else ""
+check("device Android.bp: install_symlink firmware_wlan_mac.bin_symlink -> /mnt/vendor/persist/wlan_mac.bin",
+      'name: "firmware_wlan_mac.bin_symlink"' in dbp and
+      'installed_location: "firmware/wlan/qca_cld/wlan_mac.bin"' in dbp and
+      'symlink_target: "/mnt/vendor/persist/wlan_mac.bin"' in dbp)
+check("device Android.bp does not redefine firmware_WCNSS_qcom_cfg.ini_symlink (vendor-generated module covers it)",
+      "firmware_WCNSS_qcom_cfg.ini_symlink" not in dbp)
+check("device-common.mk active: one device symlink (firmware_wlan_mac.bin_symlink), WCNSS symlink left to vendor",
+      "firmware_wlan_mac.bin_symlink" in active_dcm and
+      "firmware_WCNSS_qcom_cfg.ini_symlink" not in active_dcm)
+check("vendor Android.bp defines vendor_firmware_wlan_qca_cld_WCNSS_qcom_cfg_ini + grippower_info symlinks",
+      'name: "vendor_firmware_wlan_qca_cld_WCNSS_qcom_cfg_ini"' in bp and
+      'name: "vendor_firmware_wlan_qca_cld_grippower_info"' in bp)
+check("juniper-vendor.mk PRODUCT_PACKAGES includes both vendor-generated wlan symlink modules",
+      "vendor_firmware_wlan_qca_cld_WCNSS_qcom_cfg_ini \\" in vmk and
+      "vendor_firmware_wlan_qca_cld_grippower_info \\" in vmk)
+pf_text = read(pf) if os.path.isfile(pf) else ""
+check("WCNSS_qcom_cfg.ini active in blob list with ;SYMLINK=vendor/firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini",
+      "vendor/etc/wifi/WCNSS_qcom_cfg.ini;SYMLINK=vendor/firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini" in pf_text)
+check("device-common.mk keeps the A16 AIDL wifi package list (wifi-service, hostapd, wpa_supplicant, libwifi-hal-*)",
+      all(s in active_dcm for s in ("android.hardware.wifi-service", "hostapd",
+                                     "libwifi-hal-ctrl", "libwifi-hal-qcom", "wpa_supplicant")))
+
+# 7b. BoardConfig kernel prebuilt wiring (AOSP 16 board_config.mk + LOS 23.2 kernel.mk)
+check("BoardConfig: BOARD_KERNEL_IMAGE_NAME == Image.gz", mkval(bc, "BOARD_KERNEL_IMAGE_NAME") == "Image.gz")
+check("BoardConfig: BOARD_INCLUDE_DTB_IN_BOOTIMG := true", mkval(bc, "BOARD_INCLUDE_DTB_IN_BOOTIMG") == "true")
+check("BoardConfig: BOARD_PREBUILT_DTBIMAGE_DIR -> $(DEVICE_PATH)/prebuilts/kernel/dtb",
+      mkval(bc, "BOARD_PREBUILT_DTBIMAGE_DIR") == "$(DEVICE_PATH)/prebuilts/kernel/dtb")
+check("BoardConfig: BOARD_PREBUILT_DTBOIMAGE -> $(DEVICE_PATH)/prebuilts/kernel/dtbo.img",
+      mkval(bc, "BOARD_PREBUILT_DTBOIMAGE") == "$(DEVICE_PATH)/prebuilts/kernel/dtbo.img")
+check("BoardConfig: BOARD_INCLUDE_RECOVERY_DTBO := true", mkval(bc, "BOARD_INCLUDE_RECOVERY_DTBO") == "true")
+check("BoardConfig: BOARD_RAMDISK_USE_LZ4 := false", mkval(bc, "BOARD_RAMDISK_USE_LZ4") == "false")
+check("BoardConfig: TARGET_KERNEL_SOURCE unset (prebuilt branch of kernel.mk)",
+      mkval(bc, "TARGET_KERNEL_SOURCE") is None)
+check("prebuilts/PREBUILTS.md + prebuilts/stage_prebuilts.sh exist",
+      os.path.isfile(os.path.join(DEV, "prebuilts", "PREBUILTS.md")) and
+      os.path.isfile(os.path.join(DEV, "prebuilts", "stage_prebuilts.sh")))
+
+# 7c. artifacts: source files must match the hashes documented in PREBUILTS.md; staged
+#     payloads (optional, created by stage_prebuilts.sh) must match when present.
+K_IMG_SRC = os.path.join(WS, "agents_out", "_r3_103", "Image.gz")
+K_IMG_SHA = "94e9d8dfaed9b9f8d6729048a55bae77c44c25ced33db33d8e068e6ee21f69da"
+K_DTBO_SRC = os.path.join(WS, "device_tree_juniper", "prebuilt", "dtbo.img")
+K_DTBO_SHA = "79b1fa6a6b89c9d962a331894612312fedc73d71130e4489997fbac28a8b4498"
+K_DTBD_SRC = os.path.join(WS, "device_tree_juniper", "prebuilt", "dtb")
+K_DTB_SHA = "1fd9acf560d9fcee2ec79fdd9f7c747b92d473e8a9fe65afffe61cb3d3eeacc8"
+
+
+def dtb_concat_sha(d):
+    names = sorted(f for f in os.listdir(d) if f.endswith(".dtb"))
+    if len(names) != 9:
+        return None
+    h = hashlib.sha256()
+    for n in names:
+        with open(os.path.join(d, n), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()
+
+
+check("kernel source agents_out/_r3_103/Image.gz == sha256 94e9d8df...",
+      os.path.isfile(K_IMG_SRC) and sha256(K_IMG_SRC) == K_IMG_SHA)
+check("dtbo source device_tree_juniper/prebuilt/dtbo.img == sha256 79b1fa6a...",
+      os.path.isfile(K_DTBO_SRC) and sha256(K_DTBO_SRC) == K_DTBO_SHA)
+check("dtb source device_tree_juniper/prebuilt/dtb/ = 9 stock DTBs, concat sha256 1fd9acf5...",
+      os.path.isdir(K_DTBD_SRC) and dtb_concat_sha(K_DTBD_SRC) == K_DTB_SHA)
+
+st_k = os.path.join(DEV, "prebuilts", "kernel")
+st_img = os.path.join(st_k, "Image.gz")
+st_dtbo = os.path.join(st_k, "dtbo.img")
+st_dtb = os.path.join(st_k, "dtb")
+check("staged Image.gz (if present) == R3-103 sha256",
+      (not os.path.isfile(st_img)) or sha256(st_img) == K_IMG_SHA,
+      "staged" if os.path.isfile(st_img) else "not staged")
+check("staged dtbo.img (if present) == trimmed stock table sha256",
+      (not os.path.isfile(st_dtbo)) or sha256(st_dtbo) == K_DTBO_SHA,
+      "staged" if os.path.isfile(st_dtbo) else "not staged")
+check("staged dtb/ (if present) = 00..08.dtb concat sha256 1fd9acf5...",
+      (not (os.path.isdir(st_dtb) and any(f.endswith(".dtb") for f in os.listdir(st_dtb))))
+      or dtb_concat_sha(st_dtb) == K_DTB_SHA,
+      "staged" if os.path.isdir(st_dtb) else "not staged")
+
+# ---------------------------------------------------------------------------
 # Summary
 # ---------------------------------------------------------------------------
 npass = sum(1 for _, ok, _ in results if ok)

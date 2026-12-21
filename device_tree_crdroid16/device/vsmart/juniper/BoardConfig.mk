@@ -150,10 +150,15 @@ BOARD_AVB_ENABLE := false
 # The stock vendor image already ships its own device manifest + compatibility
 # matrix (vendor/etc/vintf/{manifest.xml,compatibility_matrix.xml}, target-level 4)
 # as part of the validated blob list — R3-06 Option B keeps that vendor side
-# byte-faithful. Do NOT add DEVICE_MANIFEST_FILE / DEVICE_MATRIX_FILE here or
-# the build would collide with the stock files at /vendor/etc/vintf/.
-# The A16 framework compatibility matrix treats level>=5 matrices as optional,
-# so the level-4 stock vendor manifest is accepted (R3-80 §2).
+# byte-faithful for now. Do NOT add DEVICE_MANIFEST_FILE / DEVICE_MATRIX_FILE
+# here: the build would collide with the stock files at /vendor/etc/vintf/.
+# R3-109 §C: this is NOT an A16-clean final state. A16 ships no FCM level-4
+# matrix (only 5,6,7,8,202404,202504,202604), libvintf checkDeprecation()
+# errors "Cannot find framework matrix at FCM version 4", and the stock device
+# matrix <vendor-ndk>29 is rejected by the A16 framework (30..34, R3-91 F2).
+# Replace with a target-level 7 device manifest (LOS 23.2 sm6125-common
+# convention, R3-88 P0-06) before the first full build — see
+# agents_out/r3_109_tree_gaps.md §C.
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
