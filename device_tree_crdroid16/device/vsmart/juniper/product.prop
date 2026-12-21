@@ -1,0 +1,6 @@
+# Vsmart Joy 4 (juniper) — product properties (crDroid 16)
+# Stock /odm/etc/build.prop carried ro.vendor.qti.va_odm.support=1 (and the
+# Android 10 build-id block, which must NOT be carried). The stock
+# vendor/odm/etc/build.prop blob is kept in vendor/vsmart/juniper; this file
+# only carries the non-build-id values known to matter to framework detection.
+ro.vendor.qti.va_odm.support=1

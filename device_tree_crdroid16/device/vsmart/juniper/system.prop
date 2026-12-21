@@ -1,0 +1,31 @@
+# Vsmart Joy 4 (juniper) — system properties for crDroid 16.
+#
+# Ported from the stock /system/build.prop (device_tree_extracted/props/system_build.prop):
+# the device/vinsmart/qssi_juniper/system.prop block + ADDITIONAL_BUILD_PROPERTIES,
+# minus: ro.product.property_source_order (A16 rejects the `csc` source — R3-50 §4.1),
+# persist.sys.timezone (stock OPN Asia/Ho_Chi_Minh; RUS value set in device.mk),
+# ro.boot.hardware.nfc=false (stock vendor prop, occluded by ro.boot.nfc=true).
+# Identity props (ro.product.name=juniper_rus, ro.product.locale=ru-RU, ro.csc.carrier=RUS,
+# persist.sys.timezone=Europe/Moscow) live in PRODUCT_SYSTEM_PROPERTIES in device.mk (R3-50 §5.3).
+#
+vendor.camera.aux.packagelist=org.codeaurora.snapcam
+persist.vendor.camera.privapp.list=org.codeaurora.snapcam
+persist.camera.privapp.list=org.codeaurora.snapcam
+persist.vendor.camera.expose.aux=1
+persist.vendor.overlay.izat.optin=rro
+persist.vendor.sensors.enable.mag_filter=true
+debug.stagefright.ccodec=1
+persist.vendor.radio.gyro.xbias=0
+persist.vendor.radio.gyro.ybias=0
+persist.vendor.radio.gyro.zbias=0
+persist.vendor.qcom.bluetooth.a2dp_offload_cap=sbc-aptx-aptxhd-aac-ldac-aptxadaptive
+persist.vendor.btstack.a2dp_offload_cap=sbc-aptx-aptxhd-aac-ldac-aptxadaptive
+ro.com.google.clientidbase=android-vsmart
+persist.vendor.camera.is_type=4
+persist.vendor.camera.is_type_preview=4
+vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.vinsmart.camera,com.vinsmart.camera.debug
+persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.vinsmart.camera,com.vinsmart.camera.debug
+persist.camera.privapp.list=org.codeaurora.snapcam,com.vinsmart.camera,com.vinsmart.camera.debug
+ro.treble.enabled=true
+net.bt.name=Android
+ro.vendor.qti.va_aosp.support=1

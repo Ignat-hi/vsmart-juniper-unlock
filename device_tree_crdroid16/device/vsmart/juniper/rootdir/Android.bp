@@ -1,0 +1,23 @@
+//
+// Copyright (C) 2026 The crDroid Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// fstab — installed to /vendor/etc/fstab.qcom (same pattern as LOS 23.2 ginkgo)
+prebuilt_etc {
+    name: "fstab.qcom",
+    src: "etc/fstab.qcom",
+    vendor: true,
+}
+
+// Device init — installed to /vendor/etc/init/init.juniper.rc.
+// NOTE: init parses every *.rc directly inside /vendor/etc/init/, so no import
+// line is needed (the stock /vendor/etc/init/hw/init.qcom.rc blob does NOT import
+// init.device.rc; that import only exists in LOS' own sm6125-common init.qcom.rc).
+prebuilt_etc {
+    name: "init.juniper.rc",
+    src: "etc/init.juniper.rc",
+    vendor: true,
+    sub_dir: "init",
+}

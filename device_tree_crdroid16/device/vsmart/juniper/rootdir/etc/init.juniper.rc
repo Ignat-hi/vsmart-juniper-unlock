@@ -1,0 +1,17 @@
+# Vsmart Joy 4 (juniper) — device-specific init additions for crDroid 16.
+#
+# The stock vendor /vendor/etc/init/hw/init.qcom.rc, init.target.rc and the whole
+# /vendor/etc/init/*.rc set are shipped as stock blobs (R3-88 P1-09 option (a)),
+# so this file only carries juniper device-tree additions that are safe to layer
+# on top of the stock vendor init:
+#   - NFC SKU gating is already done by the stock vendor init.nfc.sec.rc blob
+#     (on init && property:ro.boot.nfc=true -> sets ro.boot.product.hardware.sku=nfc);
+#     the check below only logs the SKU for debugging.
+#   - /odm -> /vendor/odm symlinks: recreated by AOSP-16 create_root_structure.mk
+#     (R3-50 §4.2), so nothing to do here.
+#   - touch firmware, aw882xx, Vsmart vsm sysfs, TID: the stock vendor rc covers
+#     them; juniper-specific additions are TODO once the phone is back (P3).
+#
+
+on property:ro.boot.product.hardware.sku=nfc
+    setprop persist.hardware.sku nfc

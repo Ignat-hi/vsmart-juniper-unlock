@@ -1,0 +1,91 @@
+PASS  proprietary-files.txt exists
+PASS  proprietary-files.txt == R3-96 validated fixed list (sha256)  -- 493eeea614d8351c
+PASS  proprietary-files.txt has 3329 non-comment entries  -- got 3329
+PASS  ODM NFC manifest is in blob list (vendor/odm/etc/vintf/manifest_nfc.xml)
+PASS  no csc-partition blobs (active lines: no csc/... or vendor/csc/ paths; odm/csc allowed)
+PASS  vendor/vsmart/juniper/Android.bp exists and non-empty  -- 1759365 B
+PASS  vendor/vsmart/juniper/Android.mk exists and non-empty  -- 80 B
+PASS  vendor/vsmart/juniper/BoardConfigVendor.mk exists and non-empty  -- 50 B
+PASS  vendor/vsmart/juniper/juniper-vendor.mk exists and non-empty  -- 148752 B
+PASS  vendor Android.bp declares soong_namespace with device/vsmart/juniper + vendor/vsmart/juniper
+PASS  juniper-vendor.mk adds PRODUCT_SOONG_NAMESPACES += vendor/vsmart/juniper
+PASS  juniper-vendor.mk has PRODUCT_COPY_FILES for proprietary/vendor/...
+PASS  juniper-vendor.mk is named for juniper (no xiaomi/ginkgo paths)
+PASS  device/vsmart/juniper/extract-files.py exists
+PASS  device/vsmart/juniper/setup-makefiles.py exists
+PASS  AndroidProducts.mk lists crdroid_juniper.mk and lineage_juniper.mk
+PASS  lineage_juniper.mk inherits crdroid_juniper.mk
+PASS  crdroid_juniper.mk: PRODUCT_NAME := crdroid_juniper
+PASS  crdroid_juniper.mk: PRODUCT_DEVICE := juniper
+PASS  crdroid_juniper.mk: brand/manufacturer vsmart + model Joy 4
+PASS  crdroid_juniper.mk: core_64_bit + full_base_telephony + common_full_phone + device.mk
+PASS  crdroid_juniper.mk -> device.mk -> vendor/vsmart/juniper/juniper-vendor.mk (inherit chain)
+PASS  device.mk: PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PASS  device.mk: PRODUCT_BUILD_SUPER_PARTITION := true
+PASS  device.mk: PRODUCT_SHIPPING_API_LEVEL := 29
+PASS  device.mk: A-only (no AB_OTA_UPDATER / no VIRTUAL_AB)
+PASS  device.mk: RUS identity props (ro.product.name=juniper_rus, ro.csc.carrier=RUS, ru-RU, Europe/Moscow)
+PASS  no ro.product.property_source_order in active mk lines
+PASS  product.prop has ro.vendor.qti.va_odm.support=1
+PASS  device-common.mk active lines have no Xiaomi-only packages
+PASS  device-common.mk does not copy frameworks permissions/audio xmls into /vendor (blob collision)
+PASS  device-common.mk active lines: no android.hardware.audio@7.0-impl / ipacm / drm-service.clearkey
+PASS  device-common.mk includes camera AIDL provider + camera.qcom
+PASS  device-common.mk includes AIDL light + vibrator + health + thermal
+PASS  camera shim present (camera/Android.bp + camera.cpp)
+PASS  config.fs exists (TARGET_FS_CONFIG_GEN)
+PASS  vendor.prop / system.prop exist and non-empty
+PASS  BoardConfig: TARGET_ARCH := arm64
+PASS  BoardConfig: TARGET_ARCH_VARIANT := armv8-a + TARGET_CPU_VARIANT := cortex-a73 (ref sm6125-common)
+PASS  BoardConfig: TARGET_BOARD_PLATFORM := trinket
+PASS  BoardConfig: TARGET_OTA_ASSERT_DEVICE = juniper,juniper_rus,juniper_open
+PASS  BoardConfig: BOARD_KERNEL_CMDLINE == stock 322-char string  -- len=322 (stock len=322)
+PASS  stock cmdline is a verbatim substring of the live /proc/cmdline dump
+PASS  BoardConfig: kernel cmdline matches the TWRP tree's stock cmdline
+PASS  BoardConfig: BOARD_KERNEL_BASE matches TWRP tree (0x00000000)
+PASS  BoardConfig: BOARD_KERNEL_PAGESIZE matches TWRP tree (4096)
+PASS  BoardConfig: BOARD_KERNEL_OFFSET matches TWRP tree (0x00008000)
+PASS  BoardConfig: BOARD_RAMDISK_OFFSET matches TWRP tree (0x01000000)
+PASS  BoardConfig: BOARD_KERNEL_TAGS_OFFSET matches TWRP tree (0x00000100)
+PASS  BoardConfig: BOARD_DTB_OFFSET matches TWRP tree (0x01f00000)
+PASS  BoardConfig: BOARD_BOOTIMG_HEADER_VERSION matches TWRP tree (2)
+PASS  BoardConfig: TARGET_PREBUILT_KERNEL -> $(DEVICE_PATH)/prebuilts/kernel/Image.gz
+PASS  BoardConfig: prebuilts/kernel README documents Image.gz/dtbo/dtb
+PASS  BoardConfig: BOARD_SUPER_PARTITION_SIZE 4831838208
+PASS  BoardConfig: BOARD_QTI_DYNAMIC_PARTITIONS_SIZE 4827643904
+PASS  BoardConfig: dynamic partition list = system vendor product (no csc)
+PASS  BoardConfig: BOARD_SYSTEMIMAGE_PARTITION_SIZE == 1836347392
+PASS  BoardConfig: BOARD_PRODUCTIMAGE_PARTITION_SIZE == 945614848
+PASS  BoardConfig: BOARD_VENDORIMAGE_PARTITION_SIZE == 620224512
+PASS  BoardConfig: BOARD_BOOTIMAGE_PARTITION_SIZE == 67108864
+PASS  BoardConfig: BOARD_RECOVERYIMAGE_PARTITION_SIZE == 100663296
+PASS  BoardConfig: BOARD_DTBOIMG_PARTITION_SIZE == 25165824
+PASS  BoardConfig: BOARD_USERDATAIMAGE_PARTITION_SIZE == 57181810688
+PASS  super sizes cross-check vs stock super_lp_metadata.txt
+PASS  BoardConfig: TARGET_USES_PREBUILT_VENDOR_SEPOLICY := true (R3-06 Option B)
+PASS  BoardConfig: SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS -> sepolicy/private
+PASS  BoardConfig: PRODUCT_PRIVATE_SEPOLICY_DIRS -> sepolicy/product
+PASS  BoardConfig: no BOARD_VENDOR_SEPOLICY_DIRS (Option B must not add vendor rules)
+PASS  BoardConfig: BOARD_AVB_ENABLE := false
+PASS  BoardConfig: BOARD_USES_METADATA_PARTITION := true
+PASS  BoardConfig: no DEVICE_MANIFEST_FILE/DEVICE_MATRIX_FILE (stock vendor VINTF blobs kept)
+PASS  BoardConfig: BOARD_VNDK_VERSION left unset pending R3-91 (commented)
+PASS  BoardConfig: includes vendor/vsmart/juniper/BoardConfigVendor.mk
+PASS  fstab: has fileencryption=ice,wrappedkey on /data
+PASS  fstab: active lines have NO metadata_encryption= and NO keydirectory= (R3-64)
+PASS  fstab: /data is f2fs with checkpoint=fs, reservedsize=128M, quota
+PASS  fstab: system/product/vendor are logical + first_stage_mount
+PASS  fstab: no csc entry (R3-50)
+PASS  fstab: no avb= / avb_keys= flags in active lines (BOARD_AVB_ENABLE false)
+PASS  fstab: /metadata first-stage with wrappedkey,formattable
+PASS  fstab: /mnt/vendor/persist present
+PASS  fstab: zram swap entry present
+PASS  rootdir/Android.bp: prebuilt_etc fstab.qcom (vendor)
+PASS  rootdir/Android.bp: prebuilt_etc init.juniper.rc
+PASS  rootdir/etc/init.juniper.rc exists
+PASS  rootdir/etc/init.juniper.rc does not set property_source_order or csc
+PASS  sepolicy/private + sepolicy/product dirs exist with README
+PASS  overlay/README.md exists
+PASS  no active xiaomi/ginkgo/willow references in build files
+
+=== 89 checks, 89 PASS, 0 FAIL ===
