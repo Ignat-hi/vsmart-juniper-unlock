@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Juniper AutoRoot - userspace semi-permanent root prototype for Vsmart Joy 4
+  (juniper, SM6125, stock Android 10 / API 29).
+
+  * targetSdk 29  -> SELinux domain untrusted_app (execute_no_trans is allowed
+    on apk_data_file only, NOT on app_data_file; hence the exploit is shipped
+    as jniLibs/arm64-v8a/libjuniper_root_v4.so and extracted to nativeLibraryDir).
+  * INTERNET     -> AID_INET group (paranoid networking) for the exploit's
+    AF_INET UDP socket-holder spray.
+  * RECEIVE_BOOT_COMPLETED + directBootAware -> LOCKED_BOOT_COMPLETED and
+    BOOT_COMPLETED are delivered to BootReceiver.  The app must be launched
+    once after install (otherwise it stays in the stopped state and gets no
+    broadcasts).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.juniper.autoreroot">
+
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:label="@string/app_name"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:directBootAware="true"
+        android:theme="@android:style/Theme.Material.Light">
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true"
+            android:directBootAware="true">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".RootBootService"
+            android:exported="false"
+            android:directBootAware="true" />
+
+        <service
+            android:name=".LivenessJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:directBootAware="true" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

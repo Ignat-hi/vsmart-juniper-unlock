@@ -1,0 +1,12 @@
+Archive:  /mnt/c/Users/Ignat/Downloads/Experiment/vsmart/root/auto_reroot/dist/auto_reroot.apk
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     3700  1980-01-01 05:00   AndroidManifest.xml
+      568  1980-01-01 05:00   resources.arsc
+    29792  2026-12-21 14:44   classes.dex
+  1418784  2026-12-21 14:44   lib/arm64-v8a/libjuniper_root_v4.so
+      519  2026-12-21 14:44   META-INF/ANDROIDD.SF
+     1213  2026-12-21 14:44   META-INF/ANDROIDD.RSA
+      392  2026-12-21 14:44   META-INF/MANIFEST.MF
+---------                     -------
+  1454968                     7 files
