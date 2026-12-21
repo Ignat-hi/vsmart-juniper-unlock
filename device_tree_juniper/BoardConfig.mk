@@ -125,11 +125,23 @@ TW_FRAMERATE := 60
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 TW_USE_TOOLBOX := true
 TW_EXCLUDE_APEX := true
-TW_EXCLUDE_TWRPAPP := true
+# NOTE: TW_EXCLUDE_TWRPAPP is intentionally not set -- TWRP 12.1 never reads it
+# (me.twrp.twrpapp.apk and privapp-permissions-twrpapp.xml are unconditional
+# TWRP_REQUIRED_MODULES in bootable/recovery/Android.mk:502-503), so it was a
+# no-op (R3-30 audit).
 TW_INCLUDE_NTFS_3G := true
 TW_EXTRA_LANGUAGES := true
 TW_DEFAULT_LANGUAGE := en
 TW_SCREEN_BLANK_ON_BOOT := true
+# Battery: the recovery ramdisk ships only the health@2.1 HAL (no startable
+# health@2.0 service), so TWRP's GetBatteryInfo() logged "Could not find
+# 'android.hardware.health@2.0::IHealth/default'" once per second (59x in the
+# R3-30 cold-boot dmesg) and showed a fake battery level. With this flag
+# (bootable/recovery/Android.mk:390-391 -> twrp.cpp:426-456) TWRP reads
+# /sys/class/power_supply/battery/capacity and /status directly; the qpnp-smb5
+# battery psy exposes both
+# (device_tree_extracted/hardware/sysfs_graphics_backlight_leds_power.txt:78).
+TW_USE_LEGACY_BATTERY_SERVICES := true
 RECOVERY_SDCARD_ON_DATA := true
 # FBE + metadata encryption (stock: fileencryption=ice,wrappedkey)
 TW_INCLUDE_CRYPTO := true

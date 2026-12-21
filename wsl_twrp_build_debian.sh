@@ -409,6 +409,135 @@ done
 [ "$lunch_ok" -eq 1 ] || die "could not lunch a twrp_juniper target (tried: $(echo $candidates))"
 log "lunched: TARGET_PRODUCT=$TARGET_PRODUCT TARGET_DEVICE=${TARGET_DEVICE:-?} TARGET_BUILD_VARIANT=${TARGET_BUILD_VARIANT:-?} TARGET_ARCH=${TARGET_ARCH:-?}"
 
+# --------------------------------------------------------------------------- relink guard helpers
+# >>> relink-guard helpers >>>
+# Extracted verbatim by agents_out/_r3_67_scratch/test_relink_guard.sh (awk between the two
+# markers) and sourced there against a fake out/ tree; keep this block free of top-level side
+# effects. Facts behind it (2026-12-21): an incremental `mka recoveryimage` after editing
+# bootable/recovery/mtp/ffs/MtpDevHandle.cpp rebuilt out/.../system/lib64/libtwrpmtp-ffs.so
+# (patched sha256 0ad30f17…) but left recovery/root/system/lib64/libtwrpmtp-ffs.so STALE
+# (829d9aa9…) because the relink_libraries phony package (bootable/recovery/prebuilt/Android.mk
+# -> prebuilt/relink.sh, which copies TARGET_OUT_SHARED_LIBRARIES/*.so into the recovery root)
+# was not re-run. Deleting recovery/root/relink_libraries-timestamp and
+# obj/FAKE/relink_libraries_intermediates/relink_libraries-timestamp (plus the stale
+# recovery-root lib and recovery.img/ramdisk-recovery.img) and rebuilding fixed it.
+RELINK_VERIFY_LIBS_DEFAULT="libtwrpmtp-ffs.so"
+
+# relink_guard_verify_libs: print (one per line) the lib basenames whose recovery-root copy
+# must be byte-identical to out/.../system/lib64/. libtwrpmtp-ffs.so is always checked;
+# TWRP_RELINK_VERIFY_LIBS (space-separated basenames) can add more libs that relink.sh copies
+# verbatim from TARGET_OUT_SHARED_LIBRARIES. Do NOT scan all of recovery/root/system/lib64/*.so:
+# 27 of 155 .so files there are legitimate recovery variants that differ from system/lib64 by
+# design (e.g. libion.recovery, libfs_mgr.so, libunwindstack.so, libprocessgroup*.so).
+relink_guard_verify_libs() {
+  local libs="$RELINK_VERIFY_LIBS_DEFAULT ${TWRP_RELINK_VERIFY_LIBS:-}" lib out=""
+  for lib in $libs; do
+    case " $out " in *" $lib "*) continue ;; esac
+    out="$out $lib"
+  done
+  printf '%s\n' ${out# }
+}
+
+# relink_guard_preclean <out_dir> [lib...]: delete both relink_libraries-timestamp files
+# (rm -f, absent is fine and logged) so the relink_libraries phony package re-runs, and delete
+# a recovery-root copy of a verified lib only when it exists AND differs from its system/lib64
+# counterpart (never delete when the system counterpart is missing — mka has not built it yet).
+relink_guard_preclean() {
+  local out_dir="$1" lib rec sys h_rec h_sys rc=0 ts
+  shift
+  for ts in "$out_dir/recovery/root/relink_libraries-timestamp" \
+            "$out_dir/obj/FAKE/relink_libraries_intermediates/relink_libraries-timestamp"; do
+    if [ -e "$ts" ]; then
+      rm -f "$ts" && log "relink-guard: removed $ts"
+    else
+      log "relink-guard: absent (ok): $ts"
+    fi
+  done
+  for lib in "$@"; do
+    rec="$out_dir/recovery/root/system/lib64/$lib"
+    sys="$out_dir/system/lib64/$lib"
+    [ -e "$rec" ] || continue
+    if [ ! -f "$sys" ]; then
+      log "relink-guard: $lib exists only in recovery/root (no system/lib64 counterpart yet); leaving it for mka"
+      continue
+    fi
+    if cmp -s "$rec" "$sys"; then
+      log "relink-guard: $lib recovery-root copy already matches system/lib64 ($(sha256sum "$sys" | awk '{print $1}'))"
+    else
+      h_rec=$(sha256sum "$rec" | awk '{print $1}')
+      h_sys=$(sha256sum "$sys" | awk '{print $1}')
+      if rm -f "$rec"; then
+        log "relink-guard: removed STALE $rec (recovery/root sha256=$h_rec != system/lib64 sha256=$h_sys)"
+      else
+        log "WARN: relink-guard: could not remove stale $rec"
+        rc=1
+      fi
+    fi
+  done
+  return "$rc"
+}
+
+# relink_guard_check <out_dir> [lib...]: after mka, every verified lib must exist in both
+# recovery/root/system/lib64 and system/lib64 with equal sha256. Logs OK lines; on mismatch
+# logs both hashes (MISSING when absent) and returns 1.
+relink_guard_check() {
+  local out_dir="$1" rc=0 lib rec sys h_rec h_sys
+  shift
+  for lib in "$@"; do
+    rec="$out_dir/recovery/root/system/lib64/$lib"
+    sys="$out_dir/system/lib64/$lib"
+    if [ -f "$rec" ]; then h_rec=$(sha256sum "$rec" | awk '{print $1}'); else h_rec="MISSING"; fi
+    if [ -f "$sys" ]; then h_sys=$(sha256sum "$sys" | awk '{print $1}'); else h_sys="MISSING"; fi
+    if [ "$h_rec" != "MISSING" ] && [ "$h_rec" = "$h_sys" ]; then
+      log "relink-guard: OK $lib recovery/root == system/lib64 ($h_rec)"
+    else
+      log "relink-guard: MISMATCH $lib recovery/root=$h_rec system/lib64=$h_sys"
+      rc=1
+    fi
+  done
+  return "$rc"
+}
+
+# relink_guard_recovery_cmd <out_dir> [lib...]: the exact manual recovery command (also the
+# known-good sequence from the 2026-12-21 fix) to print when the auto-retry did not help.
+relink_guard_recovery_cmd() {
+  local out_dir="$1" lib
+  shift
+  printf 'cd %s && rm -f recovery/root/relink_libraries-timestamp obj/FAKE/relink_libraries_intermediates/relink_libraries-timestamp recovery.img ramdisk-recovery.img' "$out_dir"
+  for lib in "$@"; do printf ' recovery/root/system/lib64/%s' "$lib"; done
+  printf ' && mka -j%s recoveryimage\n' "${JOBS:-12}"
+}
+
+# relink_guard_build_recoveryimage <out_dir> <mka-runner-fn> [lib...]: preclean -> runner ->
+# check; on mismatch preclean again, remove the already-built recovery.img and
+# ramdisk-recovery.img so the ramdisk is repacked, re-run the runner ONCE (bounded), re-check.
+# Returns 0 when the recovery-root libs match (or after a successful auto-retry), non-zero when
+# they are still stale after the single retry (the runner itself calls die on mka failure).
+relink_guard_build_recoveryimage() {
+  local out_dir="$1" runner="$2" libs=() lib
+  shift 2
+  for lib in "$@"; do libs+=("$lib"); done
+  relink_guard_preclean "$out_dir" "${libs[@]}" || return 1
+  "$runner" || return 1
+  if relink_guard_check "$out_dir" "${libs[@]}"; then
+    log "relink-guard: recovery-ramdisk libs match system/lib64"
+    return 0
+  fi
+  log "relink-guard: recovery-ramdisk lib MISMATCH after mka; auto-retry once (relink timestamps + stale libs + recovery.img/ramdisk-recovery.img, rebuild)"
+  relink_guard_preclean "$out_dir" "${libs[@]}" || return 1
+  rm -f "$out_dir/recovery.img" "$out_dir/ramdisk-recovery.img"
+  log "relink-guard: removed $out_dir/recovery.img and $out_dir/ramdisk-recovery.img for a clean relink"
+  "$runner" || return 1
+  if relink_guard_check "$out_dir" "${libs[@]}"; then
+    log "relink-guard: recovery-ramdisk libs match system/lib64 after auto-retry"
+    return 0
+  fi
+  log "relink-guard: recovery-ramdisk libs STILL STALE after one auto-retry"
+  log "relink-guard: manual recovery command: $(relink_guard_recovery_cmd "$out_dir" "${libs[@]}")"
+  return 1
+}
+# <<< relink-guard helpers <<<
+
 # --------------------------------------------------------------------------- build
 CURRENT_STEP="build"
 JOBS="${TWRP_JOBS:-}"
@@ -418,16 +547,32 @@ if [ -z "$JOBS" ]; then
   log "TWRP_JOBS unset: using -j$JOBS (nproc=$nproc_n, capped at 12 per plan §4 for WSL2 default ~50% RAM)"
 fi
 export ALLOW_MISSING_DEPENDENCIES=true
-log "starting: mka -j$JOBS recoveryimage (log: $BUILD_LOG)"
-set +u
-mka -j"$JOBS" recoveryimage 2>&1 | tee -a "$BUILD_LOG"
-mkrc=${PIPESTATUS[0]}
-set -u
-[ "$mkrc" -eq 0 ] || die "mka recoveryimage failed rc=$mkrc"
 
 OUT_DIR="$WORKDIR/out/target/product/juniper"
 RECOVERY_IMG="$OUT_DIR/recovery.img"
 RAMDISK_IMG="$OUT_DIR/ramdisk-recovery.img"
+
+MKA_RC=0
+run_mka_recoveryimage() {
+  log "starting: mka -j$JOBS recoveryimage (log: $BUILD_LOG)"
+  set +u
+  mka -j"$JOBS" recoveryimage 2>&1 | tee -a "$BUILD_LOG"
+  MKA_RC=${PIPESTATUS[0]}
+  set -u
+  [ "$MKA_RC" -eq 0 ] || die "mka recoveryimage failed rc=$MKA_RC"
+  return 0
+}
+
+# R3-67 guard: preclean relink timestamps + stale recovery-root lib -> mka -> assert that every
+# verified recovery/root/system/lib64 lib has the same sha256 as its system/lib64 counterpart;
+# on mismatch auto-retry ONCE (timestamps + stale libs + recovery.img/ramdisk-recovery.img) and
+# then die with both hashes + the exact manual recovery command. See relink-guard helpers above.
+mapfile -t RELINK_LIBS < <(relink_guard_verify_libs)
+log "relink-guard: recovery/root vs system/lib64 sha256 check for: ${RELINK_LIBS[*]}"
+if ! relink_guard_build_recoveryimage "$OUT_DIR" run_mka_recoveryimage "${RELINK_LIBS[@]}"; then
+  die "recovery-ramdisk libs failed the relink guard after one auto-retry; run the manual recovery command logged above and rebuild"
+fi
+
 [ -f "$RECOVERY_IMG" ] || die "build finished but $RECOVERY_IMG not found"
 log "build output: $RECOVERY_IMG ($(stat -c %s "$RECOVERY_IMG") bytes, sha256 $(sha256sum "$RECOVERY_IMG" | awk '{print $1}'))"
 [ -f "$RAMDISK_IMG" ] && log "ramdisk-recovery.img: $(stat -c %s "$RAMDISK_IMG") bytes sha256 $(sha256sum "$RAMDISK_IMG" | awk '{print $1}')"
@@ -450,6 +595,17 @@ verify_image() {
   return $rc
 }
 
+# R3-67: raw `mka recoveryimage` output (out/.../recovery.img) is NOT expected to pass the
+# offline gate. AOSP 12.1's mkbootimg writes build-time header defaults that differ from the
+# stock recovery header the gate checks against (refs/_stock_recovery_head.bin):
+#   * os_version 16.1.0 / os_patch_level 2099-12-31 (0x2004063c) instead of stock 10.0.0 / 2020-12
+#   * cmdline with a duplicated "buildvariant=user buildvariant=eng" instead of the stock cmdline
+#   * second_addr 0 instead of base + second_offset (0x00f00000)
+# So the else branch below is the normal final-image path, not an error fallback: it repacks
+# the same ramdisk-recovery.img with system/tools/mkbootimg/mkbootimg.py using the stock
+# cmdline/os_version/os_patch_level, the concatenated prebuilt dtb + recovery_dtbo, and patches
+# the 32-bit second_addr field at header offset 28 to 0x00f00000 (which yields PASS 48/48).
+# Keep this branch intact.
 if verify_image "$RECOVERY_IMG"; then
   FINAL_IMAGE_LOCAL="$RECOVERY_IMG"
   log "build-system recovery.img passes the offline verification gate"
