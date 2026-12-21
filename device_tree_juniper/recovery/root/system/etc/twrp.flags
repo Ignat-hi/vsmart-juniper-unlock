@@ -24,4 +24,4 @@
 /modem         emmc  /dev/block/bootdevice/by-name/modem      flags=display="Modem";backup=1;flashimg=1
 /bluetooth     emmc  /dev/block/bootdevice/by-name/bluetooth  flags=display="Bluetooth";backup=1;flashimg=1
 /sdcard1       auto  /dev/block/mmcblk0p1                     flags=display="MicroSD";storage;wipeingui;removable
-/usb-otg       auto  /dev/block/sdg1 /dev/block/sdg           flags=removable;storage;display="USB OTG"
+/usb-otg       auto  /dev/block/sdg1                     flags=altdevice=/dev/block/sdg;removable;storage;display="USB OTG"

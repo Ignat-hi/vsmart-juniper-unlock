@@ -161,7 +161,11 @@ BOARD_EXPECTED_GROUPS = {
         "TW_EXCLUDE_DEFAULT_USB_INIT": "true",
         "TW_USE_TOOLBOX": "true",
         "TW_EXCLUDE_APEX": "true",
-        "TW_EXCLUDE_TWRPAPP": "true",
+        # R3-30/R3-59: TW_EXCLUDE_TWRPAPP was a no-op in TWRP 12.1 (apk always
+        # shipped via TWRP_REQUIRED_MODULES) and was removed from BoardConfig;
+        # TW_USE_LEGACY_BATTERY_SERVICES fixes the 1 Hz health@2.0 lookup
+        # errors and the fake battery level.
+        "TW_USE_LEGACY_BATTERY_SERVICES": "true",
         "TW_INCLUDE_NTFS_3G": "true",
         "TW_EXTRA_LANGUAGES": "true",
         "TW_DEFAULT_LANGUAGE": "en",
@@ -391,6 +395,11 @@ def parse_twrp_flags(path):
             else:
                 extra.append(tok)
         entries[mp] = {"fstype": fstype, "dev": dev, "alt": alt, "flags": flags, "line": line, "extra": extra}
+        # R3-30 P1-B: the 4th positional column is captured with trailing text by
+        # TWRP's pre-scan; the supported syntax is the altdevice= flag token.
+        for tok in re.split(r";", flags):
+            if tok.startswith("altdevice=") and alt is None:
+                entries[mp]["alt"] = tok[len("altdevice="):]
     return entries
 
 
