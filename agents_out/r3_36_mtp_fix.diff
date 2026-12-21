@@ -1,0 +1,15 @@
+diff --git a/bootable/recovery/mtp/ffs/MtpDevHandle.cpp b/bootable/recovery/mtp/ffs/MtpDevHandle.cpp
+index e22ba55..0fe977d 100644
+--- a/bootable/recovery/mtp/ffs/MtpDevHandle.cpp
++++ b/bootable/recovery/mtp/ffs/MtpDevHandle.cpp
+@@ -60,6 +60,10 @@ int MtpDevHandle::sendEvent(mtp_event me) {
+ }
+ 
+ int MtpDevHandle::start(bool /* ptp */) {
++	// /dev/mtp_usb is single-open: f_mtp's mtp_open() fails with -EBUSY while
++	// open_excl is held. Release the construction-time descriptor (opened by
++	// twmtp_MtpServer::start()) before opening the device read-write here.
++	mFd.reset();
+ 	mFd.reset(TEMP_FAILURE_RETRY(open(mtp_dev_path, O_RDWR)));
+ 	if (mFd == -1) return -1;
+ 	return 0;

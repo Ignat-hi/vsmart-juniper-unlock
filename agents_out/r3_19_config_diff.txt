@@ -1,0 +1,1049 @@
+R3-19 — normalized config diff: juniper stock kernel .config vs ginkgo-q-oss (4.14.117)
+Generated 2026-12-21 02:08 UTC by agents_out/_r3_kconfig/make_diff_file.py
+Sources:
+  J  = agents_out/_r3_phone/juniper_config.txt  (stock 4.14.117-perf+ /proc/config.gz, 4788 symbols, 1748 enabled)
+  GP = agents_out/_r3_kconfig/ginkgo-perf.fullconfig  (= out-ginkgo-perf/.config expanded from ginkgo-q-oss @82e7d595 ginkgo-perf_defconfig; 4738 symbols, 1701 enabled)
+  TP = agents_out/_r3_kconfig/trinket-perf.fullconfig (same tree, trinket-perf_defconfig)
+  U  = agents_out/_r3_kconfig/juniper.fullconfig  (= out-juniper/.config expanded from juniper_defconfig, see section 4)
+  ginkgo-perf_defconfig = arch/arm64/configs/vendor/ginkgo-perf_defconfig of ginkgo-q-oss @82e7d595
+
+Normalization: every CONFIG symbol -> one line "CONFIG_X=<value>" or "# CONFIG_X is not set"; sorted by symbol; unified diff -u (context 1).
+NOTE: "absent from .config" == symbol has unmet Kconfig dependency (invisible) == disabled; normalized to "is not set".
+
+====================================================================================================
+SECTION 1 — SUMMARY COUNTS
+====================================================================================================
+J vs GP: common=4722 equal=4698 differ=24 ; juniper ON where GP unset/absent=60 (= value-differ incl. 21 bool+y + 39 absent) ; GP ON where juniper unset=13
+J vs TP: common=4734 equal=4726 differ=8 ; juniper ON where TP unset/absent=38 (= 7 value-differ + 31 absent) ; TP ON where juniper unset=9
+J symbols not defined anywhere in ginkgo-q-oss Kconfig: 31 total (17 enabled in juniper, 14 disabled in juniper)
+
+====================================================================================================
+SECTION 2 — NORMALIZED FULL DIFF: juniper_config.txt (J) vs ginkgo-perf.fullconfig (GP)
+====================================================================================================
+--- ginkgo-perf.fullconfig (ginkgo-q-oss)
++++ juniper_config.txt (stock)
+@@ -111,3 +111,2 @@
+ CONFIG_ANON_INODES=y
+-CONFIG_ANT_CHECK=y
+ # CONFIG_APDS9300 is not set
+@@ -153,2 +152,3 @@
+ # CONFIG_ARCH_MEDIATEK is not set
++CONFIG_ARCH_MEMORY_PROBE=y
+ # CONFIG_ARCH_MESON is not set
+@@ -236,3 +236,3 @@
+ # CONFIG_ARM64_PMEM is not set
+-# CONFIG_ARM64_PTDUMP_CORE is not set
++CONFIG_ARM64_PTDUMP_CORE=y
+ # CONFIG_ARM64_PTDUMP_DEBUGFS is not set
+@@ -319,3 +319,2 @@
+ # CONFIG_BACKLIGHT_GPIO is not set
+-CONFIG_BACKLIGHT_KTD3136=y
+ CONFIG_BACKLIGHT_LCD_SUPPORT=y
+@@ -417,3 +416,2 @@
+ CONFIG_BONDING=y
+-CONFIG_BOOT_INFO=y
+ # CONFIG_BOOT_PRINTK_DELAY is not set
+@@ -549,2 +547,3 @@
+ # CONFIG_CHELSIO_T4VF is not set
++CONFIG_CHIPONE_FINGERPRINT=y
+ # CONFIG_CHROME_PLATFORMS is not set
+@@ -578,5 +577,6 @@
+ CONFIG_CMA_ALIGNMENT=8
++# CONFIG_CMA_ALLOW_WRITE_DEBUGFS is not set
+ CONFIG_CMA_AREAS=7
+ # CONFIG_CMA_DEBUG is not set
+-# CONFIG_CMA_DEBUGFS is not set
++CONFIG_CMA_DEBUGFS=y
+ CONFIG_CMA_SIZE_MBYTES=16
+@@ -597,2 +597,3 @@
+ # CONFIG_CNSS_QCA6390 is not set
++# CONFIG_CNSS_TIMESYNC is not set
+ CONFIG_CNSS_UTILS=y
+@@ -632,7 +633,7 @@
+ CONFIG_CORESIGHT_CSR=y
+-# CONFIG_CORESIGHT_CTI is not set
+-# CONFIG_CORESIGHT_DUMMY is not set
++CONFIG_CORESIGHT_CTI=y
++CONFIG_CORESIGHT_DUMMY=y
+ CONFIG_CORESIGHT_DYNAMIC_REPLICATOR=y
+-# CONFIG_CORESIGHT_EVENT is not set
+-# CONFIG_CORESIGHT_HWEVENT is not set
++CONFIG_CORESIGHT_EVENT=y
++CONFIG_CORESIGHT_HWEVENT=y
+ CONFIG_CORESIGHT_LINKS_AND_SINKS=y
+@@ -640,3 +641,4 @@
+ CONFIG_CORESIGHT_OST=y
+-# CONFIG_CORESIGHT_REMOTE_ETM is not set
++CONFIG_CORESIGHT_REMOTE_ETM=y
++CONFIG_CORESIGHT_REMOTE_ETM_DEFAULT_ENABLE=0
+ # CONFIG_CORESIGHT_SINK_ETBV10 is not set
+@@ -646,4 +648,5 @@
+ # CONFIG_CORESIGHT_TGU is not set
+-# CONFIG_CORESIGHT_TPDA is not set
+-# CONFIG_CORESIGHT_TPDM is not set
++CONFIG_CORESIGHT_TPDA=y
++CONFIG_CORESIGHT_TPDM=y
++# CONFIG_CORESIGHT_TPDM_DEFAULT_ENABLE is not set
+ # CONFIG_CORE_DUMP_DEFAULT_ELF_HEADERS is not set
+@@ -673,3 +676,3 @@
+ # CONFIG_CPU_FREQ_MSM is not set
+-CONFIG_CPU_FREQ_STAT=y
++# CONFIG_CPU_FREQ_STAT is not set
+ CONFIG_CPU_FREQ_TIMES=y
+@@ -852,2 +855,3 @@
+ # CONFIG_DEBUG_DEVRES is not set
++# CONFIG_DEBUG_DMA_BUF_REF is not set
+ # CONFIG_DEBUG_DRIVER is not set
+@@ -934,3 +938,3 @@
+ CONFIG_DIAG_OVER_USB=y
+-# CONFIG_DISABLE_DOWNLOAD is not set
++# CONFIG_DISABLE_TEMP_PROTECT is not set
+ # CONFIG_DL2K is not set
+@@ -1144,4 +1148,6 @@
+ # CONFIG_EXT4_DEBUG is not set
+-# CONFIG_EXT4_ENCRYPTION is not set
++CONFIG_EXT4_ENCRYPTION=y
+ CONFIG_EXT4_FS=y
++CONFIG_EXT4_FS_ENCRYPTION=y
++CONFIG_EXT4_FS_ICE_ENCRYPTION=y
+ # CONFIG_EXT4_FS_POSIX_ACL is not set
+@@ -1244,4 +1250,3 @@
+ # CONFIG_FILE_TABLE_DEBUG is not set
+-CONFIG_FINGERPRINT_FPC1020=y
+-CONFIG_FINGERPRINT_GF3208=y
++CONFIG_FINGERPRINT=y
+ # CONFIG_FIQ_DEBUGGER is not set
+@@ -1257,3 +1262,2 @@
+ # CONFIG_FMC is not set
+-# CONFIG_FM_INSIDE_LAN is not set
+ # CONFIG_FORCEDETH is not set
+@@ -1549,2 +1553,3 @@
+ # CONFIG_HOTPLUG_PCI is not set
++CONFIG_HOTPLUG_SIZE_BITS=29
+ # CONFIG_HP03 is not set
+@@ -1707,2 +1712,3 @@
+ CONFIG_INPUT=y
++# CONFIG_INPUT_ABOV is not set
+ # CONFIG_INPUT_AD714X is not set
+@@ -1768,3 +1774,4 @@
+ CONFIG_IOMMU_API=y
+-# CONFIG_IOMMU_DEBUG is not set
++CONFIG_IOMMU_DEBUG=y
++CONFIG_IOMMU_DEBUG_TRACKING=y
+ CONFIG_IOMMU_DMA=y
+@@ -1780,2 +1787,3 @@
+ CONFIG_IOMMU_SUPPORT=y
++CONFIG_IOMMU_TESTS=y
+ # CONFIG_IOMMU_TLBSYNC_DEBUG is not set
+@@ -1929,3 +1937,2 @@
+ # CONFIG_KCOV is not set
+-# CONFIG_KERNEL_CUSTOM_FACTORY is not set
+ CONFIG_KERNEL_MODE_NEON=y
+@@ -2073,3 +2080,3 @@
+ # CONFIG_LOGO_LINUX_VGA16 is not set
+-CONFIG_LOG_BUF_SHIFT=21
++CONFIG_LOG_BUF_SHIFT=17
+ CONFIG_LOG_CPU_MAX_BUF_SHIFT=17
+@@ -2177,3 +2184,7 @@
+ # CONFIG_MEMORY_FAILURE is not set
+-# CONFIG_MEMORY_HOTPLUG is not set
++CONFIG_MEMORY_HOTPLUG=y
++CONFIG_MEMORY_HOTPLUG_DEFAULT_ONLINE=y
++CONFIG_MEMORY_HOTPLUG_MOVABLE_NODE=y
++CONFIG_MEMORY_HOTPLUG_SPARSE=y
++CONFIG_MEMORY_HOTREMOVE=y
+ CONFIG_MEMORY_ISOLATION=y
+@@ -2365,3 +2376,3 @@
+ CONFIG_MSMB_CAMERA=y
+-# CONFIG_MSMB_CAMERA_DEBUG is not set
++CONFIG_MSMB_CAMERA_DEBUG=y
+ CONFIG_MSMB_JPEG=y
+@@ -2381,3 +2392,3 @@
+ CONFIG_MSM_CAMERA=y
+-# CONFIG_MSM_CAMERA_DEBUG is not set
++CONFIG_MSM_CAMERA_DEBUG=y
+ CONFIG_MSM_CAMERA_SENSOR=y
+@@ -2741,4 +2752,9 @@
+ CONFIG_NEW_LEDS=y
+-# CONFIG_NFC is not set
++CONFIG_NFC=y
++# CONFIG_NFC_DIGITAL is not set
++# CONFIG_NFC_HCI is not set
++# CONFIG_NFC_NCI is not set
+ # CONFIG_NFC_NQ is not set
++# CONFIG_NFC_PN533_I2C is not set
++# CONFIG_NFC_PN533_USB is not set
+ # CONFIG_NFP is not set
+@@ -2880,2 +2896,3 @@
+ # CONFIG_OCFS2_FS is not set
++CONFIG_OEM_NEW_STANDARD=y
+ CONFIG_OF=y
+@@ -2914,2 +2931,3 @@
+ # CONFIG_OVERLAY_FS_REDIRECT_DIR is not set
++CONFIG_OVERRIDE_MEMORY_LIMIT=y
+ # CONFIG_PA12203001 is not set
+@@ -2918,4 +2936,5 @@
+ CONFIG_PAGE_COUNTER=y
+-# CONFIG_PAGE_EXTENSION is not set
+-# CONFIG_PAGE_OWNER is not set
++CONFIG_PAGE_EXTENSION=y
++CONFIG_PAGE_OWNER=y
++# CONFIG_PAGE_OWNER_ENABLE_DEFAULT is not set
+ # CONFIG_PAGE_POISONING is not set
+@@ -3089,2 +3108,3 @@
+ # CONFIG_PREEMPT_VOLUNTARY is not set
++CONFIG_PRESS_KEY_TRIGGER_PANIC=y
+ CONFIG_PREVENT_FIRMWARE_BUILD=y
+@@ -3114,3 +3134,2 @@
+ CONFIG_PSTORE_CONSOLE=y
+-CONFIG_PSTORE_LAST_KMSG=y
+ # CONFIG_PSTORE_LZ4_COMPRESS is not set
+@@ -3124,2 +3143,3 @@
+ # CONFIG_PWM_PCA9685 is not set
++# CONFIG_PWM_QCOM is not set
+ CONFIG_PWM_QTI_LPG=y
+@@ -3175,3 +3195,3 @@
+ CONFIG_QCOM_MEMORY_DUMP_V2=y
+-# CONFIG_QCOM_MEM_OFFLINE is not set
++CONFIG_QCOM_MEM_OFFLINE=y
+ CONFIG_QCOM_MINIDUMP=y
+@@ -3624,4 +3644,15 @@
+ # CONFIG_SECURITY_YAMA is not set
++CONFIG_SEC_NFC=y
++# CONFIG_SEC_NFC_DEDICATED_CLK is not set
++CONFIG_SEC_NFC_GPIO_CLK=y
++CONFIG_SEC_NFC_IF_I2C=y
++# CONFIG_SEC_NFC_IF_I2C_GPIO is not set
++# CONFIG_SEC_NFC_IF_UART is not set
++CONFIG_SEC_NFC_LDO_EN=y
++# CONFIG_SEC_NFC_PMIC_LDO is not set
++# CONFIG_SEC_NFC_PRODUCT_N3 is not set
++CONFIG_SEC_NFC_PRODUCT_N5=y
+ # CONFIG_SEEMP_CORE is not set
+ CONFIG_SELECT_MEMORY_MODEL=y
++# CONFIG_SENSORS is not set
+ # CONFIG_SENSORS_AD7314 is not set
+@@ -3818,3 +3849,2 @@
+ # CONFIG_SIMPLE_PM_BUS is not set
+-CONFIG_SIMTRAY_STATUS=y
+ # CONFIG_SIS190 is not set
+@@ -3824,2 +3854,3 @@
+ # CONFIG_SLAB is not set
++CONFIG_SLABINFO=y
+ CONFIG_SLAB_FREELIST_HARDENED=y
+@@ -3836,3 +3867,5 @@
+ CONFIG_SLUB_CPU_PARTIAL=y
+-# CONFIG_SLUB_DEBUG is not set
++CONFIG_SLUB_DEBUG=y
++# CONFIG_SLUB_DEBUG_ON is not set
++# CONFIG_SLUB_DEBUG_PANIC_ON is not set
+ # CONFIG_SLUB_MEMCG_SYSFS_ON is not set
+@@ -4085,4 +4118,6 @@
+ CONFIG_SSR_SYSMON_NOTIF_TIMEOUT=20000
++CONFIG_STACKDEPOT=y
+ CONFIG_STACKTRACE=y
+ CONFIG_STACKTRACE_SUPPORT=y
++CONFIG_STACK_HASH_ORDER_SHIFT=20
+ # CONFIG_STACK_TRACER is not set
+@@ -4114,3 +4149,3 @@
+ CONFIG_SUSPEND_FREEZER=y
+-# CONFIG_SUSPEND_SKIP_SYNC is not set
++CONFIG_SUSPEND_SKIP_SYNC=y
+ CONFIG_SWAP=y
+@@ -4131,2 +4166,3 @@
+ CONFIG_SYSFS_SYSCALL=y
++CONFIG_SYSFS_VSM_CLASS=y
+ # CONFIG_SYSTEMPORT is not set
+@@ -4146,3 +4182,3 @@
+ CONFIG_TASKS_RCU=y
+-CONFIG_TASK_DELAY_ACCT=y
++# CONFIG_TASK_DELAY_ACCT is not set
+ CONFIG_TASK_IO_ACCOUNTING=y
+@@ -4198,3 +4234,2 @@
+ CONFIG_THERMAL_OF=y
+-CONFIG_THERMAL_SWITCH=y
+ CONFIG_THERMAL_TSENS=y
+@@ -4256,3 +4291,2 @@
+ # CONFIG_TOUCHSCREEN_ELO is not set
+-CONFIG_TOUCHSCREEN_FTS_C3J=y
+ # CONFIG_TOUCHSCREEN_FUJITSU is not set
+@@ -4271,4 +4305,3 @@
+ # CONFIG_TOUCHSCREEN_MTOUCH is not set
+-CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3J=y
+-# CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3X is not set
++CONFIG_TOUCHSCREEN_NT36672_HOSTDL_SPI=y
+ # CONFIG_TOUCHSCREEN_PENMOUNT is not set
+@@ -4286,3 +4319,18 @@
+ # CONFIG_TOUCHSCREEN_SYNAPTICS_DSX is not set
+-# CONFIG_TOUCHSCREEN_SYNAPTICS_TCM is not set
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_CORE=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DEVICE=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DIAGNOSTICS=y
++# CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_I2C is not set
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_RECOVERY=y
++# CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_REFLASH is not set
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_SPI=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_TESTING=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_ZEROFLASH=y
++CONFIG_TOUCHSCREEN_TID_GESTURE_SUPPORT=y
++CONFIG_TOUCHSCREEN_TID_LOCKDOWNINFO_SUPPORT=y
++CONFIG_TOUCHSCREEN_TID_OPENSHORT_TEST=y
++# CONFIG_TOUCHSCREEN_TID_OPENSHORT_TEST_STORE_RESULT is not set
++CONFIG_TOUCHSCREEN_TID_PROC_SUPPORT=y
++CONFIG_TOUCHSCREEN_TID_SUPPORT=y
+ # CONFIG_TOUCHSCREEN_TOUCHIT213 is not set
+@@ -4299,4 +4347,2 @@
+ # CONFIG_TOUCHSCREEN_WDT87XX_I2C is not set
+-CONFIG_TOUCHSCREEN_XIAOMI_C3J=y
+-# CONFIG_TOUCHSCREEN_XIAOMI_C3X is not set
+ # CONFIG_TOUCHSCREEN_ZET6223 is not set
+@@ -4653,2 +4699,3 @@
+ # CONFIG_VSERVICES_SUPPORT is not set
++CONFIG_VSM_OEMINFO=y
+ # CONFIG_VSOCKETS is not set
+@@ -4703,2 +4750,5 @@
+ # CONFIG_WQ_WATCHDOG is not set
++# CONFIG_WT_BOOTLOADER_LOG is not set
++# CONFIG_WT_BOOT_REASON is not set
++# CONFIG_WT_SYSTEM is not set
+ # CONFIG_WW_MUTEX_SELFTEST is not set
+
+
+====================================================================================================
+SECTION 3 — NORMALIZED FULL DIFF: trinket-perf.fullconfig (TP) vs juniper_config.txt (J)
+====================================================================================================
+--- trinket-perf.fullconfig (ginkgo-q-oss)
++++ juniper_config.txt (stock)
+@@ -111,3 +111,2 @@
+ CONFIG_ANON_INODES=y
+-CONFIG_ANT_CHECK=y
+ # CONFIG_APDS9300 is not set
+@@ -320,3 +319,2 @@
+ # CONFIG_BACKLIGHT_GPIO is not set
+-CONFIG_BACKLIGHT_KTD3136=y
+ CONFIG_BACKLIGHT_LCD_SUPPORT=y
+@@ -418,3 +416,2 @@
+ CONFIG_BONDING=y
+-CONFIG_BOOT_INFO=y
+ # CONFIG_BOOT_PRINTK_DELAY is not set
+@@ -550,2 +547,3 @@
+ # CONFIG_CHELSIO_T4VF is not set
++CONFIG_CHIPONE_FINGERPRINT=y
+ # CONFIG_CHROME_PLATFORMS is not set
+@@ -599,2 +597,3 @@
+ # CONFIG_CNSS_QCA6390 is not set
++# CONFIG_CNSS_TIMESYNC is not set
+ CONFIG_CNSS_UTILS=y
+@@ -939,3 +938,3 @@
+ CONFIG_DIAG_OVER_USB=y
+-# CONFIG_DISABLE_DOWNLOAD is not set
++# CONFIG_DISABLE_TEMP_PROTECT is not set
+ # CONFIG_DL2K is not set
+@@ -1149,4 +1148,6 @@
+ # CONFIG_EXT4_DEBUG is not set
+-# CONFIG_EXT4_ENCRYPTION is not set
++CONFIG_EXT4_ENCRYPTION=y
+ CONFIG_EXT4_FS=y
++CONFIG_EXT4_FS_ENCRYPTION=y
++CONFIG_EXT4_FS_ICE_ENCRYPTION=y
+ # CONFIG_EXT4_FS_POSIX_ACL is not set
+@@ -1249,4 +1250,3 @@
+ # CONFIG_FILE_TABLE_DEBUG is not set
+-CONFIG_FINGERPRINT_FPC1020=y
+-CONFIG_FINGERPRINT_GF3208=y
++CONFIG_FINGERPRINT=y
+ # CONFIG_FIQ_DEBUGGER is not set
+@@ -1262,3 +1262,2 @@
+ # CONFIG_FMC is not set
+-# CONFIG_FM_INSIDE_LAN is not set
+ # CONFIG_FORCEDETH is not set
+@@ -1713,2 +1712,3 @@
+ CONFIG_INPUT=y
++# CONFIG_INPUT_ABOV is not set
+ # CONFIG_INPUT_AD714X is not set
+@@ -1937,3 +1937,2 @@
+ # CONFIG_KCOV is not set
+-# CONFIG_KERNEL_CUSTOM_FACTORY is not set
+ CONFIG_KERNEL_MODE_NEON=y
+@@ -2753,4 +2752,9 @@
+ CONFIG_NEW_LEDS=y
+-# CONFIG_NFC is not set
+-CONFIG_NFC_NQ=y
++CONFIG_NFC=y
++# CONFIG_NFC_DIGITAL is not set
++# CONFIG_NFC_HCI is not set
++# CONFIG_NFC_NCI is not set
++# CONFIG_NFC_NQ is not set
++# CONFIG_NFC_PN533_I2C is not set
++# CONFIG_NFC_PN533_USB is not set
+ # CONFIG_NFP is not set
+@@ -2892,2 +2896,3 @@
+ # CONFIG_OCFS2_FS is not set
++CONFIG_OEM_NEW_STANDARD=y
+ CONFIG_OF=y
+@@ -3103,2 +3108,3 @@
+ # CONFIG_PREEMPT_VOLUNTARY is not set
++CONFIG_PRESS_KEY_TRIGGER_PANIC=y
+ CONFIG_PREVENT_FIRMWARE_BUILD=y
+@@ -3126,3 +3132,9 @@
+ # CONFIG_PSI is not set
+-# CONFIG_PSTORE is not set
++CONFIG_PSTORE=y
++CONFIG_PSTORE_CONSOLE=y
++# CONFIG_PSTORE_LZ4_COMPRESS is not set
++# CONFIG_PSTORE_LZO_COMPRESS is not set
++CONFIG_PSTORE_PMSG=y
++CONFIG_PSTORE_RAM=y
++CONFIG_PSTORE_ZLIB_COMPRESS=y
+ # CONFIG_PTP_1588_CLOCK is not set
+@@ -3131,2 +3143,3 @@
+ # CONFIG_PWM_PCA9685 is not set
++# CONFIG_PWM_QCOM is not set
+ CONFIG_PWM_QTI_LPG=y
+@@ -3318,2 +3331,3 @@
+ CONFIG_REED_SOLOMON_DEC8=y
++CONFIG_REED_SOLOMON_ENC8=y
+ # CONFIG_REFCOUNT_FULL is not set
+@@ -3630,4 +3644,15 @@
+ # CONFIG_SECURITY_YAMA is not set
++CONFIG_SEC_NFC=y
++# CONFIG_SEC_NFC_DEDICATED_CLK is not set
++CONFIG_SEC_NFC_GPIO_CLK=y
++CONFIG_SEC_NFC_IF_I2C=y
++# CONFIG_SEC_NFC_IF_I2C_GPIO is not set
++# CONFIG_SEC_NFC_IF_UART is not set
++CONFIG_SEC_NFC_LDO_EN=y
++# CONFIG_SEC_NFC_PMIC_LDO is not set
++# CONFIG_SEC_NFC_PRODUCT_N3 is not set
++CONFIG_SEC_NFC_PRODUCT_N5=y
+ # CONFIG_SEEMP_CORE is not set
+ CONFIG_SELECT_MEMORY_MODEL=y
++# CONFIG_SENSORS is not set
+ # CONFIG_SENSORS_AD7314 is not set
+@@ -3824,3 +3849,2 @@
+ # CONFIG_SIMPLE_PM_BUS is not set
+-# CONFIG_SIMTRAY_STATUS is not set
+ # CONFIG_SIS190 is not set
+@@ -3849,6 +3873,5 @@
+ # CONFIG_SMB1351_USB_CHARGER is not set
+-# CONFIG_SMB1355_SLAVE_CHARGER is not set
++CONFIG_SMB1355_SLAVE_CHARGER=y
+ # CONFIG_SMB138X_CHARGER is not set
+-# CONFIG_SMB1390_CHARGE_PUMP is not set
+-# CONFIG_SMB1390_CHARGE_PUMP_PSY is not set
++CONFIG_SMB1390_CHARGE_PUMP=y
+ # CONFIG_SMB1398_CHARGER is not set
+@@ -4126,3 +4149,3 @@
+ CONFIG_SUSPEND_FREEZER=y
+-# CONFIG_SUSPEND_SKIP_SYNC is not set
++CONFIG_SUSPEND_SKIP_SYNC=y
+ CONFIG_SWAP=y
+@@ -4143,2 +4166,3 @@
+ CONFIG_SYSFS_SYSCALL=y
++CONFIG_SYSFS_VSM_CLASS=y
+ # CONFIG_SYSTEMPORT is not set
+@@ -4210,3 +4234,2 @@
+ CONFIG_THERMAL_OF=y
+-# CONFIG_THERMAL_SWITCH is not set
+ CONFIG_THERMAL_TSENS=y
+@@ -4268,3 +4291,2 @@
+ # CONFIG_TOUCHSCREEN_ELO is not set
+-CONFIG_TOUCHSCREEN_FTS_C3J=y
+ # CONFIG_TOUCHSCREEN_FUJITSU is not set
+@@ -4283,4 +4305,3 @@
+ # CONFIG_TOUCHSCREEN_MTOUCH is not set
+-CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3J=y
+-# CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3X is not set
++CONFIG_TOUCHSCREEN_NT36672_HOSTDL_SPI=y
+ # CONFIG_TOUCHSCREEN_PENMOUNT is not set
+@@ -4298,3 +4319,18 @@
+ # CONFIG_TOUCHSCREEN_SYNAPTICS_DSX is not set
+-# CONFIG_TOUCHSCREEN_SYNAPTICS_TCM is not set
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_CORE=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DEVICE=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DIAGNOSTICS=y
++# CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_I2C is not set
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_RECOVERY=y
++# CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_REFLASH is not set
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_SPI=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_TESTING=y
++CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_ZEROFLASH=y
++CONFIG_TOUCHSCREEN_TID_GESTURE_SUPPORT=y
++CONFIG_TOUCHSCREEN_TID_LOCKDOWNINFO_SUPPORT=y
++CONFIG_TOUCHSCREEN_TID_OPENSHORT_TEST=y
++# CONFIG_TOUCHSCREEN_TID_OPENSHORT_TEST_STORE_RESULT is not set
++CONFIG_TOUCHSCREEN_TID_PROC_SUPPORT=y
++CONFIG_TOUCHSCREEN_TID_SUPPORT=y
+ # CONFIG_TOUCHSCREEN_TOUCHIT213 is not set
+@@ -4311,4 +4347,2 @@
+ # CONFIG_TOUCHSCREEN_WDT87XX_I2C is not set
+-CONFIG_TOUCHSCREEN_XIAOMI_C3J=y
+-# CONFIG_TOUCHSCREEN_XIAOMI_C3X is not set
+ # CONFIG_TOUCHSCREEN_ZET6223 is not set
+@@ -4665,2 +4699,3 @@
+ # CONFIG_VSERVICES_SUPPORT is not set
++CONFIG_VSM_OEMINFO=y
+ # CONFIG_VSOCKETS is not set
+@@ -4715,2 +4750,5 @@
+ # CONFIG_WQ_WATCHDOG is not set
++# CONFIG_WT_BOOTLOADER_LOG is not set
++# CONFIG_WT_BOOT_REASON is not set
++# CONFIG_WT_SYSTEM is not set
+ # CONFIG_WW_MUTEX_SELFTEST is not set
+
+
+====================================================================================================
+SECTION 4 — juniper_defconfig CHANGE LIST vs ginkgo-perf_defconfig (the actual defconfig delta)
+====================================================================================================
+Format: SYMBOL  old-line-in-ginkgo-perf_defconfig  ->  new-line-in-juniper_defconfig
+
+CONFIG_CMA_DEBUGFS                               # CONFIG_CMA_DEBUGFS is not set    -> CONFIG_CMA_DEBUGFS=y
+CONFIG_MEMORY_HOTPLUG                            #CONFIG_MEMORY_HOTPLUG=y           -> CONFIG_MEMORY_HOTPLUG=y
+CONFIG_NFC                                       <absent>                           -> CONFIG_NFC=y
+CONFIG_PAGE_OWNER                                # CONFIG_PAGE_OWNER is not set     -> CONFIG_PAGE_OWNER=y
+CONFIG_EXT4_ENCRYPTION                           <absent>                           -> CONFIG_EXT4_ENCRYPTION=y
+CONFIG_IOMMU_DEBUG                               # CONFIG_IOMMU_DEBUG is not set    -> CONFIG_IOMMU_DEBUG=y
+CONFIG_TOUCHSCREEN_SYNAPTICS_TCM                 <absent>                           -> CONFIG_TOUCHSCREEN_SYNAPTICS_TCM=y
+CONFIG_SLUB_DEBUG                                # CONFIG_SLUB_DEBUG is not set     -> CONFIG_SLUB_DEBUG=y
+CONFIG_PAGE_EXTENSION                            <absent>                           -> CONFIG_PAGE_EXTENSION=y
+CONFIG_SUSPEND_SKIP_SYNC                         <absent>                           -> CONFIG_SUSPEND_SKIP_SYNC=y
+CONFIG_QCOM_MEM_OFFLINE                          #CONFIG_QCOM_MEM_OFFLINE=y         -> CONFIG_QCOM_MEM_OFFLINE=y
+CONFIG_MSMB_CAMERA_DEBUG                         # CONFIG_MSMB_CAMERA_DEBUG is not set -> CONFIG_MSMB_CAMERA_DEBUG=y
+CONFIG_MSM_CAMERA_DEBUG                          # CONFIG_MSM_CAMERA_DEBUG is not set -> CONFIG_MSM_CAMERA_DEBUG=y
+CONFIG_ARM64_PTDUMP_CORE                         <absent>                           -> CONFIG_ARM64_PTDUMP_CORE=y
+CONFIG_CORESIGHT_CTI                             # CONFIG_CORESIGHT_CTI is not set  -> CONFIG_CORESIGHT_CTI=y
+CONFIG_CORESIGHT_DUMMY                           # CONFIG_CORESIGHT_DUMMY is not set -> CONFIG_CORESIGHT_DUMMY=y
+CONFIG_CORESIGHT_EVENT                           # CONFIG_CORESIGHT_EVENT is not set -> CONFIG_CORESIGHT_EVENT=y
+CONFIG_CORESIGHT_HWEVENT                         # CONFIG_CORESIGHT_HWEVENT is not set -> CONFIG_CORESIGHT_HWEVENT=y
+CONFIG_CORESIGHT_REMOTE_ETM                      # CONFIG_CORESIGHT_REMOTE_ETM is not set -> CONFIG_CORESIGHT_REMOTE_ETM=y
+CONFIG_CORESIGHT_TPDA                            # CONFIG_CORESIGHT_TPDA is not set -> CONFIG_CORESIGHT_TPDA=y
+CONFIG_CORESIGHT_TPDM                            # CONFIG_CORESIGHT_TPDM is not set -> CONFIG_CORESIGHT_TPDM=y
+CONFIG_LOG_BUF_SHIFT                             CONFIG_LOG_BUF_SHIFT=21            -> CONFIG_LOG_BUF_SHIFT=17
+CONFIG_HOTPLUG_SIZE_BITS                         #CONFIG_HOTPLUG_SIZE_BITS=29       -> CONFIG_HOTPLUG_SIZE_BITS=29
+CONFIG_MEMORY_HOTPLUG_DEFAULT_ONLINE             #CONFIG_MEMORY_HOTPLUG_DEFAULT_ONLINE=y -> CONFIG_MEMORY_HOTPLUG_DEFAULT_ONLINE=y
+CONFIG_MEMORY_HOTPLUG_MOVABLE_NODE               #CONFIG_MEMORY_HOTPLUG_MOVABLE_NODE=y -> CONFIG_MEMORY_HOTPLUG_MOVABLE_NODE=y
+CONFIG_MEMORY_HOTREMOVE                          #CONFIG_MEMORY_HOTREMOVE=y         -> CONFIG_MEMORY_HOTREMOVE=y
+CONFIG_EXT4_FS_ENCRYPTION                        <absent>                           -> CONFIG_EXT4_FS_ENCRYPTION=y
+CONFIG_EXT4_FS_ICE_ENCRYPTION                    <absent>                           -> CONFIG_EXT4_FS_ICE_ENCRYPTION=y
+CONFIG_IOMMU_DEBUG_TRACKING                      # CONFIG_IOMMU_DEBUG_TRACKING is not set -> CONFIG_IOMMU_DEBUG_TRACKING=y
+CONFIG_OVERRIDE_MEMORY_LIMIT                     #CONFIG_OVERRIDE_MEMORY_LIMIT=y    -> CONFIG_OVERRIDE_MEMORY_LIMIT=y
+CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_SPI             <absent>                           -> CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_SPI=y
+CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_CORE            <absent>                           -> CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_CORE=y
+CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DEVICE          <absent>                           -> CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DEVICE=y
+CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_TESTING         <absent>                           -> CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_TESTING=y
+CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_RECOVERY        <absent>                           -> CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_RECOVERY=y
+CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_ZEROFLASH       <absent>                           -> CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_ZEROFLASH=y
+CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DIAGNOSTICS     <absent>                           -> CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DIAGNOSTICS=y
+CONFIG_THERMAL_SWITCH                            CONFIG_THERMAL_SWITCH=y            -> # CONFIG_THERMAL_SWITCH is not set
+CONFIG_BOOT_INFO                                 CONFIG_BOOT_INFO=y                 -> # CONFIG_BOOT_INFO is not set
+CONFIG_CPU_FREQ_STAT                             CONFIG_CPU_FREQ_STAT=y             -> # CONFIG_CPU_FREQ_STAT is not set
+CONFIG_TASK_DELAY_ACCT                           CONFIG_TASK_DELAY_ACCT=y           -> # CONFIG_TASK_DELAY_ACCT is not set
+CONFIG_FINGERPRINT_FPC1020                       CONFIG_FINGERPRINT_FPC1020=y       -> # CONFIG_FINGERPRINT_FPC1020 is not set
+CONFIG_FINGERPRINT_GF3208                        CONFIG_FINGERPRINT_GF3208=y        -> # CONFIG_FINGERPRINT_GF3208 is not set
+CONFIG_ANT_CHECK                                 CONFIG_ANT_CHECK=y                 -> # CONFIG_ANT_CHECK is not set
+CONFIG_SIMTRAY_STATUS                            CONFIG_SIMTRAY_STATUS=y            -> # CONFIG_SIMTRAY_STATUS is not set
+CONFIG_TOUCHSCREEN_FTS_C3J                       CONFIG_TOUCHSCREEN_FTS_C3J=y       -> # CONFIG_TOUCHSCREEN_FTS_C3J is not set
+CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3J        CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3J=y -> # CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3J is not set
+CONFIG_TOUCHSCREEN_XIAOMI_C3J                    CONFIG_TOUCHSCREEN_XIAOMI_C3J=y    -> # CONFIG_TOUCHSCREEN_XIAOMI_C3J is not set
+CONFIG_BACKLIGHT_KTD3136                         CONFIG_BACKLIGHT_KTD3136=y         -> # CONFIG_BACKLIGHT_KTD3136 is not set
+CONFIG_PSTORE_LAST_KMSG                          <absent>                           -> # CONFIG_PSTORE_LAST_KMSG is not set
+
+====================================================================================================
+SECTION 5 — PHASE 2 (juniper-only symbols; NO Kconfig/driver in ginkgo-q-oss yet; keep OUT until ported)
+====================================================================================================
+CONFIG_FINGERPRINT=y
+CONFIG_CHIPONE_FINGERPRINT=y
+CONFIG_SYSFS_VSM_CLASS=y
+CONFIG_OEM_NEW_STANDARD=y
+CONFIG_PRESS_KEY_TRIGGER_PANIC=y
+CONFIG_VSM_OEMINFO=y
+CONFIG_TOUCHSCREEN_NT36672_HOSTDL_SPI=y
+CONFIG_TOUCHSCREEN_TID_SUPPORT=y
+CONFIG_TOUCHSCREEN_TID_PROC_SUPPORT=y
+CONFIG_TOUCHSCREEN_TID_OPENSHORT_TEST=y
+CONFIG_TOUCHSCREEN_TID_LOCKDOWNINFO_SUPPORT=y
+CONFIG_TOUCHSCREEN_TID_GESTURE_SUPPORT=y
+CONFIG_SEC_NFC=y
+CONFIG_SEC_NFC_PRODUCT_N5=y
+CONFIG_SEC_NFC_IF_I2C=y
+CONFIG_SEC_NFC_GPIO_CLK=y
+CONFIG_SEC_NFC_LDO_EN=y
+
+All 31 stock-juniper symbols unknown to the ginkgo-q-oss Kconfig tree:
+  CONFIG_CHIPONE_FINGERPRINT                           = y
+  CONFIG_CNSS_TIMESYNC                                 # is not set
+  CONFIG_DISABLE_TEMP_PROTECT                          # is not set
+  CONFIG_FINGERPRINT                                   = y
+  CONFIG_INPUT_ABOV                                    # is not set
+  CONFIG_OEM_NEW_STANDARD                              = y
+  CONFIG_PRESS_KEY_TRIGGER_PANIC                       = y
+  CONFIG_PWM_QCOM                                      # is not set
+  CONFIG_SEC_NFC                                       = y
+  CONFIG_SEC_NFC_DEDICATED_CLK                         # is not set
+  CONFIG_SEC_NFC_GPIO_CLK                              = y
+  CONFIG_SEC_NFC_IF_I2C                                = y
+  CONFIG_SEC_NFC_IF_I2C_GPIO                           # is not set
+  CONFIG_SEC_NFC_IF_UART                               # is not set
+  CONFIG_SEC_NFC_LDO_EN                                = y
+  CONFIG_SEC_NFC_PMIC_LDO                              # is not set
+  CONFIG_SEC_NFC_PRODUCT_N3                            # is not set
+  CONFIG_SEC_NFC_PRODUCT_N5                            = y
+  CONFIG_SENSORS                                       # is not set
+  CONFIG_SYSFS_VSM_CLASS                               = y
+  CONFIG_TOUCHSCREEN_NT36672_HOSTDL_SPI                = y
+  CONFIG_TOUCHSCREEN_TID_GESTURE_SUPPORT               = y
+  CONFIG_TOUCHSCREEN_TID_LOCKDOWNINFO_SUPPORT          = y
+  CONFIG_TOUCHSCREEN_TID_OPENSHORT_TEST                = y
+  CONFIG_TOUCHSCREEN_TID_OPENSHORT_TEST_STORE_RESULT   # is not set
+  CONFIG_TOUCHSCREEN_TID_PROC_SUPPORT                  = y
+  CONFIG_TOUCHSCREEN_TID_SUPPORT                       = y
+  CONFIG_VSM_OEMINFO                                   = y
+  CONFIG_WT_BOOTLOADER_LOG                             # is not set
+  CONFIG_WT_BOOT_REASON                                # is not set
+  CONFIG_WT_SYSTEM                                     # is not set
+
+====================================================================================================
+SECTION 6 — ROUND-TRIP VERIFICATION: expanded juniper_defconfig (U) vs stock juniper_config.txt (J)
+====================================================================================================
+Ignoring the 31 symbols that do not exist in the ginkgo-q-oss Kconfig tree: common=4757 equal=4757 differ=0  (onlyJ_on=0 onlyU_on=0)
+RESULT: ZERO residual differences — juniper_defconfig (phase 1) reproduces the stock juniper .config exactly
+        for every symbol the ginkgo-q-oss Kconfig tree knows (4757 symbols).
+
+====================================================================================================
+SECTION 7 — ANDROID 16 / LOS 23 CONFIG STATE (J vs GP vs TP vs lineage-23.2 trinket-perf_defconfig)
+====================================================================================================
+
+#### BINDER
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+ANDROID_BINDER_IPC                           yes    y                y                y                y
+ANDROID_BINDERFS                             NO     <absent>         <absent>         <absent>         y
+ANDROID_BINDER_DEVICES                       yes    "binder,hwbinder "binder,hwbinder "binder,hwbinder <absent>
+ANDROID_BINDER_IPC_SELFTEST                  yes    <unset>          <unset>          <unset>          <absent>
+
+#### BPF
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+BPF_SYSCALL                                  yes    y                y                y                y
+BPF_JIT                                      yes    <unset>          <unset>          <unset>          y
+BPF_JIT_ALWAYS_ON                            yes    <absent>         <absent>         <absent>         y
+HAVE_EBPF_JIT                                yes    y                y                y                <absent>
+CGROUP_BPF                                   yes    y                y                y                y
+BPF_UNPRIV_DEFAULT_OFF                       NO     <absent>         <absent>         <absent>         <absent>
+NET_CLS_BPF                                  yes    y                y                y                y
+NET_ACT_BPF                                  yes    <unset>          <unset>          <unset>          y
+NETFILTER_XT_MATCH_BPF                       yes    y                y                y                y
+BPF_LSM                                      NO     <absent>         <absent>         <absent>         <absent>
+
+#### CGROUP
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+CGROUPS                                      yes    y                y                y                y
+CGROUP_SCHED                                 yes    y                y                y                y
+FAIR_GROUP_SCHED                             yes    y                y                y                <absent>
+CFS_BANDWIDTH                                yes    <unset>          <unset>          <unset>          <absent>
+RT_GROUP_SCHED                               yes    y                y                y                <absent>
+CGROUP_FREEZER                               yes    y                y                y                y
+CGROUP_DEVICE                                yes    <unset>          <unset>          <unset>          <absent>
+CGROUP_PIDS                                  yes    <unset>          <unset>          <unset>          <absent>
+CGROUP_CPUACCT                               yes    y                y                y                y
+CGROUP_BPF                                   yes    y                y                y                y
+CGROUP_DEBUG                                 yes    <unset>          <unset>          <unset>          <absent>
+CPUSETS                                      yes    y                y                y                y
+MEMCG                                        yes    y                y                y                y
+BLK_CGROUP                                   yes    y                y                y                y
+CGROUP_NET_PRIO                              yes    <unset>          <unset>          <unset>          <absent>
+CGROUP_NET_CLASSID                           yes    <unset>          <unset>          <unset>          <absent>
+CGROUP_PERF                                  yes    <unset>          <unset>          <unset>          <absent>
+CGROUP_HUGETLB                               yes    <absent>         <absent>         <absent>         <absent>
+SCHED_AUTOGROUP                              yes    y                y                y                <absent>
+CGROUP_WRITEBACK                             yes    y                y                y                <absent>
+CGROUP_RDMA                                  yes    <unset>          <unset>          <unset>          <absent>
+
+#### NS
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+NAMESPACES                                   yes    y                y                y                y
+USER_NS                                      yes    <unset>          <unset>          <unset>          <absent>
+PID_NS                                       yes    <unset>          <unset>          <unset>          <unset>
+NET_NS                                       yes    y                y                y                <absent>
+UTS_NS                                       yes    <unset>          <unset>          <unset>          <absent>
+IPC_NS                                       yes    <absent>         <absent>         <absent>         <absent>
+CGROUP_NS                                    NO     <absent>         <absent>         <absent>         <absent>
+
+#### SECCOMP
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+SECCOMP                                      yes    y                y                y                y
+SECCOMP_FILTER                               yes    y                y                y                <absent>
+
+#### QUOTA
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+QUOTA                                        yes    y                y                y                y
+QUOTA_NETLINK_INTERFACE                      yes    y                y                y                y
+QFMT_V1                                      yes    <unset>          <unset>          <unset>          <absent>
+QFMT_V2                                      yes    y                y                y                y
+QUOTACTL                                     yes    y                y                y                <absent>
+
+#### CRYPTO_FS
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+FS_ENCRYPTION                                yes    y                y                y                <absent>
+FS_ENCRYPTION_INLINE_CRYPT                   NO     <absent>         <absent>         <absent>         y
+FS_ENCRYPTION_METADATA                       NO     <absent>         <absent>         <absent>         <absent>
+FS_ENCRYPTION_FBE                            NO     <absent>         <absent>         <absent>         <absent>
+EXT4_ENCRYPTION                              yes    y                <unset>          <unset>          <absent>
+EXT4_FS_ENCRYPTION                           yes    y                <absent>         <absent>         <absent>
+EXT4_FS_ICE_ENCRYPTION                       yes    y                <absent>         <absent>         <absent>
+F2FS_FS                                      yes    y                y                y                y
+F2FS_FS_ENCRYPTION                           yes    y                y                y                y
+F2FS_FS_VERITY                               NO     <absent>         <absent>         <absent>         <absent>
+F2FS_FS_XATTR                                yes    y                y                y                <absent>
+FS_VERITY                                    NO     <absent>         <absent>         <absent>         y
+FS_VERITY_BUILTIN_SIGNATURES                 NO     <absent>         <absent>         <absent>         y
+DM_VERITY                                    yes    y                y                y                y
+DM_VERITY_FEC                                yes    y                y                y                y
+DM_VERITY_AVB                                yes    <unset>          <unset>          <unset>          <absent>
+DM_DEFAULT_KEY                               yes    y                y                y                y
+BLK_INLINE_ENCRYPTION                        NO     <absent>         <absent>         <absent>         y
+BLK_INLINE_ENCRYPTION_FALLBACK               NO     <absent>         <absent>         <absent>         y
+SCSI_UFS_CRYPTO                              NO     <absent>         <absent>         <absent>         y
+SCSI_UFS_CRYPTO_QTI                          NO     <absent>         <absent>         <absent>         y
+CRYPTO_DEV_QCOM_ICE                          yes    y                y                y                y
+CRYPTO_LZ4                                   yes    <unset>          <unset>          <unset>          y
+CRYPTO_LZ4HC                                 yes    <unset>          <unset>          <unset>          <absent>
+LZ4_COMPRESS                                 yes    <absent>         <absent>         <absent>         <absent>
+LZ4_DECOMPRESS                               yes    <absent>         <absent>         <absent>         <absent>
+
+#### MODERN
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+PSI                                          yes    <unset>          <unset>          <unset>          y
+MEMFD_CREATE                                 NO     <absent>         <absent>         <absent>         <absent>
+PIDFD                                        NO     <absent>         <absent>         <absent>         <absent>
+USERFAULTFD                                  yes    <unset>          <unset>          <unset>          y
+FUTEX                                        yes    y                y                y                <absent>
+FUTEX_PI                                     yes    y                y                y                <absent>
+EPOLL                                        yes    y                y                y                <absent>
+EVENTFD                                      yes    y                y                y                <absent>
+SIGNALFD                                     yes    y                y                y                <absent>
+TIMERFD                                      yes    y                y                y                <absent>
+AIO                                          yes    y                y                y                <absent>
+SHMEM                                        yes    y                y                y                <absent>
+MEMBARRIER                                   yes    y                y                y                <absent>
+ADVISE_SYSCALLS                              yes    y                y                y                <absent>
+FANOTIFY                                     yes    <unset>          <unset>          <unset>          <absent>
+INOTIFY_USER                                 yes    y                y                y                <absent>
+FHANDLE                                      yes    <unset>          <unset>          <unset>          <unset>
+
+#### FS
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+OVERLAY_FS                                   yes    y                y                y                y
+FUSE_FS                                      yes    y                y                y                y
+EXFAT_FS                                     NO     <absent>         <absent>         <absent>         <absent>
+TMPFS                                        yes    y                y                y                <absent>
+TMPFS_XATTR                                  yes    y                y                y                <absent>
+TMPFS_POSIX_ACL                              yes    y                y                y                y
+DEVTMPFS                                     yes    <unset>          <unset>          <unset>          <absent>
+DEVTMPFS_MOUNT                               yes    <absent>         <absent>         <absent>         <absent>
+PROC_FS                                      yes    y                y                y                <absent>
+SYSFS                                        yes    y                y                y                <absent>
+BLK_DEV_INITRD                               yes    y                y                y                y
+RD_GZIP                                      yes    y                y                y                <absent>
+RD_LZ4                                       yes    <unset>          <unset>          <unset>          <absent>
+IKCONFIG                                     yes    y                y                y                y
+IKCONFIG_PROC                                yes    y                y                y                y
+IKHEADERS                                    NO     <absent>         <absent>         <absent>         y
+ZRAM                                         yes    y                y                y                y
+ZRAM_DEDUP                                   yes    y                y                y                y
+ZRAM_LZ4_COMPRESS                            NO     <absent>         <absent>         <absent>         <absent>
+ZSMALLOC                                     yes    y                y                y                y
+ZSMALLOC_STAT                                yes    <unset>          <unset>          <unset>          <absent>
+
+#### SELINUX
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+SECURITY                                     yes    y                y                y                y
+SECURITY_SELINUX                             yes    y                y                y                y
+SECURITY_SELINUX_BOOTPARAM                   yes    <unset>          <unset>          <unset>          <absent>
+SECURITY_SELINUX_BOOTPARAM_VALUE             yes    <absent>         <absent>         <absent>         <absent>
+SECURITY_SELINUX_DISABLE                     yes    <unset>          <unset>          <unset>          <absent>
+SECURITY_SELINUX_DEVELOP                     yes    y                y                y                <absent>
+SECURITY_SELINUX_AVC_STATS                   yes    y                y                y                <absent>
+DEFAULT_SECURITY_SELINUX                     yes    y                y                y                <absent>
+SECURITY_SELINUX_CHECKREQPROT_VALUE          yes    0                0                0                <absent>
+SECURITY_LSM_NATIVE_LABELS                   NO     <absent>         <absent>         <absent>         <absent>
+SECURITY_NETWORK                             yes    y                y                y                y
+SECURITY_NETWORK_XFRM                        yes    <unset>          <unset>          <unset>          <absent>
+SECURITY_PATH                                yes    <unset>          <unset>          <unset>          <absent>
+SECURITYFS                                   yes    <unset>          <unset>          <unset>          <absent>
+AUDIT                                        yes    y                y                y                y
+AUDITSYSCALL                                 yes    <unset>          <unset>          <unset>          <unset>
+ANDROID_PARANOID_NETWORK                     NO     <absent>         <absent>         <absent>         <absent>
+
+#### NET
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+NET                                          yes    y                y                y                y
+UNIX                                         yes    y                y                y                y
+INET                                         yes    y                y                y                y
+IPV6                                         yes    y                y                y                <absent>
+PACKET                                       yes    y                y                y                y
+NETLINK_DIAG                                 yes    <unset>          <unset>          <unset>          <absent>
+INET_DIAG                                    yes    y                y                y                <absent>
+UNIX_DIAG                                    yes    <unset>          <unset>          <unset>          <absent>
+TUN                                          yes    y                y                y                y
+VETH                                         yes    <unset>          <unset>          <unset>          y
+BRIDGE                                       yes    y                y                y                y
+NET_SCHED                                    yes    y                y                y                y
+NET_CLS                                      yes    y                y                y                <absent>
+NET_ACT                                      NO     <absent>         <absent>         <absent>         <absent>
+NF_TABLES                                    yes    <unset>          <unset>          <unset>          <absent>
+NF_TABLES_INET                               yes    <absent>         <absent>         <absent>         <absent>
+IP_NF_IPTABLES                               yes    y                y                y                y
+IP_NF_MANGLE                                 yes    y                y                y                y
+IP6_NF_IPTABLES                              yes    y                y                y                y
+NETFILTER_XTABLES                            yes    y                y                y                <absent>
+XFRM_USER                                    yes    y                y                y                y
+INET_UDP_DIAG                                yes    y                y                y                y
+CFG80211                                     yes    y                y                y                y
+MAC80211                                     yes    <unset>          <unset>          <unset>          <absent>
+RFKILL                                       yes    y                y                y                y
+QCA_CLD_WLAN                                 NO     <absent>         <absent>         <absent>         <absent>
+WIL6210                                      yes    m                m                m                <absent>
+
+#### KEYS
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+KEYS                                         yes    y                y                y                <absent>
+ENCRYPTED_KEYS                               yes    <unset>          <unset>          <unset>          <absent>
+SYSTEM_TRUSTED_KEYRING                       yes    y                y                y                <absent>
+SYSTEM_TRUSTED_KEYS                          yes    ""               ""               ""               <absent>
+SECONDARY_TRUSTED_KEYRING                    yes    <unset>          <unset>          <unset>          <absent>
+MODULE_SIG                                   yes    y                y                y                y
+MODULE_SIG_FORCE                             yes    y                y                y                y
+MODULE_SIG_ALL                               yes    y                y                y                <absent>
+MODULE_SIG_SHA256                            yes    <unset>          <unset>          <unset>          y
+MODULE_SIG_SHA512                            yes    y                y                y                <absent>
+MODVERSIONS                                  yes    y                y                y                y
+LOCALVERSION                                 yes    "-perf"          "-perf"          "-perf"          "-perf"
+
+#### KERNEL
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+KERNEL_GZIP                                  yes    <absent>         <absent>         <absent>         <absent>
+KERNEL_LZ4                                   yes    <absent>         <absent>         <absent>         <absent>
+KERNEL_LZO                                   yes    <absent>         <absent>         <absent>         <absent>
+KERNEL_XZ                                    yes    <absent>         <absent>         <absent>         <absent>
+KERNEL_LZMA                                  yes    <absent>         <absent>         <absent>         <absent>
+KERNEL_BZIP2                                 yes    <absent>         <absent>         <absent>         <absent>
+DEBUG_INFO                                   yes    y                y                y                y
+KALLSYMS                                     yes    y                y                y                <absent>
+KALLSYMS_ALL                                 yes    y                y                y                y
+LIRC                                         yes    <unset>          <unset>          <unset>          <absent>
+RC_DEVICES                                   yes    <unset>          <unset>          <unset>          <absent>
+IR_SPI                                       yes    <absent>         <absent>         <absent>         <absent>
+
+#### TOUCH_FP_NFC
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+TOUCHSCREEN_SYNAPTICS_TCM                    yes    y                <unset>          <unset>          y
+TOUCHSCREEN_SYNAPTICS_TCM_SPI                yes    y                <absent>         <absent>         <absent>
+TOUCHSCREEN_SYNAPTICS_TCM_TOUCH              yes    <absent>         <absent>         <absent>         y
+TOUCHSCREEN_NT36672_HOSTDL_SPI               NO     y                <absent>         <absent>         <absent>
+TOUCHSCREEN_TID_SUPPORT                      NO     y                <absent>         <absent>         <absent>
+FINGERPRINT                                  NO     y                <absent>         <absent>         <absent>
+CHIPONE_FINGERPRINT                          NO     y                <absent>         <absent>         <absent>
+NFC                                          yes    y                <unset>          <unset>          <absent>
+SEC_NFC                                      NO     y                <absent>         <absent>         <absent>
+NFC_NQ                                       yes    <unset>          <unset>          y                y
+
+#### UFS_CLK
+symbol                                       inTree juniper          ginkgo-perf      trinket-perf     lineage-23.2-defconfig
+SCSI_UFSHCD                                  yes    y                y                y                y
+SCSI_UFSHCD_PLATFORM                         yes    y                y                y                y
+SCSI_UFS_QCOM                                yes    y                y                y                y
+SCSI_UFS_QCOM_ICE                            yes    y                y                y                <absent>
+SCSI_UFSHCD_CMD_LOGGING                      yes    <unset>          <unset>          <unset>          <absent>
+MMC                                          yes    y                y                y                y
+MMC_BLOCK                                    yes    y                y                y                <absent>
+QCOM_ICE                                     NO     <absent>         <absent>         <absent>         <absent>
+
+====================================================================================================
+SECTION 8 — LOS 23.2 trinket-perf_defconfig DELTA vs ginkgo-q-oss trinket-perf_defconfig
+====================================================================================================
+LOS23.2 defconfig lines=716 on=684 ; xiaomi-trinket=16 on=10
+
+== LOS23.2 trinket-perf ON not in ginkgo-q-oss trinket-perf_defconfig (97):
+  CONFIG_ANDROID_BINDERFS                        y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_BLK_INLINE_ENCRYPTION                   y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK          y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_BPF_JIT                                 y            in-ginkgo-Kconfig
+  CONFIG_BPF_JIT_ALWAYS_ON                       y            in-ginkgo-Kconfig
+  CONFIG_BUG_ON_DATA_CORRUPTION                  y            in-ginkgo-Kconfig
+  CONFIG_BUILD_ARM64_DT_OVERLAY                  y            in-ginkgo-Kconfig
+  CONFIG_CGROUPS                                 y            in-ginkgo-Kconfig
+  CONFIG_CGROUP_SCHED                            y            in-ginkgo-Kconfig
+  CONFIG_CMDLINE                                 "cgroup_disable=pressure" in-ginkgo-Kconfig
+  CONFIG_CMDLINE_EXTEND                          y            in-ginkgo-Kconfig
+  CONFIG_CPU_FREQ_STAT                           y            in-ginkgo-Kconfig
+  CONFIG_CRYPTO_CHACHA20POLY1305                 y            in-ginkgo-Kconfig
+  CONFIG_CRYPTO_DRBG_CTR                         y            in-ginkgo-Kconfig
+  CONFIG_CRYPTO_DRBG_HASH                        y            in-ginkgo-Kconfig
+  CONFIG_CRYPTO_LZ4                              y            in-ginkgo-Kconfig
+  CONFIG_CRYPTO_SHA1                             y            in-ginkgo-Kconfig
+  CONFIG_DEFAULT_MMAP_MIN_ADDR                   32768        in-ginkgo-Kconfig
+  CONFIG_DM_BOW                                  y            in-ginkgo-Kconfig
+  CONFIG_DM_SNAPSHOT                             y            in-ginkgo-Kconfig
+  CONFIG_DRAGONRISE_FF                           y            in-ginkgo-Kconfig
+  CONFIG_DRM_CLIENT_BOOTSPLASH                   y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_EROFS_FS                                y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_EROFS_FS_PCPU_KTHREAD                   y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_EROFS_FS_PCPU_KTHREAD_HIPRI             y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_EXT4_FS_POSIX_ACL                       y            in-ginkgo-Kconfig
+  CONFIG_FPR_FPC                                 y            in-ginkgo-Kconfig
+  CONFIG_FS_ENCRYPTION_INLINE_CRYPT              y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_FS_VERITY                               y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_FS_VERITY_BUILTIN_SIGNATURES            y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_GKI_HACKS_TO_FIX                        y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_GREENASIA_FF                            y            in-ginkgo-Kconfig
+  CONFIG_HIDRAW                                  y            in-ginkgo-Kconfig
+  CONFIG_HID_DRAGONRISE                          y            in-ginkgo-Kconfig
+  CONFIG_HID_GREENASIA                           y            in-ginkgo-Kconfig
+  CONFIG_HID_NINTENDO                            y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_HID_PANTHERLORD                         y            in-ginkgo-Kconfig
+  CONFIG_HID_PLAYSTATION                         y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_HID_STEAM                               y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_HID_WACOM                               y            in-ginkgo-Kconfig
+  CONFIG_HID_WIIMOTE                             y            in-ginkgo-Kconfig
+  CONFIG_IKHEADERS                               y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_INCREMENTAL_FS                          y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_INIT_ON_ALLOC_DEFAULT_ON                y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_INIT_STACK_ALL_ZERO                     y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_INPUT_JOYSTICK                          y            in-ginkgo-Kconfig
+  CONFIG_JOYSTICK_XPAD                           y            in-ginkgo-Kconfig
+  CONFIG_JOYSTICK_XPAD_FF                        y            in-ginkgo-Kconfig
+  CONFIG_JOYSTICK_XPAD_LEDS                      y            in-ginkgo-Kconfig
+  CONFIG_JUMP_LABEL                              y            in-ginkgo-Kconfig
+  CONFIG_KFENCE                                  y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_KFENCE_NUM_OBJECTS                      63           NOT-IN-GINKGO-KCONFIG
+  CONFIG_KFENCE_SAMPLE_INTERVAL                  500          NOT-IN-GINKGO-KCONFIG
+  CONFIG_LTO_CLANG                               y            in-ginkgo-Kconfig
+  CONFIG_MMC_CQ_HCI_CRYPTO                       y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_MMC_CQ_HCI_CRYPTO_QTI                   y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_MODULE_SIG_SHA256                       y            in-ginkgo-Kconfig
+  CONFIG_NETFILTER_XT_TARGET_DSCP                y            in-ginkgo-Kconfig
+  CONFIG_NET_ACT_BPF                             y            in-ginkgo-Kconfig
+  CONFIG_NET_ACT_POLICE                          y            in-ginkgo-Kconfig
+  CONFIG_NET_CLS_MATCHALL                        y            in-ginkgo-Kconfig
+  CONFIG_NET_SCH_TBF                             y            in-ginkgo-Kconfig
+  CONFIG_NFC_MAX32560                            y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_PANTHERLORD_FF                          y            in-ginkgo-Kconfig
+  CONFIG_PLAYSTATION_FF                          y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_PSI                                     y            in-ginkgo-Kconfig
+  CONFIG_QTI_CRYPTO_COMMON                       y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_QTI_CRYPTO_TZ                           y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_SCHED_STACK_END_CHECK                   y            in-ginkgo-Kconfig
+  CONFIG_SCSI_UFS_CRYPTO                         y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_SCSI_UFS_CRYPTO_QTI                     y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_SECURITY_NETWORK                        y            in-ginkgo-Kconfig
+  CONFIG_SHADOW_CALL_STACK                       y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_SMB1355_SLAVE_CHARGER                   y            in-ginkgo-Kconfig
+  CONFIG_SMB1390_CHARGE_PUMP                     y            in-ginkgo-Kconfig
+  CONFIG_SONY_FF                                 y            in-ginkgo-Kconfig
+  CONFIG_STATIC_USERMODEHELPER                   y            in-ginkgo-Kconfig
+  CONFIG_STATIC_USERMODEHELPER_PATH              ""           in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_HIMAX_CHIPSET               y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_HIMAX_DEBUG                 y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_HIMAX_I2C                   y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_HIMAX_IC_HX83112            y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_HIMAX_INCELL                y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_SYNAPTICS_TCM               y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_CORE          y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DEVICE        y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_DIAGNOSTICS   y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_RECOVERY      y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_REFLASH       y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_TESTING       y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_TOUCH         y            in-ginkgo-Kconfig
+  CONFIG_TOUCHSCREEN_SYNAPTICS_TCM_ZEROFLASH     y            in-ginkgo-Kconfig
+  CONFIG_USB_HIDDEV                              y            in-ginkgo-Kconfig
+  CONFIG_USERFAULTFD                             y            in-ginkgo-Kconfig
+  CONFIG_VETH                                    y            in-ginkgo-Kconfig
+  CONFIG_WIREGUARD                               y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_XFRM_MIGRATE                            y            in-ginkgo-Kconfig
+
+== xiaomi-trinket.config ON (10):
+  CONFIG_EXFAT_FS                                y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_IR_SPI                                  y            in-ginkgo-Kconfig
+  CONFIG_LIRC                                    y            in-ginkgo-Kconfig
+  CONFIG_PSTORE                                  y            in-ginkgo-Kconfig
+  CONFIG_PSTORE_CONSOLE                          y            in-ginkgo-Kconfig
+  CONFIG_PSTORE_PMSG                             y            in-ginkgo-Kconfig
+  CONFIG_PSTORE_RAM                              y            in-ginkgo-Kconfig
+  CONFIG_QCA_CLD_WLAN                            y            NOT-IN-GINKGO-KCONFIG
+  CONFIG_RC_CORE                                 y            in-ginkgo-Kconfig
+  CONFIG_RC_DEVICES                              y            in-ginkgo-Kconfig
+
+== ginkgo-q-oss trinket-perf ON not in LOS23.2 (71):
+  CONFIG_ANDROID_LOW_MEMORY_KILLER               y
+  CONFIG_ANT_CHECK                               y
+  CONFIG_ARM64_CRYPTO                            y
+  CONFIG_BACKLIGHT_KTD3136                       y
+  CONFIG_BOOT_INFO                               y
+  CONFIG_CHR_DEV_SCH                             y
+  CONFIG_CMA_DEBUGFS                             y
+  CONFIG_CORESIGHT                               y
+  CONFIG_CORESIGHT_CTI                           y
+  CONFIG_CORESIGHT_DUMMY                         y
+  CONFIG_CORESIGHT_DYNAMIC_REPLICATOR            y
+  CONFIG_CORESIGHT_EVENT                         y
+  CONFIG_CORESIGHT_HWEVENT                       y
+  CONFIG_CORESIGHT_LINK_AND_SINK_TMC             y
+  CONFIG_CORESIGHT_REMOTE_ETM                    y
+  CONFIG_CORESIGHT_REMOTE_ETM_DEFAULT_ENABLE     0
+  CONFIG_CORESIGHT_STM                           y
+  CONFIG_CORESIGHT_TPDA                          y
+  CONFIG_CORESIGHT_TPDM                          y
+  CONFIG_CPU_FREQ_GOV_CONSERVATIVE               y
+  CONFIG_CPU_FREQ_GOV_ONDEMAND                   y
+  CONFIG_CRYPTO_MD4                              y
+  CONFIG_DVB_MPQ                                 m
+  CONFIG_DVB_MPQ_DEMUX                           m
+  CONFIG_DVB_MPQ_SW                              y
+  CONFIG_FB_VIRTUAL                              y
+  CONFIG_FINGERPRINT_FPC1020                     y
+  CONFIG_FINGERPRINT_GF3208                      y
+  CONFIG_FORTIFY_SOURCE                          y
+  CONFIG_HOTPLUG_SIZE_BITS                       29
+  CONFIG_IOMMU_DEBUG                             y
+  CONFIG_IOMMU_DEBUG_TRACKING                    y
+  CONFIG_IOMMU_TESTS                             y
+  CONFIG_IPA_UT                                  y
+  CONFIG_MEMORY_HOTPLUG                          y
+  CONFIG_MEMORY_HOTPLUG_DEFAULT_ONLINE           y
+  CONFIG_MEMORY_HOTPLUG_MOVABLE_NODE             y
+  CONFIG_MEMORY_HOTREMOVE                        y
+  CONFIG_MEMORY_STATE_TIME                       y
+  CONFIG_MMC_SDHCI_MSM_ICE                       y
+  CONFIG_MMC_TEST                                m
+  CONFIG_MODULE_FORCE_UNLOAD                     y
+  CONFIG_MODULE_SIG_SHA512                       y
+  CONFIG_MSDOS_FS                                y
+  CONFIG_MSM_11AD                                m
+  CONFIG_MSM_RDBG                                m
+  CONFIG_MSM_TZ_LOG                              y
+  CONFIG_OF_FLATTREE                             y
+  CONFIG_OVERRIDE_MEMORY_LIMIT                   y
+  CONFIG_PAGE_OWNER                              y
+  CONFIG_PFK                                     y
+  CONFIG_QCOM_MEM_OFFLINE                        y
+  CONFIG_QCOM_MINIDUMP                           y
+  CONFIG_QMP_DEBUGFS_CLIENT                      y
+  CONFIG_QTI_RPM_STATS_LOG                       y
+  CONFIG_REGMAP_ALLOW_WRITE_DEBUGFS              y
+  CONFIG_RT_GROUP_SCHED                          y
+  CONFIG_SCHED_AUTOGROUP                         y
+  CONFIG_SCSI_UFS_QCOM_ICE                       y
+  CONFIG_SECURITY_PERF_EVENTS_RESTRICT           y
+  CONFIG_SECURITY_SMACK                          y
+  CONFIG_SM_DEBUGCC_TRINKET                      y
+  CONFIG_TOUCHSCREEN_FTS_C3J                     y
+  CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3J      y
+  CONFIG_TOUCHSCREEN_XIAOMI_C3J                  y
+  CONFIG_USB                                     y
+  CONFIG_USB_EHCI_HCD                            y
+  CONFIG_USB_EHCI_HCD_PLATFORM                   y
+  CONFIG_USB_OHCI_HCD                            y
+  CONFIG_USB_OHCI_HCD_PLATFORM                   y
+  CONFIG_WIL6210                                 m
