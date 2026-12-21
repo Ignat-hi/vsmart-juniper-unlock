@@ -36,6 +36,7 @@
 # --- Third-party reference clones (kept as pointers in README) ---
 /refs/Root-My-Galaxy/
 /refs/Root-My-Galaxy-Payloads/
+/refs/device_samsung_a30s/
 /root/OnePlus7P_4.14_Jailbreak/
 /root/Pixel4XL_GPU_TempRoot/
 /root/CVE-2023-33107/
